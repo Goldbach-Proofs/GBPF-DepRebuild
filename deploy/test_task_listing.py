@@ -31,3 +31,15 @@ class TaskListingTests(unittest.TestCase):
         with patch.object(goldbach.urllib.request, "build_opener", return_value=opener):
             self.assertEqual(len(goldbach.list_tasks("twin-primes", 101)["tasks"]), 101)
         self.assertTrue(opener.open.call_args.args[0].full_url.endswith("/api/tasks?limit=1&offset=100"))
+
+    def test_optional_filter_flags_append_clean_query_parameters(self):
+        payload = {"problem": "goldbach", "available": 1, "tasks": [{"id": "L-goldbach-ready", "readiness": "ready"}]}
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.headers = {"Content-Encoding": "gzip"}
+        response.read.return_value = gzip.compress(json.dumps(payload).encode())
+        with patch.object(goldbach.urllib.request, "build_opener", return_value=opener):
+            res = goldbach.list_tasks("goldbach", 5, ready_only=True, include_challenges=True, full_statement=True)
+        self.assertEqual(res, payload)
+        url = opener.open.call_args.args[0].full_url
+        self.assertTrue(url.endswith("/api/tasks?limit=5&ready_only=1&include_challenges=1&full_statement=1"), url)

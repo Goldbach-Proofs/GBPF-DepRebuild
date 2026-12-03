@@ -97,11 +97,44 @@ DESKS = {"goldbach": DESK, **{
 GAP_DESKS = {
     gap_id: slug for slug, desk in DESKS.items() for gap_id in desk.gaps
 }
+GLOBAL_GAPS = {
+    gap_id: gap for desk in DESKS.values() for gap_id, gap in desk.gaps.items()
+}
 GLOBAL_DEPENDENTS = {}
 for _slug, _desk in DESKS.items():
     for _gid, _gap in _desk.gaps.items():
         for _dep in _gap.get("depends_on", ()):
             GLOBAL_DEPENDENTS.setdefault(_dep, []).append(_gid)
+
+DESK_RESOLVED_CACHE = {}
+DESK_RESOLVED_TTL = 5.0
+
+
+def _desk_resolved_fast(target_desk):
+    now_mono = time.monotonic()
+    cached = DESK_RESOLVED_CACHE.get(target_desk)
+    if cached and cached[0] > now_mono:
+        return cached[1]
+    with target_desk.transaction() as conn:
+        resolved = target_desk.resolved_gaps(conn)
+    DESK_RESOLVED_CACHE[target_desk] = (now_mono + DESK_RESOLVED_TTL, resolved)
+    return resolved
+
+
+def _external_resolved_for(current_desk):
+    def _fetch():
+        acc = set()
+        for other in DESKS.values():
+            if other is not current_desk:
+                acc |= _desk_resolved_fast(other)
+        return acc
+    return _fetch
+
+
+for _desk in DESKS.values():
+    _desk.external_resolved_fn = _external_resolved_for(_desk)
+    _desk.global_gaps = GLOBAL_GAPS
+    _desk.global_dependents = GLOBAL_DEPENDENTS
 
 def gap_desk(gap):
     slug = GAP_DESKS.get(gap)
@@ -728,6 +761,7 @@ def research_status(desk=DESK, *, compact=False, board=False, index=False):
             settled.update(g["id"] for g in descriptors
                            if g.get("assembly") or g.get("refutation", {}).get("status") == "verified")
             resolved = desk.resolution_group(settled)
+            DESK_RESOLVED_CACHE[desk] = (time.monotonic() + DESK_RESOLVED_TTL, resolved)
             now = int(time.time())
             for gap in descriptors:
                 key = gap["id"]
@@ -735,7 +769,8 @@ def research_status(desk=DESK, *, compact=False, board=False, index=False):
                 proved = proved or bool(gap.get("assembly"))
                 if key in resolved:
                     gap.update(takes_cuts=False, cut_reason="settled")
-                points = None if key in resolved or gap.get("refutation") else desk.points(key, now, conn)
+                retired = gap.get("claims_closed_reason") in {"cut_inactive", "superseded_by_parent"}
+                points = None if key in resolved or gap.get("refutation") or retired else desk.points(key, now, conn)
                 gaps.append({**gap, "latest": result, "proved": proved, "points": points,
                              "resolved": key in resolved,
                              "route_id": TASK_ROUTE.get(gap.get("route_parent", key), "unclassified")})
@@ -806,9 +841,15 @@ VERDICT_SUMMARY_LOCK = Lock()
 
 
 def invalidate_desk_cache(desk, *, verdicts=False):
+    DESK_RESOLVED_CACHE.pop(desk, None)
     with DESK_REFRESH_LOCK:
-        DESK_SNAPSHOT_GEN[desk] = DESK_SNAPSHOT_GEN.get(desk, 0) + 1
-        WEB_SNAPSHOTS.pop(desk, None)
+        if verdicts:
+            for scope in DESKS.values():
+                DESK_SNAPSHOT_GEN[scope] = DESK_SNAPSHOT_GEN.get(scope, 0) + 1
+            WEB_SNAPSHOTS.clear()
+        else:
+            DESK_SNAPSHOT_GEN[desk] = DESK_SNAPSHOT_GEN.get(desk, 0) + 1
+            WEB_SNAPSHOTS.pop(desk, None)
     RANKINGS_SNAPSHOTS.pop(desk, None)
     CLAIM_COUNTS_CACHE.pop(desk, None)
     if verdicts:
@@ -838,7 +879,8 @@ def accepts_gzip(value):
 
 TASK_DETAIL_FIELDS = (
     "id", "statement", "question", "answer_review", "brief", "source", "file", "imports",
-    "depends_on", "static_reductions", "cut_imports", "cuts", "cut_origin",
+    "depends_on", "unproved_deps", "readiness", "blocking_count", "reduction_progress",
+    "static_reductions", "cut_imports", "cuts", "cut_origin",
     "takes_cuts", "cut_reason", "claims_closed_reason", "depth", "reductions_live", "refutation", "assembly",
 )
 BOARD_TASK_FIELDS = (
@@ -883,21 +925,71 @@ def task_detail(desk, gap_id):
         return detail
 
 
-def available_tasks(desk, limit, offset=0):
+READINESS_ORDER = {"ready": 0, "deps_incomplete": 1, "awaiting_premises": 2}
+AVAILABLE_TASK_FIELDS = (
+    "id", "answer_review", "plain_statement", "track", "role",
+    "challenge_only", "takes_cuts", "cut_reason", "brief",
+    "depends_on", "unproved_deps", "reduction_progress",
+)
+
+
+def _format_available_task(gap, points, active, pending, *, full_statement=False):
+    row = {
+        **{
+            key: gap[key]
+            for key in AVAILABLE_TASK_FIELDS
+            if key in gap and gap[key] != [] and gap[key] is not None
+        },
+        "points": points,
+        "active_claims": active,
+        "pending_verifications": pending,
+        "readiness": gap.get("readiness", "ready"),
+        "blocking_count": gap.get("blocking_count", 0),
+    }
+    imports = gap.get("imports")
+    if imports:
+        row["imports_count"] = len(imports)
+    stmt = gap.get("statement", "")
+    if stmt:
+        row["statement_chars"] = len(stmt)
+        row["statement_preview"] = stmt if len(stmt) <= 300 else stmt[:299].rstrip() + "…"
+        if full_statement:
+            row["statement"] = stmt
+    return row
+
+
+def available_tasks(desk, limit, offset=0, *, ready_only=False, include_challenges=False, full_statement=False):
     with desk.transaction() as conn:
         now = int(time.time())
         resolved = desk.resolved_gaps(conn) | reductions.inactive_tasks(conn)
         assignments = desk.claim_counts(conn, now)
-        available = [gap for gap in desk.research_gaps(conn)
-                     if gap["id"] not in resolved and not gap.get("claims_closed") and not gap.get("refutation")
-                     and (gap["id"] not in assignments or gap.get("parallel") is True)]
+        available = [
+            gap for gap in desk.research_gaps(conn)
+            if gap["id"] not in resolved
+            and not gap.get("claims_closed")
+            and not gap.get("refutation")
+            and (include_challenges or not gap.get("challenge_only"))
+            and (not ready_only or gap.get("readiness", "ready") == "ready")
+            and (gap["id"] not in assignments or gap.get("parallel") is True)
+        ]
         scores = {gap["id"]: desk.points(gap["id"], now, conn) for gap in available}
-    available.sort(key=lambda gap: (sum(assignments.get(gap["id"], (0, 0))), -(scores[gap["id"]] or 0), gap["id"]))
-    fields = ("id", "answer_review", "plain_statement", "track", "role", "challenge_only", "takes_cuts", "cut_reason")
-    tasks = [{**{key: gap[key] for key in fields if key in gap}, "points": scores[gap["id"]],
-              "active_claims": assignments.get(gap["id"], (0, 0))[0],
-              "pending_verifications": assignments.get(gap["id"], (0, 0))[1]}
-             for gap in available[offset:offset+limit]]
+    available.sort(key=lambda gap: (
+        READINESS_ORDER.get(gap.get("readiness", "ready"), 0),
+        sum(assignments.get(gap["id"], (0, 0))),
+        -gap.get("near_assembly_score", 0),
+        -gap.get("blocking_count", 0),
+        -(scores[gap["id"]] or 0),
+        gap["id"],
+    ))
+    tasks = [
+        _format_available_task(
+            gap, scores[gap["id"]],
+            assignments.get(gap["id"], (0, 0))[0],
+            assignments.get(gap["id"], (0, 0))[1],
+            full_statement=full_statement,
+        )
+        for gap in available[offset:offset+limit]
+    ]
     return {"problem": desk.slug, "available": len(available), "tasks": tasks}
 
 
@@ -1006,19 +1098,32 @@ def board_snapshot(desk):
     return board_snapshot_bundle(desk)[0]
 
 
-def available_tasks_cached(desk, limit, offset=0):
+def available_tasks_cached(desk, limit, offset=0, *, ready_only=False, include_challenges=False, full_statement=False):
     _, meta = board_snapshot_bundle(desk)
     assignments = desk_claim_counts(desk)
     available = [
         gap for gap in meta["available_base"]
-        if gap["id"] not in assignments or gap.get("parallel") is True
+        if (include_challenges or not gap.get("challenge_only"))
+        and (not ready_only or gap.get("readiness", "ready") == "ready")
+        and (gap["id"] not in assignments or gap.get("parallel") is True)
     ]
-    available.sort(key=lambda gap: (sum(assignments.get(gap["id"], (0, 0))), -(gap["points"] or 0), gap["id"]))
-    fields = ("id", "answer_review", "plain_statement", "track", "role", "challenge_only", "takes_cuts", "cut_reason")
-    tasks = [{**{key: gap[key] for key in fields if key in gap}, "points": gap["points"],
-              "active_claims": assignments.get(gap["id"], (0, 0))[0],
-              "pending_verifications": assignments.get(gap["id"], (0, 0))[1]}
-             for gap in available[offset:offset+limit]]
+    available.sort(key=lambda gap: (
+        READINESS_ORDER.get(gap.get("readiness", "ready"), 0),
+        sum(assignments.get(gap["id"], (0, 0))),
+        -gap.get("near_assembly_score", 0),
+        -gap.get("blocking_count", 0),
+        -(gap["points"] or 0),
+        gap["id"],
+    ))
+    tasks = [
+        _format_available_task(
+            gap, gap["points"],
+            assignments.get(gap["id"], (0, 0))[0],
+            assignments.get(gap["id"], (0, 0))[1],
+            full_statement=full_statement,
+        )
+        for gap in available[offset:offset+limit]
+    ]
     return {"problem": desk.slug, "available": len(available), "tasks": tasks}
 
 
@@ -2041,11 +2146,22 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(url.query, keep_blank_values=True)
             limit = query.get("limit", ["20"])
             offset = query.get("offset", ["0"])
-            if (not set(query) <= {"limit", "offset"} or len(offset) != 1 or not re.fullmatch(r"[0-9]{1,6}", offset[0]) or len(limit) != 1
-                    or not re.fullmatch(r"[1-9][0-9]{0,2}", limit[0]) or not 1 <= int(limit[0]) <= 100):
+            allowed_flags = {"ready_only", "include_challenges", "full_statement"}
+            if (not set(query) <= ({"limit", "offset"} | allowed_flags)
+                    or len(offset) != 1 or not re.fullmatch(r"[0-9]{1,6}", offset[0])
+                    or len(limit) != 1 or not re.fullmatch(r"[1-9][0-9]{0,2}", limit[0])
+                    or not 1 <= int(limit[0]) <= 100
+                    or any(len(query[f]) != 1 or query[f][0] not in {"0", "1"} for f in allowed_flags & query.keys())):
                 return self.reply(400, b'{"error":"invalid limit"}')
             try:
-                return self.public_json(available_tasks_cached(desk, int(limit[0]), int(offset[0])))
+                return self.public_json(available_tasks_cached(
+                    desk,
+                    int(limit[0]),
+                    int(offset[0]),
+                    ready_only=query.get("ready_only", ["0"])[0] == "1",
+                    include_challenges=query.get("include_challenges", ["0"])[0] == "1",
+                    full_statement=query.get("full_statement", ["0"])[0] == "1",
+                ))
             except sqlite3.Error:
                 return self.reply(503, b'{"error":"tasks unavailable"}')
         if path == "/api/task":

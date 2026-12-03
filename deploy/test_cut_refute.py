@@ -614,6 +614,20 @@ class CutFlow(DeskServerTestCase):
         self.submit_task(inp1, "prove", "solver-a", "")
         self.submit_task(bridge, "prove", "solver-bridge", "")
         self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])
+        # Verify /api/tasks excludes challenge_only by default, and exposes readiness + reduction_progress with ?include_challenges=1
+        default_tasks = {t["id"] for t in self.request("/api/tasks?limit=100")["tasks"]}
+        self.assertNotIn(inp2, default_tasks)
+        chal_tasks = {t["id"]: t for t in self.request("/api/tasks?limit=100&include_challenges=1&full_statement=1")["tasks"]}
+        self.assertIn(inp2, chal_tasks)
+        self.assertEqual(chal_tasks[inp2]["readiness"], "ready")
+        self.assertEqual(chal_tasks[inp2]["reduction_progress"], "2/3")
+        self.assertIn("statement_preview", chal_tasks[inp2])
+        self.assertIn("statement", chal_tasks[inp2])
+        if sr_parent in chal_tasks:
+            self.assertEqual(chal_tasks[sr_parent]["readiness"], "awaiting_premises")
+        ext_before = self.request(f"/problems/{self.ext_slug}/api/task?lemma={self.ext_gap_id}")
+        self.assertEqual(ext_before["readiness"], "deps_incomplete")
+        self.assertIn(sr_parent, ext_before["unproved_deps"])
         self.submit_task(inp2, "prove", "solver-b", "")
         plan = self.request(DESK + "assembly-next", {}, signed=True)["plan"]
         self.assertIsNotNone(plan)
@@ -666,4 +680,5 @@ class CutFlow(DeskServerTestCase):
         ext_detail = self.request(f"/problems/{self.ext_slug}/api/task?lemma={self.ext_gap_id}")
         self.assertEqual(ext_detail["dependency_nodes"][sr_parent]["problem"], "goldbach")
         self.assertTrue(ext_detail["dependency_nodes"][sr_parent]["proved"])
+        self.assertNotIn(sr_parent, ext_detail.get("unproved_deps", ()))
         self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])

@@ -827,15 +827,23 @@ def catalogue_status(problem, cache_dir):
     }
 
 
-def list_tasks(problem, limit):
+def list_tasks(problem, limit, *, ready_only=False, include_challenges=False, full_statement=False):
     prefix = "" if problem == "goldbach" else "/problems/" + problem
     opener = urllib.request.build_opener(NoRedirect())
+    extra_qs = ""
+    if ready_only:
+        extra_qs += "&ready_only=1"
+    if include_challenges:
+        extra_qs += "&include_challenges=1"
+    if full_statement:
+        extra_qs += "&full_statement=1"
 
     tasks = []
     while len(tasks) < limit:
         path = f"/api/tasks?limit={min(100, limit - len(tasks))}"
         if tasks:
             path += f"&offset={len(tasks)}"
+        path += extra_qs
         payload = load_public_json(opener, SITE + prefix + path)
         tasks.extend(payload["tasks"])
         if not payload["tasks"] or len(tasks) >= payload["available"]:
@@ -1800,6 +1808,9 @@ def main():
     listing = modes.add_parser("tasks", help="list available tasks without making a claim")
     listing.add_argument("--problem", default="goldbach", help="problem slug, e.g. twin-primes")
     listing.add_argument("--limit", type=int, default=20)
+    listing.add_argument("--ready-only", action="store_true", help="only list tasks with all dependencies resolved and no pending reduction")
+    listing.add_argument("--include-challenges", action="store_true", help="include challenge_only milestones (require explicit claim by ID)")
+    listing.add_argument("--full-statement", action="store_true", help="include full Lean statements alongside previews")
     catalogue = modes.add_parser("catalogue-status", help="read public proof and assignment status using a cached manifest")
     catalogue.add_argument("--problem", default="goldbach")
     modes.add_parser("open-pr", help="open a legacy route-labelled proof PR after pushing the branch")
@@ -1873,7 +1884,13 @@ def main():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.problem) or args.limit < 1:
             parser.error("Provide a valid problem slug and a positive limit.")
         try:
-            tasks = list_tasks(args.problem, args.limit)
+            tasks = list_tasks(
+                args.problem,
+                args.limit,
+                ready_only=args.ready_only,
+                include_challenges=args.include_challenges,
+                full_statement=args.full_statement,
+            )
         except urllib.error.URLError as error:
             parser.exit(1, f"Could not read the {args.problem} task desk: {error}\n")
         print(json.dumps(tasks, ensure_ascii=False))

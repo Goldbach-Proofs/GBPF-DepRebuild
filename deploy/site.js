@@ -252,7 +252,9 @@ function cutEvidence(gap) {
     cuts_closed: zh ? '已暂停新的拆题' : 'New cuts are paused',
     cut_depth_limit: zh ? '已到拆题深度上限' : 'Cut depth limit reached',
     cut_limit: zh ? '有效拆法数已达上限' : 'Live cut limit reached',
-    claims_closed: closedClaimLabel(),
+    cut_inactive: zh ? '所属拆法已结案' : 'Cut branch is inactive',
+    superseded_by_parent: zh ? '下游目标已由其他路径解决' : 'Downstream target already settled',
+    claims_closed: closedClaimLabel(gap),
     settled: zh ? '此题已结案' : 'This task is settled'
   };
   const states = {
@@ -526,7 +528,13 @@ function assigned(gap) {
   return !gap.proved && Object.hasOwn(strings.assignments, assignments[gap.id]);
 }
 
-function closedClaimLabel() {
+function closedClaimLabel(gap) {
+  if (gap?.claims_closed_reason === 'superseded_by_parent') {
+    return lang === 'zh' ? '下游目标已解决 · 停止认领' : 'Superseded by settled target';
+  }
+  if (gap?.claims_closed_reason === 'cut_inactive') {
+    return lang === 'zh' ? '所属拆法已停用 · 停止认领' : 'Inactive cut premise';
+  }
   return lang === 'zh' ? '已停止新领取' : 'Closed to new claims';
 }
 
@@ -538,7 +546,7 @@ function gapStatus(gap) {
   }
   if (gap.resolved && !gap.proved) return { label: lang === 'zh' ? '已解决' : 'Resolved', kind: 'verified', style: 'accepted' };
   if (gap.proved) return { label: strings.proved, kind: 'verified', style: 'accepted' };
-  if (gap.claims_closed) return { label: closedClaimLabel(), kind: 'closed', style: '' };
+  if (gap.claims_closed) return { label: closedClaimLabel(gap), kind: 'closed', style: '' };
   if (assigned(gap)) {
     return { label: strings.assignments[assignments[gap.id]], kind: 'occupied', style: 'in-progress' };
   }
@@ -688,9 +696,14 @@ function drawGapDetail(gap) {
     return;
   }
   if (!canClaim(gap)) {
-    const reason = gap.proved ? strings.alreadyVerified : gap.claims_closed ? closedClaimLabel() : strings.occupied;
+    const reason = gap.proved ? strings.alreadyVerified : gap.claims_closed ? closedClaimLabel(gap) : strings.occupied;
     detailContent.append(element('p', reason, 'detail-context'));
     return;
+  }
+  if (gap.readiness === 'awaiting_premises') {
+    detailContent.append(element('p', lang === 'zh'
+      ? '提示：此题已有拆题或静态归约子题推进中，证齐前置子题即可由系统自动合成此题；建议优先认领未证子题。'
+      : 'Note: Active reduction premises are already open for this target; proving those premises will assemble this theorem automatically.', 'detail-context'));
   }
   const join = element('div', undefined, 'detail-join');
   const copy = element('button', strings.copyLemma, 'button button-primary');

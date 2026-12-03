@@ -1100,10 +1100,16 @@ def erdos_tasks(problem):
 
 
 class Desk:
-    def __init__(self, db_path, gaps, secret, openings=None, *, slug="goldbach", upload_url=None):
+    def __init__(
+        self, db_path, gaps, secret, openings=None, *, slug="goldbach", upload_url=None,
+        external_resolved_fn=None, global_gaps=None, global_dependents=None,
+    ):
         self.slug = slug
         self.db_path = db_path
         self.upload_url = upload_url or os.environ.get("GOLDBACH_UPLOAD_URL", DEFAULT_UPLOAD_URL)
+        self.external_resolved_fn = external_resolved_fn
+        self.global_gaps = global_gaps
+        self.global_dependents = global_dependents
         self.gaps = {gap["id"]: {**gap, "parallel": True} for gap in gaps}
         self.statement_hashes = {
             gap_id: hashlib.sha256(gap["statement"].encode("utf-8")).hexdigest()
@@ -1502,13 +1508,30 @@ class Desk:
     def resolved_gaps(self, conn):
         return self.resolution_group(self.proved_gaps(conn) | reductions.refutations(conn).keys())
 
+    def all_resolved_gaps(self, conn):
+        local = self.resolved_gaps(conn)
+        if self.external_resolved_fn is not None:
+            return local | self.external_resolved_fn()
+        return local
+
+    def superseded_static_gaps(self, all_resolved):
+        return reductions.superseded_static_tasks(
+            self.gaps,
+            all_resolved,
+            global_gaps=self.global_gaps,
+            global_dependents=self.global_dependents,
+        )
+
     def settle(self, conn, gap, kind, now, winner=None):
-        settled = [(key,) for key in self.resolution_group({gap})]
+        settled_ids = set(self.resolution_group({gap}))
+        settled = [(key,) for key in settled_ids]
         disproved = {gap} if kind == "refute" else self.contrary_gaps({gap})
         conn.executemany("UPDATE reductions SET state='superseded' WHERE parent=? AND state='live'", settled)
         conn.executemany("""UPDATE reductions SET state='refuted' WHERE state='live' AND run IN
                             (SELECT run FROM cut_premises WHERE child=?)""", [(key,) for key in disproved])
         settled.extend((key,) for key in reductions.inactive_tasks(conn))
+        all_resolved = self.all_resolved_gaps(conn) | settled_ids
+        settled.extend((key,) for key in self.superseded_static_gaps(all_resolved))
         # A parallel attempt that lost to the first accepted proof is released here.
         # Record the winner so the displaced holder can tell a settlement apart from an
         # expiry, and so deploy/lease_arbiter.py can compensate it afterwards.
@@ -1671,6 +1694,9 @@ class Desk:
                     )
             refuted = reductions.refutations(conn)
             live = dict(conn.execute("SELECT parent,count(*) FROM reductions WHERE state='live' GROUP BY parent"))
+            proved = self.resolved_gaps(conn)
+            all_resolved = proved | (self.external_resolved_fn() if self.external_resolved_fn is not None else set())
+            superseded_static = self.superseded_static_gaps(all_resolved)
 
             inactive = reductions.inactive_tasks(conn)
             cut_depths = reductions.live_depths(conn)[0] if kind == "cut" else {}
@@ -1678,6 +1704,8 @@ class Desk:
             def unavailable(gap_id):
                 if gap_id in inactive:
                     return "cut_inactive"
+                if gap_id in superseded_static:
+                    return "superseded_by_parent"
                 gap = gaps[gap_id]
                 refutation = refuted.get(gap_id) or gap.get("refutation")
                 if refutation:
@@ -1715,15 +1743,24 @@ class Desk:
                 return error(429, "network_claim_limit")
 
             load = Counter(lease["gap"] for lease in active)
-            proved = self.resolved_gaps(conn)
-            candidates = ((key for key, gap in gaps.items() if not gap.get("challenge_only") and not unavailable(key))
-                          if requested_gap is None else (requested_gap,))
+            live_cuts = reductions.live_cut_children(conn)
+            metrics = reductions.task_dispatch_metrics(
+                gaps, all_resolved, set(refuted.keys()), live_cuts,
+                global_gaps=self.global_gaps, global_dependents=self.global_dependents,
+                superseded_ids=superseded_static,
+            )
+            candidates = ((
+                key for key, gap in gaps.items()
+                if not gap.get("challenge_only")
+                and not unavailable(key)
+                and not (kind == "prove" and metrics[key]["awaiting_premises"])
+            ) if requested_gap is None else (requested_gap,))
             if shortlist is not None:
                 candidates = (
                     g for g in set(shortlist)
                     if g in gaps
                     and g not in reductions.CUT_CLAIMS_EXPLICIT
-                    and not (self.slug == "twin-primes" and gaps[g].get("challenge_only"))
+                    and not gaps[g].get("challenge_only")
                     and not unavailable(g)
                 )
             if fleet is None and owned:
@@ -1732,10 +1769,14 @@ class Desk:
                                    for row in active if row["gap"] in gaps)
             available = (g for g in candidates if g not in proved and
                          (not load[g] or gaps[g].get("parallel") is True))
-            # Balance parallel attempts, then prefer milestones tied to the research goal.
+            # Prefer bottom-up DAG-ready frontiers and near-assembly premises before blocked parents.
             selected = min(available, key=lambda g: (
+                metrics[g]["awaiting_premises"] if kind == "prove" else False,
                 load[g],
+                metrics[g]["tier"] if kind == "prove" else 0,
+                -metrics[g]["near_assembly_score"] if kind == "prove" else 0,
                 gaps[g].get("role") not in {"endpoint", "target", "conditional"},
+                -metrics[g]["blocking_count"] if kind == "prove" else 0,
                 program_load[gaps[g].get("program", "foundation")],
                 -(self.points(g, now, conn) or 0) if shortlist else 0,
                 secrets.randbits(32) if shortlist else 0,
@@ -1751,7 +1792,7 @@ class Desk:
                             reasons[g] = why
                         elif shortlist is not None and (
                             g in reductions.CUT_CLAIMS_EXPLICIT
-                            or (self.slug == "twin-primes" and gaps[g].get("challenge_only"))
+                            or gaps[g].get("challenge_only")
                         ):
                             reasons[g] = "explicit_claim_only"
                         elif g in proved:
@@ -2618,23 +2659,47 @@ class Desk:
         cuts = reductions.public_records(conn, gap_id)
         assemblies = dict(conn.execute(query, params))
         inactive = reductions.inactive_tasks(conn)
+        all_resolved = self.all_resolved_gaps(conn)
+        superseded_static = self.superseded_static_gaps(all_resolved)
+        live_cuts = reductions.live_cut_children(conn)
+        full_gaps = reductions.catalogue(conn, self.gaps) if gap_id is not None else gaps
+        dispatch_meta = reductions.task_dispatch_metrics(
+            full_gaps, all_resolved, set(refs.keys()), live_cuts,
+            global_gaps=self.global_gaps, global_dependents=self.global_dependents,
+            superseded_ids=superseded_static,
+        )
         cut_depths, _ = reductions.live_depths(conn)
         for key, gap in gaps.items():
             entries = cuts.get(key, [])
             live = sum(c["status"] == "live" for c in entries)
             depth = max(gap.get("depth", 0), cut_depths.get(key, 0))
             reason = "answer_review_required" if gap.get("answer_review") else reductions.cut_reason(gap, live, depth)
-            gap = {**gap, "depth": depth, "reductions": gap.get("reductions", False),
-                   "reductions_live": live, "cuts": entries}
+            dmeta = dispatch_meta.get(key, {})
+            gap = {
+                **gap,
+                "depth": depth,
+                "reductions": gap.get("reductions", False),
+                "reductions_live": live,
+                "cuts": entries,
+                "readiness": dmeta.get("readiness", "ready"),
+                "blocking_count": dmeta.get("blocking_count", 0),
+                "near_assembly_score": dmeta.get("near_assembly_score", 0),
+                **({"unproved_deps": dmeta["unproved_deps"]} if dmeta.get("unproved_deps") else {}),
+                **({"reduction_progress": dmeta["reduction_progress"]} if dmeta.get("reduction_progress") else {}),
+            }
             if key in inactive:
                 gap["claims_closed"] = True
                 gap["claims_closed_reason"] = "cut_inactive"
+            elif key in superseded_static:
+                gap["claims_closed"] = True
+                gap["claims_closed_reason"] = "superseded_by_parent"
             if key in refs:
                 gap["refutation"] = refs[key]
             if key in assemblies:
                 gap["assembly"] = json.loads(assemblies[key])
             gap["cut_reason"] = ("settled" if gap.get("refutation") or gap.get("assembly") else
                                  "cut_inactive" if key in inactive else
+                                 "superseded_by_parent" if key in superseded_static else
                                  "claims_closed" if gap.get("claims_closed") else reason)
             gap["takes_cuts"] = gap["cut_reason"] is None
             yield gap
@@ -2732,12 +2797,18 @@ class Desk:
             gaps = reductions.catalogue(conn, self.gaps)
             proved = self.proved_gaps(conn) & gaps.keys()
             resolved = self.resolution_group(proved | reductions.refutations(conn).keys())
+            all_resolved = resolved | (self.external_resolved_fn() if self.external_resolved_fn is not None else set())
+            retired = reductions.inactive_tasks(conn) | self.superseded_static_gaps(all_resolved)
             assigned = self.active_assignments(conn, int(time.time()))
         available = sum(
-            not gap.get("claims_closed") and not gap.get("refutation") and gap_id not in resolved and (gap_id not in assigned or gap.get("parallel") is True)
+            not gap.get("claims_closed")
+            and gap_id not in retired
+            and not gap.get("refutation")
+            and gap_id not in resolved
+            and (gap_id not in assigned or gap.get("parallel") is True)
             for gap_id, gap in gaps.items()
         )
-        return len(proved), len(gaps), available, assigned.keys() - resolved
+        return len(proved), len(gaps), available, assigned.keys() - resolved - retired
 
     def progress(self):
         return self.progress_snapshot()[:3]

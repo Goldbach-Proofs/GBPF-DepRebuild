@@ -247,6 +247,183 @@ def inactive_tasks(conn):
     """)}
 
 
+def live_cut_children(conn):
+    """Return {parent_id: [[child1, ...], ...]} for all live dynamic cuts."""
+    by_run = {}
+    parents = {}
+    for run, parent, child in conn.execute("""
+        SELECT r.run, r.parent, p.child
+        FROM reductions r JOIN cut_premises p ON p.run = r.run
+        WHERE r.state = 'live'
+        ORDER BY r.run, p.position
+    """):
+        parents[run] = parent
+        by_run.setdefault(run, []).append(child)
+    grouped = {}
+    for run, children in by_run.items():
+        grouped.setdefault(parents[run], []).append(children)
+    return grouped
+
+
+def superseded_static_tasks(static_gaps, resolved_ids, *, global_gaps=None, global_dependents=None):
+    """Identify unresolved auxiliary static lemmas ('role' == 'lemma') whose every
+    non-conditional transitive downstream consumer is already resolved.
+
+    Guardrails:
+    - Never retires standalone 'target' or 'endpoint' conjectures (or untyped tasks).
+    - Never treats a 'conditional' implication or an unresolved parent's 'bridge'
+      as a terminal settled consumer; traversal continues to the unconditional target.
+    """
+    all_gaps = global_gaps if global_gaps is not None else static_gaps
+    if global_dependents is not None:
+        dependents = global_dependents
+    else:
+        dependents = {}
+        for gid, gap in all_gaps.items():
+            for dep in gap.get("depends_on", ()):
+                dependents.setdefault(dep, []).append(gid)
+
+    sr_parents_of = {}
+    bridge_targets_of = {}
+    for pid, pgap in all_gaps.items():
+        for sr in pgap.get("static_reductions", ()):
+            bridge = sr.get("bridge")
+            if bridge:
+                sr_parents_of.setdefault(bridge, set()).add(pid)
+                bridge_targets_of.setdefault(bridge, set()).add(pid)
+            for inp in sr.get("inputs", ()):
+                sr_parents_of.setdefault(inp, set()).add(pid)
+
+    superseded = set()
+    for cid, cgap in static_gaps.items():
+        if cid in resolved_ids or cgap.get("claims_closed") or cgap.get("role") != "lemma":
+            continue
+        direct = set(dependents.get(cid, ())) | sr_parents_of.get(cid, set())
+        if not direct:
+            continue
+        queue = list(direct)
+        visited = {cid}
+        terminal_settled = 0
+        still_needed = False
+        while queue:
+            u = queue.pop(0)
+            if u in visited:
+                continue
+            visited.add(u)
+            ugap = all_gaps.get(u)
+            if ugap is None:
+                still_needed = True
+                break
+            is_implication = ugap.get("role") == "conditional" or u in bridge_targets_of
+            if is_implication:
+                nxt = (set(dependents.get(u, ())) | bridge_targets_of.get(u, set())) - visited
+                if not nxt:
+                    still_needed = True
+                    break
+                queue.extend(nxt)
+            else:
+                if u not in resolved_ids:
+                    still_needed = True
+                    break
+                terminal_settled += 1
+        if not still_needed and terminal_settled > 0:
+            superseded.add(cid)
+    return superseded
+
+
+def task_dispatch_metrics(
+    gaps_by_id, resolved_ids, refuted_ids=frozenset(), live_cuts=None, *,
+    global_gaps=None, global_dependents=None, superseded_ids=None,
+):
+    """Compute bottom-up DAG readiness and downstream unlock weights for task dispatch."""
+    all_gaps = global_gaps if global_gaps is not None else gaps_by_id
+    if global_dependents is not None:
+        dependents = global_dependents
+    else:
+        dependents = {}
+        for gid, gap in all_gaps.items():
+            for dep in gap.get("depends_on", ()):
+                dependents.setdefault(dep, []).append(gid)
+
+    if superseded_ids is None:
+        superseded_ids = superseded_static_tasks(
+            all_gaps, resolved_ids, global_gaps=all_gaps, global_dependents=dependents,
+        )
+
+    parents_awaiting = set()
+    premise_best = {}
+    extra_dependents = {}
+
+    def _register_reduction(pid, c_list):
+        total = len(c_list)
+        if not total:
+            return
+        done = sum(1 for c in c_list if c in resolved_ids)
+        score = (1000 if done == total - 1 else 100) + (100 * done) // total
+        prog = f"{done}/{total}"
+        for c in c_list:
+            extra_dependents.setdefault(c, set()).add(pid)
+            if c not in resolved_ids:
+                prev = premise_best.get(c)
+                if prev is None or score > prev[0]:
+                    premise_best[c] = (score, prog)
+
+    for pid, cut_lists in (live_cuts or {}).items():
+        pgap = all_gaps.get(pid, {})
+        if pid in resolved_ids or pid in refuted_ids or pgap.get("refutation"):
+            continue
+        valid = [
+            c_list for c_list in cut_lists
+            if c_list and not any(c in refuted_ids or all_gaps.get(c, {}).get("refutation") for c in c_list)
+        ]
+        if valid:
+            parents_awaiting.add(pid)
+            for c_list in valid:
+                _register_reduction(pid, c_list)
+
+    for pid, pgap in all_gaps.items():
+        if pid in resolved_ids or pid in refuted_ids or pgap.get("refutation"):
+            continue
+        for sr in pgap.get("static_reductions", ()):
+            inputs = sr.get("inputs", ())
+            bridge = sr.get("bridge")
+            if not inputs or not bridge:
+                continue
+            c_list = [*inputs, bridge]
+            if any(c in refuted_ids or all_gaps.get(c, {}).get("refutation") for c in c_list):
+                continue
+            parents_awaiting.add(pid)
+            _register_reduction(pid, c_list)
+
+    metrics = {}
+    for gid, gap in gaps_by_id.items():
+        unproved_deps = [d for d in gap.get("depends_on", ()) if d not in resolved_ids]
+        awaiting = gid in parents_awaiting
+        if awaiting:
+            readiness, tier = "awaiting_premises", 2
+        elif unproved_deps:
+            readiness, tier = "deps_incomplete", 1
+        else:
+            readiness, tier = "ready", 0
+        best_score, best_prog = premise_best.get(gid, (0, None))
+        raw_deps = set(dependents.get(gid, ())) | extra_dependents.get(gid, set())
+        blocking_count = sum(
+            1 for v in raw_deps
+            if v not in resolved_ids and v not in refuted_ids and v not in superseded_ids
+            and not all_gaps.get(v, {}).get("refutation")
+        )
+        metrics[gid] = {
+            "readiness": readiness,
+            "tier": tier,
+            "unproved_deps": unproved_deps,
+            "awaiting_premises": awaiting,
+            "near_assembly_score": best_score,
+            "reduction_progress": best_prog,
+            "blocking_count": blocking_count,
+        }
+    return metrics
+
+
 def cut_descriptor(data):
     gap = {**json.loads(data), "parallel": True}
     # This persisted cut copied the old module name from its parent before the namespace migration.

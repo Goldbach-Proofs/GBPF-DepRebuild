@@ -991,6 +991,165 @@ class DeskTests(unittest.TestCase):
             (409, {"error": "no_matching_submission"}),
         )
 
+    def test_challenge_only_requires_explicit_claim_across_all_desks(self):
+        for slug in ("goldbach", "quadratic-primes", "square-packing"):
+            task_id = f"L-{slug}-hard-challenge"
+            desk = Desk(
+                self.db.with_name(f"chal-{slug}.sqlite3"),
+                [{"id": task_id, "statement": "True", "challenge_only": True}],
+                SECRET,
+                slug=slug,
+            )
+            with patch.object(self, "desk", desk):
+                self.assertEqual(self.request("claim", {"handle": "alice"})[0], 409)
+                self.assertEqual(
+                    self.request("claim", {"handle": "alice", "candidates": [task_id]}),
+                    (409, {"error": "no_available_gap", "reasons": {task_id: "explicit_claim_only"}}),
+                )
+                code, explicit = self.request("claim", {"handle": "alice", "gap": task_id})
+                self.assertEqual(code, 201)
+                self.assertIs(explicit["gap"]["challenge_only"], True)
+
+    def test_dag_ready_bottom_up_dispatch_and_near_assembly_priority(self):
+        tasks = [
+            {
+                "id": "L-goldbach-sr-parent",
+                "role": "target",
+                "statement": "0 = 0",
+                "depends_on": ["L-goldbach-sr-a", "L-goldbach-sr-b", "L-goldbach-sr-bridge"],
+                "static_reductions": [{
+                    "inputs": ["L-goldbach-sr-a", "L-goldbach-sr-b"],
+                    "bridge": "L-goldbach-sr-bridge",
+                    "request_id": "req-1",
+                }],
+            },
+            {"id": "L-goldbach-sr-a", "role": "lemma", "statement": "1 = 1"},
+            {"id": "L-goldbach-sr-b", "role": "lemma", "statement": "2 = 2"},
+            {"id": "L-goldbach-sr-bridge", "role": "lemma", "statement": "(1 = 1) → (2 = 2) → (0 = 0)"},
+            {"id": "L-goldbach-open-prereq", "role": "lemma", "statement": "3 = 3"},
+            {
+                "id": "L-goldbach-blocked-mid",
+                "role": "target",
+                "statement": "4 = 4",
+                "depends_on": ["L-goldbach-open-prereq"],
+            },
+            {"id": "L-goldbach-isolated", "role": "lemma", "statement": "5 = 5"},
+        ]
+        # Give blocked/parent tasks much older openings (higher points!) to verify readiness beats raw score.
+        openings = {
+            "L-goldbach-sr-parent": START - 86400 * 10,
+            "L-goldbach-blocked-mid": START - 86400 * 8,
+            "L-goldbach-isolated": START - 86400 * 5,
+            "L-goldbach-open-prereq": START - 3600,
+            "L-goldbach-sr-a": START - 1800,
+            "L-goldbach-sr-b": START - 600,
+            "L-goldbach-sr-bridge": START - 600,
+        }
+        self.desk = Desk(self.db, tasks, SECRET, openings=openings)
+        self.record(201, "L-goldbach-sr-a", "ACCEPTED")
+        self.record(202, "L-goldbach-sr-bridge", "ACCEPTED")
+
+        # L-goldbach-sr-b is now the LAST missing premise (2/3) of an active static reduction!
+        code, auto_pick = self.request("claim", {"handle": "solver-1"}, ip="10.1.0.1")
+        self.assertEqual(code, 201)
+        self.assertEqual(auto_pick["gap"]["id"], "L-goldbach-sr-b")
+
+        # Shortlist containing high-point parent (tier 2), high-point blocked target (tier 1), and ready leaf (tier 0)
+        # must strictly pick the ready leaf first despite lower points!
+        code, short_pick = self.request(
+            "claim",
+            {"handle": "solver-2", "candidates": ["L-goldbach-sr-parent", "L-goldbach-blocked-mid", "L-goldbach-open-prereq"]},
+            ip="10.1.0.2",
+        )
+        self.assertEqual(code, 201)
+        self.assertEqual(short_pick["gap"]["id"], "L-goldbach-open-prereq")
+
+        # Explicit claim by ID on awaiting_premises parent remains permitted for direct bypass attempts.
+        code, direct_parent = self.request("claim", {"handle": "solver-3", "gap": "L-goldbach-sr-parent"}, ip="10.1.0.3")
+        self.assertEqual(code, 201)
+        self.assertEqual(direct_parent["gap"]["id"], "L-goldbach-sr-parent")
+
+    def test_superseded_static_subtasks_retire_and_protect_conditional_hypotheses(self):
+        tasks = [
+            {
+                "id": "L-goldbach-main-target",
+                "role": "target",
+                "statement": "True",
+                "depends_on": ["L-goldbach-surplus-lemma"],
+                "static_reductions": [{
+                    "inputs": ["L-goldbach-surplus-lemma"],
+                    "bridge": "L-goldbach-surplus-bridge",
+                    "request_id": "req-surplus",
+                }],
+            },
+            {"id": "L-goldbach-surplus-lemma", "role": "lemma", "statement": "1 = 1"},
+            {"id": "L-goldbach-surplus-bridge", "role": "lemma", "statement": "(1 = 1) → True"},
+            {"id": "L-goldbach-true-target-hyp", "role": "target", "statement": "2 = 2"},
+            {"id": "L-goldbach-lemma-hyp-for-cond", "role": "lemma", "statement": "3 = 3"},
+            {
+                "id": "L-goldbach-cond-implication",
+                "role": "conditional",
+                "statement": "(2 = 2) → (3 = 3) → (4 = 4)",
+                "depends_on": ["L-goldbach-true-target-hyp", "L-goldbach-lemma-hyp-for-cond"],
+            },
+        ]
+        self.desk = Desk(
+            self.db,
+            tasks,
+            SECRET,
+            openings={t["id"]: START - 3600 for t in tasks},
+        )
+        # Prove the conditional implication; its upstream hypotheses MUST stay open!
+        self.record(301, "L-goldbach-cond-implication", "ACCEPTED")
+        for idx, keep_open in enumerate(("L-goldbach-true-target-hyp", "L-goldbach-lemma-hyp-for-cond"), 1):
+            code, rec = self.request("claim", {"handle": f"worker{idx}", "gap": keep_open}, ip=f"10.2.1.{idx}")
+            self.assertEqual(code, 201, keep_open)
+            self.request("release", {}, token=rec["lease"]["token"])
+
+        # Hold an active unsubmitted lease on surplus-lemma, then prove main-target directly!
+        code, surplus_lease = self.request("claim", {"handle": "orphan-holder", "gap": "L-goldbach-surplus-lemma"}, ip="10.2.2.2")
+        self.assertEqual(code, 201)
+        self.record(302, "L-goldbach-main-target", "ACCEPTED")
+
+        # Active lease on surplus-lemma was auto-released as superseded, and new claims are blocked.
+        code, st = self.request("status", {}, token=surplus_lease["lease"]["token"])
+        self.assertEqual(code, 200)
+        self.assertEqual(st["release_reason"], "superseded")
+        self.assertEqual(
+            self.request("claim", {"handle": "latecomer", "gap": "L-goldbach-surplus-lemma"}, ip="10.2.2.3"),
+            (409, {"error": "superseded_by_parent"}),
+        )
+        self.assertEqual(
+            self.request("claim", {"handle": "latecomer", "candidates": ["L-goldbach-surplus-lemma"]}, ip="10.2.2.4"),
+            (409, {"error": "no_available_gap", "reasons": {"L-goldbach-surplus-lemma": "superseded_by_parent"}}),
+        )
+        with self.desk.transaction() as conn:
+            desc = next(self.desk.research_gaps(conn, "L-goldbach-surplus-lemma"))
+        self.assertTrue(desc["claims_closed"])
+        self.assertEqual(desc["claims_closed_reason"], "superseded_by_parent")
+
+    def test_seed_git_verdicts_is_idempotent(self):
+        from deploy.seed_git_verdicts import seed_all
+
+        with tempfile.TemporaryDirectory() as tmp_str:
+            repo = Path(tmp_str) / "repo"
+            state = Path(tmp_str) / "state"
+            (repo / "research").mkdir(parents=True)
+            (repo / "lean/Conjectures/Goldbach").mkdir(parents=True)
+            (repo / "lean/Conjectures/Goldbach/SeedOne.lean").write_text("theorem SeedOne : True := True.intro\n")
+            (repo / "research/gaps.json").write_text(json.dumps({"gaps": [
+                {"id": "L-goldbach-seed-one", "module": "Conjectures.Goldbach.SeedOne",
+                 "file": "lean/Conjectures/Goldbach/SeedOne.lean", "statement": "True"},
+                {"id": "L-goldbach-seed-open", "module": "Conjectures.Goldbach.SeedOpen",
+                 "file": "lean/Conjectures/Goldbach/SeedOpen.lean", "statement": "True"},
+            ]}))
+            (repo / "research/problems.json").write_text("{}")
+
+            first = seed_all(repo, state)
+            second = seed_all(repo, state)
+            self.assertEqual(first, {"goldbach": 1})
+            self.assertEqual(second, {"goldbach": 0})
+
 
 if __name__ == "__main__":
     unittest.main()

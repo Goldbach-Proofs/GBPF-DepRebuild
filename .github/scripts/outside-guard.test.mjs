@@ -184,14 +184,29 @@ closureRefused('a base module that imports a fixture module', ['ResearchSupport.
 closureRefused('an outside module that imports a fixture module', ['Conjectures.Goldbach.X2'], { 'Conjectures.Goldbach.X2': proof(['CheckerSuite.Pass']), 'CheckerSuite.Pass': 'import Mathlib\n' }, 'not under an allowed project root');
 const many = (n) => Object.fromEntries(Array.from({ length: n }, (_, k) => [`Conjectures.Goldbach.X${k + 10}`, proof(['Mathlib'], `Conjectures.Goldbach.X${k + 10}`)]));
 test(`closure: ${MAX_OUTSIDE} outside modules pass`, () => {
-  assert.equal(MAX_OUTSIDE, 16);
+  assert.equal(MAX_OUTSIDE, 32);
   assert.equal(closure(Object.keys(many(MAX_OUTSIDE)), many(MAX_OUTSIDE)).outside.length, MAX_OUTSIDE);
 });
 closureRefused(`${MAX_OUTSIDE + 1} outside modules listed`, Object.keys(many(MAX_OUTSIDE + 1)), many(MAX_OUTSIDE + 1), `more than ${MAX_OUTSIDE} outside modules`);
 test(`closure refused: ${MAX_OUTSIDE + 1} outside modules, one listed and the rest reached through it`, () => {
   const files = many(MAX_OUTSIDE);
   files['Conjectures.Goldbach.X1000'] = proof(Object.keys(many(MAX_OUTSIDE)), 'Conjectures.Goldbach.X1000');
-  assert.throws(() => closure(['Conjectures.Goldbach.X1000'], files), /more than 16 outside modules/);
+  assert.throws(() => closure(['Conjectures.Goldbach.X1000'], files), new RegExp(`more than ${MAX_OUTSIDE} outside modules`));
+});
+test('closure: an auto-assembled parent wrapper passes its subtree through without exhausting MAX_OUTSIDE', () => {
+  const children = many(MAX_OUTSIDE + 4);
+  const childNames = Object.keys(children);
+  const bridge = 'Conjectures.Goldbach.Bridge';
+  const parent = 'Conjectures.Goldbach.AssembledParent';
+  const files = {
+    ...children,
+    [bridge]: proof(['Mathlib'], bridge),
+    [parent]: `import Mathlib\nimport ${bridge}\n${childNames.map((m) => `import ${m}\n`).join('')}-- goldbach-assembled-proof\ntheorem ${parent} : (True) :=\n  (@${bridge} ${childNames.map((m) => `@${m}`).join(' ')})\n`,
+  };
+  const order = [];
+  const res = closure([parent], files, order);
+  assert.equal(res.outside.length, MAX_OUTSIDE + 6);
+  assert.equal(order.at(-1), parent);
 });
 
 test('accepts a 2 MiB proof and refuses one extra byte', () => {

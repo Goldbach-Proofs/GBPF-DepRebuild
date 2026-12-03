@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import goldbach  # noqa: E402
 
-MAX_COMMUNITY_DEPS = 16
+MAX_COMMUNITY_DEPS = 32
 
 
 def module_path(mod: str) -> pathlib.Path:

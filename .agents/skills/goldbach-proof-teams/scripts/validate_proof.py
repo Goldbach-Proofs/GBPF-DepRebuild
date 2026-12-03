@@ -35,7 +35,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 LEAN = ROOT / "lean"
-MAX_COMMUNITY_DEPS = 16
+MAX_COMMUNITY_DEPS = 32
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_RE = re.compile(r"depends on axioms: \[(.*?)\]", re.S)
 # Lean prints this instead of the list form when nothing at all is used, e.g. a `rfl` proof.

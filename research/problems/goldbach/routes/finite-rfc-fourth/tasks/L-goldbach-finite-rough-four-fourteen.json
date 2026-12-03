@@ -13,6 +13,9 @@
   "program": "correlation",
   "role": "lemma",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-gm-unsmooth-psi-ap",
+    "L-goldbach-finite-rough-58-to-316"
+  ],
   "imports": []
 }

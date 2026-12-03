@@ -15,7 +15,8 @@
   "track": "exceptional-set-four-sevenths",
   "depends_on": [
     "L-goldbach-exception-four-sevenths-negative-energy",
-    "L-goldbach-exception-four-sevenths-counting-bridge"
+    "L-goldbach-exception-four-sevenths-counting-bridge",
+    "L-goldbach-grh-goldbach-exception-density"
   ],
   "role": "target",
   "parallel": true,

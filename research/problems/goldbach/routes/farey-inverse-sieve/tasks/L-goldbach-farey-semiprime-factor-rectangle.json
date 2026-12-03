@@ -9,7 +9,13 @@
     "zh": "对最小素因子指数 t 的单侧候选密度为 dt/(t(1−t))，积分给出 w；不能假设两侧独立。#3819 的总幸存数混合了素数与半素数，本题可检验半素数—半素数分量在何处提供主质量。规范化取同一 V(n,Z₁)，允许例外目标但要求其误差总量可控。",
     "en": "Integrating dt/(t(1−t)) gives the one-coordinate semiprime factor weight. Test the joint law for two separately specified rectangles without assuming independence. This resolves a component of the survivor count in #3819 and controls errors in mean absolute value."
   },
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-coset-logrange-ap",
+    "L-goldbach-type-ii-spacing-bound",
+    "L-goldbach-circle-coefficient",
+    "L-goldbach-continuous-parseval",
+    "L-goldbach-arc-disjoint"
+  ],
   "imports": [],
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/3819",
   "program": "correlation",

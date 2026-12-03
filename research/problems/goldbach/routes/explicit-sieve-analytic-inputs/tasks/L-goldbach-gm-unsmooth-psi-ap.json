@@ -12,7 +12,12 @@
   "program": "grh",
   "depends_on": [
     "L-goldbach-gm-primitive-euler-loss",
-    "L-goldbach-gm-smoothed-explicit-formula"
+    "L-goldbach-gm-smoothed-explicit-formula",
+    "L-goldbach-gm-dirichlet-zero-count",
+    "L-goldbach-gm-smoothing-kernel-mellin",
+    "L-goldbach-rh-schoenfeld-psi",
+    "L-goldbach-explicit-psi-sub-theta",
+    "L-goldbach-finite-fixed-nonunit-mangoldt"
   ],
   "imports": [
     "Conjectures.Goldbach.GmPrimitiveEulerLoss",
@@ -21,5 +26,8 @@
   "parallel": true,
   "source": "https://doi.org/10.1016/j.jnt.2018.12.005",
   "track": "explicit-sieve-analytic-inputs",
-  "role": "conditional"
+  "role": "conditional",
+  "cut_imports": [
+    "Conjectures.Cuts.Task2cd45dcb6a324c35c44bc6fc"
+  ]
 }

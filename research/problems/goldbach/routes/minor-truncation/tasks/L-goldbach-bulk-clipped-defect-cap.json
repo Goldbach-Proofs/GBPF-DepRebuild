@@ -12,7 +12,10 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-bulk-energy-cap",
+    "L-goldbach-bulk-energy-to-clipped"
+  ],
   "imports": [],
   "track": "minor-truncation",
   "role": "lemma",

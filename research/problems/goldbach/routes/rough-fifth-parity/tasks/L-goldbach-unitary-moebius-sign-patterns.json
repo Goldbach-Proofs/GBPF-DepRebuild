@@ -15,5 +15,7 @@
   "role": "target",
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [
+    "L-goldbach-arc-major-floor"
+  ]
 }

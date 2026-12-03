@@ -12,8 +12,16 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2325",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
-  "imports": [],
+  "depends_on": [
+    "L-goldbach-bulk-binary-packet",
+    "L-goldbach-bulk-binary-defect",
+    "L-goldbach-bulk-binary-partition",
+    "L-goldbach-bulk-binary-recombine"
+  ],
+  "imports": [
+    "Conjectures.Goldbach.BulkBinaryPartition",
+    "Conjectures.Goldbach.BulkBinaryRecombine"
+  ],
   "track": "minor-truncation",
   "role": "target",
   "module": "Conjectures.Goldbach.BulkFixed288",

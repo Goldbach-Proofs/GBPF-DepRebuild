@@ -12,7 +12,11 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-packet-rational-peak-far-tails",
+    "L-goldbach-packet-all-rational-model-mass",
+    "L-goldbach-packet-remaining-peak-overlap-from-full"
+  ],
   "imports": [],
   "track": "minor-truncation",
   "role": "target",

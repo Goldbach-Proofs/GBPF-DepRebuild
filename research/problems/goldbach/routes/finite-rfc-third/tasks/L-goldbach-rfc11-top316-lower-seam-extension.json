@@ -13,6 +13,8 @@
   "program": "correlation",
   "role": "lemma",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-rfc11-top316-tail-through-32768"
+  ],
   "imports": []
 }

@@ -13,6 +13,10 @@
   "program": "correlation",
   "role": "target",
   "parallel": true,
-  "depends_on": [],
-  "imports": []
+  "depends_on": [
+    "L-goldbach-wheel-local-parity-countermodel"
+  ],
+  "imports": [
+    "Conjectures.Goldbach.WheelLocalParityCountermodel"
+  ]
 }

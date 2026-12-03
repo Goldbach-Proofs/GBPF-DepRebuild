@@ -11,7 +11,8 @@
   },
   "program": "foundation",
   "depends_on": [
-    "L-goldbach-zeta-zero-count-explicit"
+    "L-goldbach-zeta-zero-count-explicit",
+    "L-goldbach-rh-schoenfeld-psi"
   ],
   "imports": [],
   "parallel": true,

@@ -13,6 +13,14 @@
   "program": "grh",
   "role": "target",
   "parallel": true,
-  "depends_on": [],
-  "imports": []
+  "depends_on": [
+    "L-goldbach-linnik-twelve-unsplit-upper",
+    "L-goldbach-linnik-twelve-binary-bridge",
+    "L-goldbach-linnik-twelve-all-range-reduction"
+  ],
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Task10b86040b7f5796cc8c8e536",
+    "Conjectures.Cuts.Task24f96fe2b619ebde398d2004"
+  ]
 }

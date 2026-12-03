@@ -12,6 +12,8 @@
   "source": "https://arxiv.org/pdf/1910.05187v2",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-frontier-grh-medium-zones"
+  ],
   "role": "lemma"
 }

@@ -12,7 +12,9 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-packet-binary-orbit-second-moment"
+  ],
   "imports": [],
   "track": "minor-truncation",
   "role": "target",

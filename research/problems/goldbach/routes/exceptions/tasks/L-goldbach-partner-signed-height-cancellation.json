@@ -16,7 +16,8 @@
   "parallel": true,
   "imports": [],
   "depends_on": [
-    "L-goldbach-partner-level-parseval"
+    "L-goldbach-partner-level-parseval",
+    "L-goldbach-partner-principal-row-phase"
   ],
   "track": "exceptions"
 }

@@ -148,7 +148,45 @@
         "zh": "对每一个不小于 4 的偶数 n，证明仅取素数对数权的二元加法卷积在 n 处严格为正。",
         "en": "Prove the prime-only logarithmic additive convolution is strictly positive at every even n ≥ 4."
       },
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.BeaumontPrimitiveCycle",
+        "Conjectures.Goldbach.BeaumontCycleFiber",
+        "Conjectures.Goldbach.BeaumontResonanceWindow",
+        "Conjectures.Goldbach.BeaumontNearHitWindow",
+        "Conjectures.Goldbach.BeaumontMarginalObstruction",
+        "Conjectures.Goldbach.BeaumontQuotientObstruction",
+        "Conjectures.Goldbach.BeaumontDenseOpenHit",
+        "Conjectures.Goldbach.BeaumontDenseExactObstruction",
+        "Conjectures.Goldbach.BeaumontPerturbedClockGap",
+        "Conjectures.Goldbach.BeaumontCentralGapDensity",
+        "Conjectures.Goldbach.BeaumontCentralImbalanceBudget",
+        "Conjectures.Goldbach.BeaumontCentralPredictionTransfer",
+        "Conjectures.Goldbach.BeaumontOneSidedHoleCluster",
+        "Conjectures.Goldbach.BeaumontAlternateNormalShift",
+        "Conjectures.Goldbach.BeaumontScaledDeletionSurvival",
+        "Conjectures.Goldbach.DynClosureRigidity",
+        "Conjectures.Goldbach.DynModularMirage",
+        "Conjectures.Goldbach.DynCarryReflection",
+        "Conjectures.Goldbach.DynSurplusCertificate",
+        "Conjectures.Goldbach.DynIncidenceFirst",
+        "Conjectures.Goldbach.DynThinWindowExceptions",
+        "Conjectures.Goldbach.DynRobustArrivals",
+        "Conjectures.Goldbach.DynExceptionEnergy",
+        "Conjectures.Goldbach.GrimmeltLogEndpoint",
+        "Conjectures.Goldbach.LiLiuSquareRootExceptionalSet",
+        "Conjectures.Goldbach.RedTeamACircleAbsoluteMass",
+        "Conjectures.Goldbach.RedTeamBCircleSignedMiss",
+        "Conjectures.Goldbach.RedTeamAGeometryProgressionShadow",
+        "Conjectures.Goldbach.RedTeamALinnikShiftShadow",
+        "Conjectures.Goldbach.ShortWindowImprovedDensity",
+        "Conjectures.Goldbach.AdaptiveMinorNegativeTail",
+        "Conjectures.Goldbach.ShortWindowPowerExceptions",
+        "Conjectures.Goldbach.BinaryShiftThirteen",
+        "Conjectures.Goldbach.BinaryShiftExceptionUnion",
+        "Conjectures.Goldbach.BinaryShiftShortMixedEnergy",
+        "Conjectures.Goldbach.BinaryShiftLargeSpectrum",
+        "Conjectures.Goldbach.BinaryShiftMissedCenter"
+      ],
       "program": "correlation",
       "brief": {
         "zh": "开放终点，等价于强哥德巴赫猜想。主弧与次弧分割、筛法或新的相关估计均可尝试。逐点严格正性是尚缺的输入。",
@@ -158,7 +196,61 @@
       "parallel": true,
       "role": "endpoint",
       "challenge_only": true,
-      "claims_closed": true
+      "claims_closed": true,
+      "depends_on": [
+        "L-goldbach-beaumont-primitive-cycle",
+        "L-goldbach-beaumont-cycle-fiber",
+        "L-goldbach-beaumont-resonance-window",
+        "L-goldbach-beaumont-near-hit-window",
+        "L-goldbach-beaumont-marginal-obstruction",
+        "L-goldbach-beaumont-quotient-obstruction",
+        "L-goldbach-beaumont-dense-open-hit",
+        "L-goldbach-beaumont-dense-exact-obstruction",
+        "L-goldbach-beaumont-three-target-window",
+        "L-goldbach-beaumont-perturbed-clock-gap",
+        "L-goldbach-beaumont-central-gap-density",
+        "L-goldbach-beaumont-central-imbalance-budget",
+        "L-goldbach-beaumont-central-local-prediction",
+        "L-goldbach-beaumont-central-prediction-transfer",
+        "L-goldbach-beaumont-one-sided-hole-cluster",
+        "L-goldbach-beaumont-alternate-normal-shift",
+        "L-goldbach-beaumont-scaled-deletion-survival",
+        "L-goldbach-dyn-closure-rigidity",
+        "L-goldbach-dyn-modular-mirage",
+        "L-goldbach-dyn-carry-reflection",
+        "L-goldbach-dyn-surplus-certificate",
+        "L-goldbach-dyn-incidence-first",
+        "L-goldbach-dyn-thin-window-exceptions",
+        "L-goldbach-dyn-robust-arrivals",
+        "L-goldbach-dyn-exception-energy",
+        "L-goldbach-grimmelt-log-endpoint",
+        "L-goldbach-li-liu-relative-sample-obstruction",
+        "L-goldbach-li-liu-filtered-plane-obstruction",
+        "L-goldbach-li-liu-window-sieve-obstruction",
+        "L-goldbach-li-liu-square-root-exceptional-set",
+        "L-goldbach-liouville-reflected-moments",
+        "L-goldbach-liouville-red2-missed-target",
+        "L-goldbach-red-team-a-circle-absolute-mass",
+        "L-goldbach-red-team-b-circle-signed-miss",
+        "L-goldbach-red-team-a-geometry-progression-shadow",
+        "L-goldbach-red-team-b-geometry-inverse-window",
+        "L-goldbach-red-team-a-hecke-moment-shadow",
+        "L-goldbach-red-team-b-hecke-signed-residual",
+        "L-goldbach-red-team-a-linnik-shift-shadow",
+        "L-goldbach-red-team-b-linnik-five-shift-profile",
+        "L-goldbach-short-window-improved-density",
+        "L-goldbach-adaptive-minor-negative-tail",
+        "L-goldbach-short-window-power-exceptions",
+        "L-goldbach-binary-shift-thirteen",
+        "L-goldbach-binary-shift-exception-union",
+        "L-goldbach-binary-shift-central-hit",
+        "L-goldbach-binary-shift-shared-exponent",
+        "L-goldbach-binary-shift-dyadic-band-mass",
+        "L-goldbach-binary-shift-short-mixed-energy",
+        "L-goldbach-binary-shift-cross-band-overlap",
+        "L-goldbach-binary-shift-large-spectrum",
+        "L-goldbach-binary-shift-missed-center"
+      ]
     },
     {
       "id": "L-goldbach-dyadic-correlation-floor",
@@ -169,7 +261,16 @@
         "zh": "寻找 c>0 和自然数 N，使每个 X≥N 的二倍区间 [X,2X) 内，每个偶数 n 的素数对数权二元卷积至少为 cn。",
         "en": "Find c > 0 and a natural N such that the prime-logarithmic binary convolution is at least cn for every even n in every dyadic interval [X,2X) with X ≥ N."
       },
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.ArcCoefficientSum",
+        "Conjectures.Goldbach.MajorFixed144",
+        "Conjectures.Goldbach.MinorBilinearSplit",
+        "Conjectures.Goldbach.SmallSmallSaving",
+        "Conjectures.Goldbach.SmallBulkSaving",
+        "Conjectures.Goldbach.FixedBudgetToDyadic",
+        "Conjectures.Goldbach.RatiosConditionalPointwise",
+        "Conjectures.Goldbach.RatiosPrimeConductorPointwise"
+      ],
       "program": "correlation",
       "brief": {
         "zh": "开放的逐点定量下界，比最终仅要求正性更强。分母中的可能例外与次弧的负贡献都需统一控制，隐式门槛还需有效化。",
@@ -178,7 +279,32 @@
       "source": "https://arxiv.org/abs/2607.27282v2",
       "parallel": true,
       "challenge_only": true,
-      "claims_closed": true
+      "claims_closed": true,
+      "depends_on": [
+        "L-goldbach-arc-coefficient-sum",
+        "L-goldbach-major-fixed-144",
+        "L-goldbach-minor-bilinear-split",
+        "L-goldbach-small-small-saving",
+        "L-goldbach-small-bulk-saving",
+        "L-goldbach-bulk-fixed-288",
+        "L-goldbach-fixed-budget-to-dyadic",
+        "L-goldbach-ratios-conditional-pointwise",
+        "L-goldbach-ratios-prime-conductor-pointwise"
+      ],
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-arc-coefficient-sum",
+            "L-goldbach-major-fixed-144",
+            "L-goldbach-minor-bilinear-split",
+            "L-goldbach-small-small-saving",
+            "L-goldbach-small-bulk-saving",
+            "L-goldbach-bulk-fixed-288"
+          ],
+          "bridge": "L-goldbach-fixed-budget-to-dyadic",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-grh-goldbach-exception-density",
@@ -2007,7 +2133,10 @@
       "track": "arc-budget",
       "role": "target",
       "challenge_only": true,
-      "claims_closed": true
+      "claims_closed": true,
+      "depends_on": [
+        "L-goldbach-major-arc-asymptotic"
+      ]
     },
     {
       "id": "L-goldbach-arc-budget-transfer",
@@ -7466,13 +7595,22 @@
       "program": "correlation",
       "parallel": true,
       "imports": [
-        "Conjectures.Goldbach.MinorShiftWindowBudget"
+        "Conjectures.Goldbach.MinorShiftWindowBudget",
+        "Conjectures.Goldbach.MajorDenominatorDilation",
+        "Conjectures.Goldbach.MajorNumeratorDilation",
+        "Conjectures.Goldbach.MajorDilationOscillationRefute"
       ],
       "track": "minor-truncation",
       "role": "target",
       "challenge_only": true,
       "depends_on": [
-        "L-goldbach-minor-shift-window-budget"
+        "L-goldbach-minor-shift-window-budget",
+        "L-goldbach-major-denominator-dilation",
+        "L-goldbach-major-denominator-dilation-refute",
+        "L-goldbach-major-numerator-dilation",
+        "L-goldbach-major-numerator-dilation-refute",
+        "L-goldbach-major-dilation-oscillation",
+        "L-goldbach-major-dilation-oscillation-refute"
       ],
       "claims_closed": true
     },
@@ -7660,11 +7798,33 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/research/ROADMAP.md",
       "program": "correlation",
       "parallel": true,
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.DyadicProgressionCountermodel",
+        "Conjectures.Goldbach.DyadicCellShortPrimeFloor",
+        "Conjectures.Goldbach.DyadicCellWindowTransfer",
+        "Conjectures.Goldbach.DyadicCellParentAssembly"
+      ],
       "track": "odd-character-interference",
       "role": "target",
-      "depends_on": [],
-      "challenge_only": true
+      "depends_on": [
+        "L-goldbach-dyadic-progression-countermodel",
+        "L-goldbach-dyadic-cell-short-prime-floor",
+        "L-goldbach-dyadic-cell-window-transfer",
+        "L-goldbach-dyadic-cell-reflected-cancellation",
+        "L-goldbach-dyadic-cell-parent-assembly"
+      ],
+      "challenge_only": true,
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-dyadic-cell-short-prime-floor",
+            "L-goldbach-dyadic-cell-window-transfer",
+            "L-goldbach-dyadic-cell-reflected-cancellation"
+          ],
+          "bridge": "L-goldbach-dyadic-cell-parent-assembly",
+          "request_id": "dyadic-reflected-cells-01"
+        }
+      ]
     },
     {
       "id": "L-goldbach-reflect-half",
@@ -11729,7 +11889,10 @@
       "imports": [],
       "track": "frontier-medium-arc-scales",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-low-skirt-from-short-progressions"
+      ]
     },
     {
       "id": "L-goldbach-frontier-skirt-medium-moduli",
@@ -11750,7 +11913,10 @@
       "imports": [],
       "track": "frontier-medium-arc-scales",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-frontier-grh-medium-zones"
+      ]
     },
     {
       "id": "L-goldbach-frontier-medium-assembly-bridge",
@@ -11828,10 +11994,15 @@
       "source": "https://www.goldbach.tech/?lemma=L-goldbach-arc-minor-saving#roadmap",
       "program": "correlation",
       "parallel": true,
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.Type2PrimePowerSupport"
+      ],
       "track": "frontier-type2-dyadic-matrix",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-type2-prime-power-support"
+      ]
     },
     {
       "id": "L-goldbach-frontier-type2-b1-b2",
@@ -11911,10 +12082,17 @@
       "source": "https://www.goldbach.tech/?lemma=L-goldbach-arc-minor-saving#roadmap",
       "program": "correlation",
       "parallel": true,
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.Type2FixedTargetReciprocalError",
+        "Conjectures.Goldbach.Type2MovingDiagonalMoment"
+      ],
       "track": "frontier-type2-dyadic-matrix",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-type2-fixed-target-reciprocal-error",
+        "L-goldbach-type2-moving-diagonal-moment"
+      ]
     },
     {
       "id": "L-goldbach-frontier-type2-b2-b4",
@@ -12086,7 +12264,10 @@
         "pr": 2508
       },
       "challenge_only": true,
-      "claims_closed": true
+      "claims_closed": true,
+      "depends_on": [
+        "L-goldbach-li-liu-deep-fourth-moment"
+      ]
     },
     {
       "id": "L-goldbach-frontier-deep-three-quarters-saving",
@@ -12107,7 +12288,10 @@
       "imports": [],
       "track": "frontier-moment-antispike",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-deep-three-quarters-exceptional-zero-criterion"
+      ]
     },
     {
       "id": "L-goldbach-frontier-antispike-shift-transfer",
@@ -12125,10 +12309,15 @@
       "source": "https://arxiv.org/html/2610.15559v1",
       "program": "correlation",
       "parallel": true,
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.DeepPrimeMovingDiagonal"
+      ],
       "track": "frontier-moment-antispike",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-deep-prime-moving-diagonal"
+      ]
     },
     {
       "id": "L-goldbach-frontier-moment-antispike-bridge",
@@ -12272,7 +12461,11 @@
       "imports": [],
       "track": "frontier-grh-and-zero-chains",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "depends_on": [
+        "L-goldbach-frontier-grh-medium-zones",
+        "L-goldbach-sqrt-arc-separation-scale"
+      ]
     },
     {
       "id": "L-goldbach-frontier-spatial-exact-split",
@@ -13338,13 +13531,38 @@
       "source": "https://arxiv.org/abs/2003.01925v4",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-fixed-ap-bmor-psi",
+        "L-goldbach-finite-fixed-nonunit-mangoldt",
+        "L-goldbach-fixed-ap-bmor-reduction",
+        "L-goldbach-fixed-ap-theta-half-budget",
+        "L-goldbach-fixed-ap-higher-powers-budget",
+        "L-goldbach-fixed-ap-theta-reduction"
+      ],
       "file": "lean/Conjectures/Goldbach/FiniteFixedProgressionUnitError.lean",
       "module": "Conjectures.Goldbach.FiniteFixedProgressionUnitError",
       "imports": [],
       "track": "representations",
       "role": "target",
-      "challenge_only": true
+      "challenge_only": true,
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-fixed-ap-bmor-psi",
+            "L-goldbach-finite-fixed-nonunit-mangoldt"
+          ],
+          "bridge": "L-goldbach-fixed-ap-bmor-reduction",
+          "request_id": "fixed-ap-bmor"
+        },
+        {
+          "inputs": [
+            "L-goldbach-fixed-ap-theta-half-budget",
+            "L-goldbach-fixed-ap-higher-powers-budget"
+          ],
+          "bridge": "L-goldbach-fixed-ap-theta-reduction",
+          "request_id": "fixed-ap-bmor"
+        }
+      ]
     },
     {
       "id": "L-goldbach-finite-fixed-nonunit-mangoldt",
@@ -13687,7 +13905,11 @@
         "en": "Use true prime logarithms. Obtain n log Q+O(n) throughout the range from the frozen logarithmic cutoff to n^(1/12). Widening all arcs from one half to two must add at least cn. Sum the squared rational main terms by reduced denominator and bound the mean square error. Inspect the outer denominator band separately. Parseval gives total mass asymptotic to n log n. Every mask in this class therefore loses the pointwise comparison if the entire minor integral is bounded by its absolute mass. Use verified modules from any desk. Find them at https://jenkins-hook.goldbach.tech/verified-imports.json and import each on a separate line. See gap.imports for suggestions. The limit is 16 community modules including transitive dependencies."
       },
       "depends_on": [
-        "L-goldbach-arc-disjoint"
+        "L-goldbach-arc-disjoint",
+        "L-goldbach-continuous-parseval",
+        "L-goldbach-grh-windows-major-phase",
+        "L-goldbach-explicit-psi-sub-theta",
+        "L-goldbach-ramanujan-coprime-moebius"
       ],
       "imports": [
         "Conjectures.Goldbach.ArcDisjoint"
@@ -13714,7 +13936,9 @@
       },
       "depends_on": [
         "L-goldbach-log-correlation-iff",
-        "L-goldbach-minor-saving-iff-major-upper"
+        "L-goldbach-minor-saving-iff-major-upper",
+        "L-goldbach-grh-progression-error",
+        "L-goldbach-arc-disjoint"
       ],
       "imports": [
         "Conjectures.Goldbach.LogCorrelationIff",
@@ -13870,7 +14094,9 @@
       "program": "correlation",
       "role": "lemma",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-twin-primes-unconditional-short"
+      ],
       "imports": [
         "Conjectures.TwinPrimes.UnconditionalShort"
       ],
@@ -14765,11 +14991,17 @@
       "source": "https://arxiv.org/html/2610.26756v1#S1",
       "program": "correlation",
       "track": "exceptional-set-four-sevenths",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density",
+        "L-goldbach-digital-mirror-exceptions"
+      ],
       "role": "target",
       "parallel": true,
       "challenge_only": true,
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b"
+      ],
       "file": "lean/Conjectures/Goldbach/DyadicExceptionLittleOSqrt.lean",
       "module": "Conjectures.Goldbach.DyadicExceptionLittleOSqrt",
       "route_source": "exceptional-set-four-sevenths"
@@ -14848,7 +15080,8 @@
       "track": "exceptional-set-four-sevenths",
       "depends_on": [
         "L-goldbach-exception-four-sevenths-negative-energy",
-        "L-goldbach-exception-four-sevenths-counting-bridge"
+        "L-goldbach-exception-four-sevenths-counting-bridge",
+        "L-goldbach-grh-goldbach-exception-density"
       ],
       "role": "target",
       "parallel": true,
@@ -14879,6 +15112,19 @@
       "parallel": true,
       "challenge_only": true,
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Cutf9903e1cd953e96a2af6d8e3",
+        "Conjectures.Cuts.Task0c19fb0ae51c94c6eb54f174",
+        "Conjectures.Cuts.Taskc3a0d32cd777e2de393c1312",
+        "Conjectures.Cuts.Task40761de5724ae4e06f711dd6",
+        "Conjectures.Cuts.Cut527d31b21a9922b5bad27671",
+        "Conjectures.Cuts.Task1ab74a857aa064cb6062d8b5",
+        "Conjectures.Cuts.Cutabf16701807f501ba882db3d",
+        "Conjectures.Cuts.Task20b5659b31c04bbd09e1afb6",
+        "Conjectures.Cuts.Cutb388e0cfb30747aecce89493",
+        "Conjectures.Cuts.Cut8bca111ea6ba6645034088f8",
+        "Conjectures.Cuts.Taskdc0a505371b58c19da53c009"
+      ],
       "file": "lean/Conjectures/Goldbach/LogSquareWindowDensity.lean",
       "module": "Conjectures.Goldbach.LogSquareWindowDensity",
       "route_source": "exceptional-set-four-sevenths"
@@ -14901,7 +15147,16 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-polynomial-fourier-transference",
+        "L-goldbach-farey-initial-sieve-lower",
+        "L-goldbach-farey-cube-sqrt-density-ratio",
+        "L-twin-primes-cofactor-two-linear-sieve",
+        "L-goldbach-dyn-thin-window-exceptions",
+        "L-goldbach-frontier-vaughan-type1-elimination",
+        "L-goldbach-finite-large-sieve",
+        "L-goldbach-short-progressions-mean-theta"
+      ],
       "file": "lean/Conjectures/Goldbach/BalancedLinearSquareRoot.lean",
       "module": "Conjectures.Goldbach.BalancedLinearSquareRoot",
       "route_source": "exceptions"
@@ -14986,7 +15241,16 @@
       "source": "https://arxiv.org/abs/1804.09084",
       "program": "exceptions",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-fixed-modulus-zero-class-square",
+        "L-goldbach-b13-bilateral-vaughan-reduction",
+        "L-goldbach-binary-shift-short-mixed-energy",
+        "L-goldbach-dyn-thin-window-exceptions",
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-farey-hyperbola-rectangles",
+        "L-goldbach-major-fixed-144",
+        "L-goldbach-three-quarters-exceptional-dirichlet-windows"
+      ],
       "imports": [
         "Conjectures.Goldbach.EstermannAlmostAllPolylog"
       ],
@@ -15033,7 +15297,9 @@
       "program": "exceptions",
       "role": "lemma",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-vinogradov-polylog-minor-saving"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/BinaryShiftPeripheralDesert.lean",
       "module": "Conjectures.Goldbach.BinaryShiftPeripheralDesert",
@@ -15076,7 +15342,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f4f754c4709c0c1b2dbc67e4c8f74ce2475b8935/research/ROADMAP.md",
       "program": "exceptions",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-sieve-cost"
+      ],
       "imports": [],
       "track": "exceptions",
       "role": "target",
@@ -15095,7 +15363,9 @@
         "zh": "#4220 的合入证明只需所有移位都有一个见证，允许 X^(4/5) 个坏中心。新题既增加重数又缩小坏集；须检验近 1 零点会不会使归一化主项变小。对单一移位证明异常估计时要为随后 O(log X) 个平移的并集留余量。",
         "en": "PR #4220 proves positivity at every small shift outside X^(4/5) centers. Improve both the representation floor and the exceptional exponent. Quantify the near-one-zero contribution and reserve enough saving to sum the individual exceptional sets."
       },
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "imports": [],
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/4220",
       "program": "exceptions",
@@ -15121,7 +15391,12 @@
       "source": "https://arxiv.org/pdf/math/0201299",
       "program": "exceptions",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-deep-three-quarters-exceptional-zero-criterion",
+        "L-goldbach-dyadic-cell-short-prime-floor",
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-rough-fifth-mass"
+      ],
       "imports": [],
       "track": "exceptions",
       "role": "target",
@@ -15169,8 +15444,24 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-twin-primes-power-count",
+        "L-goldbach-farey-initial-sieve-lower",
+        "L-goldbach-frontier-no-siegel-zero",
+        "L-goldbach-multiplicative-large-sieve",
+        "L-goldbach-unconditional-minor-five-sixths",
+        "L-goldbach-finite-major-phase-reduced-parseval",
+        "L-goldbach-quartic-square-slice",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-b13-bilateral-vaughan-reduction",
+        "L-goldbach-binary-shift-short-mixed-energy"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Taske724d7d203de1af512de02c5"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenCoprimeShiftProducts.lean",
       "module": "Conjectures.Goldbach.ChenCoprimeShiftProducts",
       "route_source": "exceptions"
@@ -15192,8 +15483,24 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-twin-primes-power-count",
+        "L-goldbach-farey-initial-sieve-lower",
+        "L-goldbach-frontier-no-siegel-zero",
+        "L-goldbach-multiplicative-large-sieve",
+        "L-goldbach-unconditional-minor-five-sixths",
+        "L-goldbach-finite-major-phase-reduced-parseval",
+        "L-goldbach-quartic-square-slice",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-b13-bilateral-vaughan-reduction",
+        "L-goldbach-binary-shift-short-mixed-energy"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Refute359fb2bfba7687230b3e5a26"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenCubicResidueSummands.lean",
       "module": "Conjectures.Goldbach.ChenCubicResidueSummands",
       "route_source": "exceptions"
@@ -15216,7 +15523,16 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-cubic-fixed-linear-defect",
+        "L-goldbach-unconditional-minor-five-sixths",
+        "L-goldbach-deep-three-quarters-exceptional-zero-criterion",
+        "L-goldbach-rough-fifth-mass",
+        "L-goldbach-packet-totient-harmonic-budget",
+        "L-quadratic-primes-levent-finite-dft-parseval",
+        "L-goldbach-minor-type-two-lcm-gcd-budget",
+        "L-goldbach-central-prime-almost-prime-seven"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenForcedThree.lean",
       "module": "Conjectures.Goldbach.ChenForcedThree",
       "route_source": "exceptions"
@@ -15261,8 +15577,24 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-twin-primes-power-count",
+        "L-goldbach-farey-initial-sieve-lower",
+        "L-goldbach-frontier-no-siegel-zero",
+        "L-goldbach-multiplicative-large-sieve",
+        "L-goldbach-unconditional-minor-five-sixths",
+        "L-goldbach-finite-major-phase-reduced-parseval",
+        "L-goldbach-quartic-square-slice",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-b13-bilateral-vaughan-reduction",
+        "L-goldbach-binary-shift-short-mixed-energy"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Taske724d7d203de1af512de02c5"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenOppositeShifts.lean",
       "module": "Conjectures.Goldbach.ChenOppositeShifts",
       "route_source": "exceptions"
@@ -15286,6 +15618,9 @@
       "parallel": true,
       "imports": [],
       "depends_on": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenPrescribedProgressions.lean",
       "module": "Conjectures.Goldbach.ChenPrescribedProgressions",
       "route_source": "exceptions"
@@ -15332,6 +15667,11 @@
       "challenge_only": true,
       "depends_on": [],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Task15427979739773da697a0459",
+        "Conjectures.Cuts.Task7f8e9af21a4b2d0d31b4f289",
+        "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenSparseCubicTargets.lean",
       "module": "Conjectures.Goldbach.ChenSparseCubicTargets",
       "route_source": "exceptions"
@@ -15355,6 +15695,13 @@
       "parallel": true,
       "imports": [],
       "depends_on": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Cut7efff205cefc119489df1080",
+        "Conjectures.Cuts.Task763de5f85b2797f6b7a9f994",
+        "Conjectures.Cuts.Task499aafec0108780dbe144c35",
+        "Conjectures.Cuts.Task29b8bb2aa376cb5aa234a647",
+        "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenSquareTargets.lean",
       "module": "Conjectures.Goldbach.ChenSquareTargets",
       "route_source": "exceptions"
@@ -15500,7 +15847,9 @@
       "track": "exceptions",
       "role": "lemma",
       "depends_on": [
-        "L-goldbach-short-progressions-mean-theta"
+        "L-goldbach-short-progressions-mean-theta",
+        "L-goldbach-grh-windows-window",
+        "L-goldbach-explicit-psi-sub-theta"
       ],
       "file": "lean/Conjectures/Goldbach/CubicSharedWindowResidueMass.lean",
       "module": "Conjectures.Goldbach.CubicSharedWindowResidueMass",
@@ -15543,11 +15892,24 @@
       },
       "source": "https://arxiv.org/abs/2402.07921",
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-grh-goldbach-exception-density",
+        "L-goldbach-grh-progression-error",
+        "L-goldbach-low-skirt-from-short-progressions",
+        "L-goldbach-major-fixed-144",
+        "L-goldbach-rh-short-interval-large",
+        "L-twin-primes-positive-product",
+        "L-twin-primes-unconditional-short"
+      ],
       "role": "target",
       "parallel": true,
       "program": "correlation",
       "challenge_only": true,
+      "cut_imports": [
+        "Conjectures.Cuts.Cut45ccb164bd89f85492572eef",
+        "Conjectures.Cuts.Task8b7914fda3576b5d83934765"
+      ],
       "file": "lean/Conjectures/Goldbach/DigitSetIntrinsicSquareRoot.lean",
       "module": "Conjectures.Goldbach.DigitSetIntrinsicSquareRoot",
       "route_source": "exceptions"
@@ -15569,7 +15931,12 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-progression-error",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-arc-major-floor",
+        "L-goldbach-short-progressions-mean-theta"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/DigitalCentralRepresentations.lean",
       "module": "Conjectures.Goldbach.DigitalCentralRepresentations",
@@ -15617,7 +15984,8 @@
       "challenge_only": true,
       "depends_on": [
         "L-goldbach-continuous-parseval",
-        "L-goldbach-estermann-almost-all-polylog"
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-digital-sparse-weight-slices"
       ],
       "imports": [
         "Conjectures.Goldbach.ContinuousParseval",
@@ -15644,8 +16012,14 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-exception-union",
+        "L-goldbach-continuous-parseval"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Task15427979739773da697a0459"
+      ],
       "file": "lean/Conjectures/Goldbach/DigitalMirrorExceptions.lean",
       "module": "Conjectures.Goldbach.DigitalMirrorExceptions",
       "route_source": "exceptions"
@@ -15667,7 +16041,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-thirteen"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/DigitalMovingAlphabets.lean",
       "module": "Conjectures.Goldbach.DigitalMovingAlphabets",
@@ -15690,7 +16066,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-exception-union"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/DigitalSparseWeightSlices.lean",
       "module": "Conjectures.Goldbach.DigitalSparseWeightSlices",
@@ -15713,7 +16091,14 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-progression-error",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-arc-major-floor",
+        "L-goldbach-short-progressions-mean-theta",
+        "L-goldbach-rh-short-interval-large",
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/DigitalUnbalancedPrime.lean",
       "module": "Conjectures.Goldbach.DigitalUnbalancedPrime",
@@ -15763,7 +16148,8 @@
       "parallel": true,
       "depends_on": [
         "L-goldbach-deep-three-quarters-exceptional-zero-criterion",
-        "L-goldbach-estermann-almost-all-polylog"
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-grh-progression-error"
       ],
       "imports": [
         "Conjectures.Goldbach.DeepThreeQuartersExceptionalZeroCriterion",
@@ -15791,7 +16177,14 @@
       "role": "lemma",
       "parallel": true,
       "depends_on": [
-        "L-goldbach-frontier-no-siegel-zero"
+        "L-goldbach-frontier-no-siegel-zero",
+        "L-goldbach-b13-bilateral-vaughan-reduction",
+        "L-goldbach-binary-shift-short-mixed-energy",
+        "L-goldbach-dyn-thin-window-exceptions",
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-farey-hyperbola-rectangles",
+        "L-goldbach-major-fixed-144",
+        "L-goldbach-three-quarters-exceptional-dirichlet-windows"
       ],
       "imports": [
         "Conjectures.Goldbach.B13BilateralVaughanReduction",
@@ -15848,7 +16241,11 @@
       "role": "target",
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-smoothed-major-arc-formula",
+        "L-goldbach-grh-goldbach-exception-density",
+        "L-goldbach-deep-three-quarters-from-farey-error"
+      ],
       "file": "lean/Conjectures/Goldbach/LiLiuSquareRootExceptionalSet.lean",
       "module": "Conjectures.Goldbach.LiLiuSquareRootExceptionalSet",
       "route_source": "exceptions"
@@ -15948,7 +16345,8 @@
         "Conjectures.Goldbach.PrimitivePartnerCubicMass"
       ],
       "depends_on": [
-        "L-goldbach-primitive-partner-cubic-mass"
+        "L-goldbach-primitive-partner-cubic-mass",
+        "L-goldbach-dyadic-cell-short-prime-floor"
       ],
       "track": "exceptions",
       "file": "lean/Conjectures/Goldbach/PartnerDyadicZeroBlock.lean",
@@ -16076,7 +16474,8 @@
       "parallel": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-partner-level-parseval"
+        "L-goldbach-partner-level-parseval",
+        "L-goldbach-partner-principal-row-phase"
       ],
       "track": "exceptions",
       "file": "lean/Conjectures/Goldbach/PartnerPrincipalAmplitudeTail.lean",
@@ -16101,7 +16500,8 @@
       "parallel": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-partner-level-parseval"
+        "L-goldbach-partner-level-parseval",
+        "L-goldbach-sharp-singular-series-ratios"
       ],
       "track": "exceptions",
       "file": "lean/Conjectures/Goldbach/PartnerPrincipalRowPhase.lean",
@@ -16126,7 +16526,8 @@
       "parallel": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-primitive-partner-cubic-mass"
+        "L-goldbach-primitive-partner-cubic-mass",
+        "L-goldbach-sharp-singular-series-ratios"
       ],
       "track": "exceptions",
       "file": "lean/Conjectures/Goldbach/PartnerQuadraticObstruction.lean",
@@ -16176,7 +16577,8 @@
       "parallel": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-partner-level-parseval"
+        "L-goldbach-partner-level-parseval",
+        "L-goldbach-partner-principal-row-phase"
       ],
       "track": "exceptions",
       "file": "lean/Conjectures/Goldbach/PartnerSignedHeightCancellation.lean",
@@ -16295,7 +16697,10 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-polynomial-fourier-transference",
+        "L-goldbach-vinogradov-polylog-minor-saving"
+      ],
       "file": "lean/Conjectures/Goldbach/PrimeLocalCompatibleColors.lean",
       "module": "Conjectures.Goldbach.PrimeLocalCompatibleColors",
       "route_source": "exceptions"
@@ -16318,7 +16723,8 @@
       "parallel": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-near-extremal-partner-count"
+        "L-goldbach-near-extremal-partner-count",
+        "L-goldbach-sharp-singular-series-ratios"
       ],
       "file": "lean/Conjectures/Goldbach/PrimitivePartnerCubicMass.lean",
       "module": "Conjectures.Goldbach.PrimitivePartnerCubicMass",
@@ -16365,8 +16771,15 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Cut2b10b8639224c243c3d4ea32",
+        "Conjectures.Cuts.Cutd359700e53e1a7ddb4c89e2b",
+        "Conjectures.Cuts.Cuta490c0aff63ad1c67964ea37"
+      ],
       "file": "lean/Conjectures/Goldbach/QuarticProgressionGoldbachValues.lean",
       "module": "Conjectures.Goldbach.QuarticProgressionGoldbachValues",
       "route_source": "exceptions"
@@ -16413,7 +16826,8 @@
       "challenge_only": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-reflected-major-sharp-floor"
+        "L-goldbach-reflected-major-sharp-floor",
+        "L-goldbach-reflected-shifted-pair-moment"
       ],
       "file": "lean/Conjectures/Goldbach/ReflectedContinuousDistribution.lean",
       "module": "Conjectures.Goldbach.ReflectedContinuousDistribution",
@@ -16438,7 +16852,8 @@
       "challenge_only": true,
       "imports": [],
       "depends_on": [
-        "L-goldbach-reflected-major-sharp-floor"
+        "L-goldbach-reflected-major-sharp-floor",
+        "L-goldbach-reflected-continuous-distribution"
       ],
       "file": "lean/Conjectures/Goldbach/ReflectedLowerTailDensity.lean",
       "module": "Conjectures.Goldbach.ReflectedLowerTailDensity",
@@ -16463,6 +16878,9 @@
       "challenge_only": true,
       "imports": [],
       "depends_on": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskba08eb3c3998330911d98843"
+      ],
       "file": "lean/Conjectures/Goldbach/ReflectedMajorSharpFloor.lean",
       "module": "Conjectures.Goldbach.ReflectedMajorSharpFloor",
       "route_source": "exceptions"
@@ -16487,6 +16905,9 @@
       "imports": [],
       "depends_on": [
         "L-goldbach-reflected-major-sharp-floor"
+      ],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskba08eb3c3998330911d98843"
       ],
       "file": "lean/Conjectures/Goldbach/ReflectedMeanSquareEulerTail.lean",
       "module": "Conjectures.Goldbach.ReflectedMeanSquareEulerTail",
@@ -16578,7 +16999,9 @@
         "zh": "素数数目与指数对的朴素计数表明 L=o(√log X) 时总表示数为 o(X)。在临界尺度可尝试控制两枚二幂之和的差所加权的素数对相关；必须扣除对角碰撞。该题研究用多少不同指数就能支撑反射法。",
         "en": "The prime count and the number of exponent pairs force density zero when L=o(√log X). Seek a second-moment bound at the counting threshold, separating equal shifts and different representations. This quantifies the exponent budget of a reflection method."
       },
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-short-mixed-energy"
+      ],
       "imports": [],
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/4314",
       "program": "exceptions",
@@ -16727,7 +17150,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-frontier-skirt-polylog-moduli"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/ThinPrimeReservoir.lean",
       "module": "Conjectures.Goldbach.ThinPrimeReservoir",
@@ -16751,7 +17176,9 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-polynomial-fourier-transference"
+      ],
       "file": "lean/Conjectures/Goldbach/TransferenceFourthObstruction.lean",
       "module": "Conjectures.Goldbach.TransferenceFourthObstruction",
       "route_source": "exceptions"
@@ -16774,7 +17201,9 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-polynomial-fourier-transference"
+      ],
       "file": "lean/Conjectures/Goldbach/TransferenceLinearFloor.lean",
       "module": "Conjectures.Goldbach.TransferenceLinearFloor",
       "route_source": "exceptions"
@@ -16797,7 +17226,9 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-polynomial-fourier-transference"
+      ],
       "file": "lean/Conjectures/Goldbach/TransferenceLogEndpoint.lean",
       "module": "Conjectures.Goldbach.TransferenceLogEndpoint",
       "route_source": "exceptions"
@@ -16820,7 +17251,9 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-polynomial-fourier-transference"
+      ],
       "file": "lean/Conjectures/Goldbach/TransferenceMixedRestriction.lean",
       "module": "Conjectures.Goldbach.TransferenceMixedRestriction",
       "route_source": "exceptions"
@@ -16844,6 +17277,9 @@
       "parallel": true,
       "program": "correlation",
       "challenge_only": true,
+      "cut_imports": [
+        "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+      ],
       "file": "lean/Conjectures/Goldbach/TwoGaussianNormPrimeExceptions.lean",
       "module": "Conjectures.Goldbach.TwoGaussianNormPrimeExceptions",
       "route_source": "exceptions"
@@ -16959,7 +17395,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/WindowOneEighteenth.lean",
       "module": "Conjectures.Goldbach.WindowOneEighteenth",
@@ -16982,7 +17420,12 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-exception-union",
+        "L-goldbach-grh-goldbach-exception-density",
+        "L-goldbach-rh-short-interval-large",
+        "L-goldbach-gm-smoothed-explicit-formula"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/WindowPowerException.lean",
       "module": "Conjectures.Goldbach.WindowPowerException",
@@ -17028,7 +17471,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-frontier-grh-medium-zones"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/WindowThinBasis.lean",
       "module": "Conjectures.Goldbach.WindowThinBasis",
@@ -17109,7 +17554,9 @@
         "zh": "运用陈氏切换技巧：固定合数端 rq 的算术级数并用线性筛/Selberg 上界筛结合 Bombieri–Vinogradov 定理（水平 1/2）控制素数 p，再对 r ∈ [N^τ, √N] 积分求和即得经典常数 8。可导入已验证社区模块（≤ 16 个）。"
       },
       "program": "correlation",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-analytic-large-sieve"
+      ],
       "imports": [],
       "parallel": true,
       "source": "https://doi.org/10.1360/ya1973-16-2-157",
@@ -17180,7 +17627,8 @@
       },
       "program": "foundation",
       "depends_on": [
-        "L-goldbach-euler-loss-power-loss"
+        "L-goldbach-euler-loss-power-loss",
+        "L-goldbach-finite-fixed-nonunit-mangoldt"
       ],
       "imports": [
         "Conjectures.Goldbach.EulerLossPowerLoss"
@@ -17253,7 +17701,12 @@
       "program": "grh",
       "depends_on": [
         "L-goldbach-gm-primitive-euler-loss",
-        "L-goldbach-gm-smoothed-explicit-formula"
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-gm-smoothing-kernel-mellin",
+        "L-goldbach-rh-schoenfeld-psi",
+        "L-goldbach-explicit-psi-sub-theta",
+        "L-goldbach-finite-fixed-nonunit-mangoldt"
       ],
       "imports": [
         "Conjectures.Goldbach.GmPrimitiveEulerLoss",
@@ -17263,6 +17716,9 @@
       "source": "https://doi.org/10.1016/j.jnt.2018.12.005",
       "track": "explicit-sieve-analytic-inputs",
       "role": "conditional",
+      "cut_imports": [
+        "Conjectures.Cuts.Task2cd45dcb6a324c35c44bc6fc"
+      ],
       "file": "lean/Conjectures/Goldbach/GmUnsmoothPsiAp.lean",
       "module": "Conjectures.Goldbach.GmUnsmoothPsiAp",
       "route_source": "explicit-sieve-analytic-inputs"
@@ -17282,13 +17738,21 @@
       "depends_on": [
         "L-goldbach-explicit-psi-sub-theta",
         "L-goldbach-abel-theta-to-pi-li",
-        "L-goldbach-gm-unsmooth-psi-ap"
+        "L-goldbach-gm-unsmooth-psi-ap",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-gm-primitive-euler-loss",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-smoothing-kernel-mellin",
+        "L-goldbach-rh-schoenfeld-psi"
       ],
       "imports": [],
       "parallel": true,
       "source": "https://arxiv.org/abs/2208.01229",
       "track": "explicit-sieve-analytic-inputs",
       "role": "conditional",
+      "cut_imports": [
+        "Conjectures.Cuts.Task2cd45dcb6a324c35c44bc6fc"
+      ],
       "file": "lean/Conjectures/Goldbach/JsLemma51Assembly.lean",
       "module": "Conjectures.Goldbach.JsLemma51Assembly",
       "route_source": "explicit-sieve-analytic-inputs"
@@ -17352,10 +17816,14 @@
       },
       "program": "foundation",
       "depends_on": [
-        "L-goldbach-mertens-abel-bridge"
+        "L-goldbach-mertens-abel-bridge",
+        "L-goldbach-mertens-mid-range-lower",
+        "L-goldbach-mertens-mid-range-upper",
+        "L-goldbach-mertens-mid-range-assembly"
       ],
       "imports": [
-        "Conjectures.Goldbach.MertensAbelBridge"
+        "Conjectures.Goldbach.MertensAbelBridge",
+        "Conjectures.Goldbach.MertensMidRangeAssembly"
       ],
       "parallel": true,
       "source": "https://arxiv.org/abs/2207.09452",
@@ -17363,7 +17831,17 @@
       "role": "lemma",
       "file": "lean/Conjectures/Goldbach/MertensMidRangeBjv16.lean",
       "module": "Conjectures.Goldbach.MertensMidRangeBjv16",
-      "route_source": "explicit-sieve-analytic-inputs"
+      "route_source": "explicit-sieve-analytic-inputs",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-mertens-mid-range-lower",
+            "L-goldbach-mertens-mid-range-upper"
+          ],
+          "bridge": "L-goldbach-mertens-mid-range-assembly",
+          "request_id": "mertens-mid-range-one-sided-20261201"
+        }
+      ]
     },
     {
       "id": "L-goldbach-mertens-mid-range-lower",
@@ -17537,6 +18015,10 @@
       "source": "https://doi.org/10.1007/BF02006964",
       "track": "explicit-sieve-analytic-inputs",
       "role": "lemma",
+      "cut_imports": [
+        "Conjectures.Cuts.Taske724d7d203de1af512de02c5",
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2"
+      ],
       "file": "lean/Conjectures/Goldbach/PandingEndpointBound.lean",
       "module": "Conjectures.Goldbach.PandingEndpointBound",
       "route_source": "explicit-sieve-analytic-inputs"
@@ -17556,7 +18038,8 @@
       "depends_on": [
         "L-goldbach-explicit-psi-sub-theta",
         "L-goldbach-abel-theta-to-pi-li",
-        "L-goldbach-rh-schoenfeld-psi"
+        "L-goldbach-rh-schoenfeld-psi",
+        "L-goldbach-mertens-small-range-cert"
       ],
       "imports": [],
       "parallel": true,
@@ -17580,8 +18063,7 @@
       },
       "program": "grh",
       "depends_on": [
-        "L-goldbach-zeta-zero-count-explicit",
-        "L-goldbach-zeta-truncated-explicit-psi"
+        "L-goldbach-zeta-zero-count-explicit"
       ],
       "imports": [],
       "parallel": true,
@@ -17604,7 +18086,10 @@
         "zh": "证明锐利常数版（无 π）加法大筛不等式（Selberg 优函数或 Montgomery–Vaughan 1973 加权 Hilbert 不等式得常数 N − 1 + Q²），再由本原特征高斯和展开 |τ(χ)|² = q 提升至乘性特征和。允许导入已验证社区模块（≤ 16 个）。"
       },
       "program": "correlation",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-rough-fifth-mass",
+        "L-goldbach-selberg-sharp-large-sieve"
+      ],
       "imports": [],
       "parallel": true,
       "source": "https://doi.org/10.1112/S0025579300004708",
@@ -17627,7 +18112,8 @@
       },
       "program": "foundation",
       "depends_on": [
-        "L-goldbach-zeta-zero-count-explicit"
+        "L-goldbach-zeta-zero-count-explicit",
+        "L-goldbach-rh-schoenfeld-psi"
       ],
       "imports": [],
       "parallel": true,
@@ -17808,7 +18294,9 @@
       "source": "https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf#page=3",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-frontier-skirt-polylog-moduli"
+      ],
       "imports": [],
       "track": "explicit-skirt-inputs",
       "role": "lemma",
@@ -18001,7 +18489,8 @@
       "parallel": true,
       "depends_on": [
         "L-goldbach-farey-initial-sieve-upper",
-        "L-goldbach-farey-first-hit-middle-lower"
+        "L-goldbach-farey-first-hit-middle-lower",
+        "L-goldbach-farey-initial-sieve-lower"
       ],
       "imports": [
         "Conjectures.Goldbach.FareyInitialSieveLower"
@@ -18325,7 +18814,9 @@
         "zh": "在最小因子相对接近的细对角带中研究反射相关。因子指数带宽约为 1/log n，比固定指数矩形更薄；固定矩形的渐近式无法直接给出此结论。先对相邻倍区间做双线性估计，再求和并控制例外。",
         "en": "This is a shrinking diagonal strip of exponent width O(1/log n), finer than fixed rectangles. Sum bilinear estimates on adjacent dyadic factor intervals and retain power-saving control of exceptional even targets."
       },
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-exception-union"
+      ],
       "imports": [],
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/3819",
       "program": "correlation",
@@ -18370,7 +18861,13 @@
         "zh": "对最小素因子指数 t 的单侧候选密度为 dt/(t(1−t))，积分给出 w；不能假设两侧独立。#3819 的总幸存数混合了素数与半素数，本题可检验半素数—半素数分量在何处提供主质量。规范化取同一 V(n,Z₁)，允许例外目标但要求其误差总量可控。",
         "en": "Integrating dt/(t(1−t)) gives the one-coordinate semiprime factor weight. Test the joint law for two separately specified rectangles without assuming independence. This resolves a component of the survivor count in #3819 and controls errors in mean absolute value."
       },
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-coset-logrange-ap",
+        "L-goldbach-type-ii-spacing-bound",
+        "L-goldbach-circle-coefficient",
+        "L-goldbach-continuous-parseval",
+        "L-goldbach-arc-disjoint"
+      ],
       "imports": [],
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/3819",
       "program": "correlation",
@@ -18393,7 +18890,13 @@
         "zh": "这是逐偶数极限的可独立推进的弱化，仍须超越 Kai Fan（arXiv:2306.03347）的单坐标估计。展开平方会得到两对反射拆分的相关和；用 n 自己的 V 和移动筛点再做窗口平均。小均方误差可控制窗口中未达到旧筛下界的目标比例。",
         "en": "A mesoscopic intermediate goal for #3819. Expand the square into two reflected pairs, retaining the moving sieve cutoff and each target’s local normalization. Fan’s single-coordinate estimate does not control this four-variable correlation."
       },
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-farey-initial-sieve-upper",
+        "L-goldbach-coset-normalized-euler",
+        "L-goldbach-coset-euler-lower",
+        "L-goldbach-beaumont-one-sided-hole-cluster",
+        "L-goldbach-short-progressions-mean-theta"
+      ],
       "imports": [],
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/3819",
       "program": "correlation",
@@ -18401,6 +18904,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
+      "cut_imports": [
+        "Conjectures.Cuts.Taskcaa983ad2e4cf85fd9e7f35d"
+      ],
       "file": "lean/Conjectures/Goldbach/FareyShortWindowRoughVariance.lean",
       "module": "Conjectures.Goldbach.FareyShortWindowRoughVariance",
       "route_source": "farey-inverse-sieve"
@@ -18652,7 +19158,10 @@
       "program": "correlation",
       "role": "lemma",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-gm-unsmooth-psi-ap",
+        "L-goldbach-finite-rough-58-to-316"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/FiniteRoughFourFourteen.lean",
       "module": "Conjectures.Goldbach.FiniteRoughFourFourteen",
@@ -19048,7 +19557,9 @@
       "program": "correlation",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-finite-major-phase-bmor-three-ranges"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/FiniteMajorPhaseBmorTailCutoff.lean",
       "module": "Conjectures.Goldbach.FiniteMajorPhaseBmorTailCutoff",
@@ -19930,7 +20441,9 @@
       "program": "correlation",
       "role": "lemma",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-rfc11-top316-tail-through-32768"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/Rfc11Top316LowerSeamExtension.lean",
       "module": "Conjectures.Goldbach.Rfc11Top316LowerSeamExtension",
@@ -19952,7 +20465,10 @@
       "program": "correlation",
       "role": "lemma",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-rfc11-top316-first-bank-cover",
+        "L-goldbach-rfc11-top316-anchor-bank"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/Rfc11Top316SixRepairs.lean",
       "module": "Conjectures.Goldbach.Rfc11Top316SixRepairs",
@@ -19977,7 +20493,8 @@
       "depends_on": [
         "L-goldbach-rfc11-top316-anchor-bank",
         "L-goldbach-rfc11-top316-six-repairs",
-        "L-goldbach-rfc11-descending-tail"
+        "L-goldbach-rfc11-descending-tail",
+        "L-goldbach-rfc11-top316-first-bank-cover"
       ],
       "imports": [
         "Conjectures.Goldbach.Rfc11Top316AnchorBank",
@@ -20073,7 +20590,9 @@
       "source": "https://arxiv.org/pdf/math/0201299",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-fourier-fourth"
+      ],
       "imports": [],
       "track": "fourier",
       "role": "target",
@@ -20522,6 +21041,9 @@
       "imports": [
         "Conjectures.Goldbach.Type2MovingDiagonalMoment"
       ],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskec8ca83430e2a9ce530c235f"
+      ],
       "file": "lean/Conjectures/Goldbach/B22ExtendedExteriorReduction.lean",
       "module": "Conjectures.Goldbach.B22ExtendedExteriorReduction",
       "route_source": "frontier-type2-dyadic-matrix"
@@ -20683,7 +21205,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-type2-moving-diagonal-moment"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/MixedB13ShortEvenMean.lean",
       "module": "Conjectures.Goldbach.MixedB13ShortEvenMean",
@@ -21299,7 +21823,11 @@
         "zh": "讨论 #4314 的困难在解析正性。这里提出可以直接推出五幂结论的较强中间猜想：反射 m↦N−m 保持奇目标集不变，固定盈余给出至少 c|U| 个不同的相遇点。Li–Liu 第 7 节用加权混合矩处理 GRH 情形；这里需要无条件的支撑估计。",
         "en": "Reflection yields at least c|U| distinct intersections and hence a five-power two-prime representation for each large even target. Li–Liu Section 7 uses weighted mixed moments under GRH. This asks for unconditional support surplus, providing an analytic objective beyond witness extraction."
       },
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-order-tail",
+        "L-goldbach-grh-goldbach-exception-density",
+        "L-goldbach-continuous-parseval"
+      ],
       "imports": [],
       "source": "https://arxiv.org/html/2610.15784v1#S2",
       "program": "exceptions",
@@ -21307,6 +21835,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
+      "cut_imports": [
+        "Conjectures.Cuts.Taskd7633dd858178f9bdbc49612"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikAsymmetricSupportSurplus.lean",
       "module": "Conjectures.Goldbach.LinnikAsymmetricSupportSurplus",
       "route_source": "linnik-all-range"
@@ -21326,7 +21857,11 @@
       "program": "grh",
       "role": "target",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-eleven-all-range-reduction",
+        "L-goldbach-linnik-eleven-binary-bridge",
+        "L-goldbach-linnik-eleven-high-range-grh"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikElevenAllEvenGrh.lean",
       "module": "Conjectures.Goldbach.LinnikElevenAllEvenGrh",
@@ -21392,7 +21927,13 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-rh-short-interval-large",
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-gm-smoothing-kernel-mellin",
+        "L-goldbach-linnik-eleven-unsplit-upper"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikElevenHighRangeGrh.lean",
       "module": "Conjectures.Goldbach.LinnikElevenHighRangeGrh",
@@ -21458,7 +21999,9 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-eleven-high-range-grh"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikElevenWeightedLowerGrh.lean",
       "module": "Conjectures.Goldbach.LinnikElevenWeightedLowerGrh",
@@ -21484,6 +22027,9 @@
       "parallel": true,
       "challenge_only": true,
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskd7633dd858178f9bdbc49612"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikFiveUnconditional.lean",
       "module": "Conjectures.Goldbach.LinnikFiveUnconditional",
       "route_source": "linnik-all-range"
@@ -21555,6 +22101,9 @@
         "Conjectures.Goldbach.CentralSieveUpper",
         "Conjectures.Cuts.Task0a91116ada5cb3f110a24b13"
       ],
+      "cut_imports": [
+        "Conjectures.Cuts.Task356f2f21291abfecdf3a992b"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikSixForbiddenExponents.lean",
       "module": "Conjectures.Goldbach.LinnikSixForbiddenExponents",
       "route_source": "linnik-all-range"
@@ -21573,11 +22122,15 @@
       "source": "https://arxiv.org/html/2610.15784v1#S1",
       "program": "correlation",
       "track": "linnik-all-range",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-six-forbidden-exponents"
+      ],
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.LinnikSixForbiddenExponents"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikSixSubpowerShift.lean",
       "module": "Conjectures.Goldbach.LinnikSixSubpowerShift",
       "route_source": "linnik-all-range"
@@ -21601,6 +22154,9 @@
       "parallel": true,
       "challenge_only": true,
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Task20c84ec9385d1d3d93b0cb34"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikSixUnconditional.lean",
       "module": "Conjectures.Goldbach.LinnikSixUnconditional",
       "route_source": "linnik-all-range"
@@ -21620,7 +22176,15 @@
       "program": "grh",
       "role": "target",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-ten-all-range-reduction",
+        "L-goldbach-linnik-ten-binary-bridge",
+        "L-goldbach-linnik-ten-high-range-reduction",
+        "L-goldbach-linnik-short-interval-bridge-wide",
+        "L-goldbach-short-interval-four-fifths-grh",
+        "L-goldbach-linnik-ten-slab-range-grh",
+        "L-goldbach-linnik-ten-tail-range-grh"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikTenAllEvenGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTenAllEvenGrh",
@@ -21686,7 +22250,13 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-ten-high-range-reduction",
+        "L-goldbach-linnik-short-interval-bridge-wide",
+        "L-goldbach-short-interval-four-fifths-grh",
+        "L-goldbach-linnik-ten-slab-range-grh",
+        "L-goldbach-linnik-ten-tail-range-grh"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikTenHighRangeGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTenHighRangeGrh",
@@ -21730,7 +22300,10 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikTenSlabRangeGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTenSlabRangeGrh",
@@ -21752,7 +22325,11 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count",
+        "L-goldbach-gm-smoothing-kernel-mellin"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikTenTailRangeGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTenTailRangeGrh",
@@ -21778,6 +22355,9 @@
       "parallel": true,
       "challenge_only": true,
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Task6fd7a6e0b05b27520b40eae8"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikTripleCenteredEnergy.lean",
       "module": "Conjectures.Goldbach.LinnikTripleCenteredEnergy",
       "route_source": "linnik-all-range"
@@ -21797,8 +22377,16 @@
       "program": "grh",
       "role": "target",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-twelve-unsplit-upper",
+        "L-goldbach-linnik-twelve-binary-bridge",
+        "L-goldbach-linnik-twelve-all-range-reduction"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Task10b86040b7f5796cc8c8e536",
+        "Conjectures.Cuts.Task24f96fe2b619ebde398d2004"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikTwelveAllEvenGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTwelveAllEvenGrh",
       "track": "linnik-all-range",
@@ -21863,8 +22451,14 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-twelve-unsplit-upper"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Task10b86040b7f5796cc8c8e536",
+        "Conjectures.Cuts.Task24f96fe2b619ebde398d2004"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikTwelveHighRangeGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTwelveHighRangeGrh",
       "track": "linnik-all-range",
@@ -21929,7 +22523,9 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-linnik-twelve-high-range-grh"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikTwelveTailRangeGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTwelveTailRangeGrh",
@@ -21973,8 +22569,23 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-gm-smoothed-explicit-formula",
+        "L-goldbach-gm-dirichlet-zero-count"
+      ],
       "imports": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Cuta039a9d54df9c2b52696b8ff",
+        "Conjectures.Cuts.Cut76d5a2b569d642e7a8dd6f65",
+        "Conjectures.Cuts.Cut6d26ed8b0207236fc4d083c2",
+        "Conjectures.Cuts.Task6e09701433da33e11e22a7e1",
+        "Conjectures.Cuts.Taskd839aaae20bfc2f1e7917bc3",
+        "Conjectures.Cuts.Task76d281535372b9e11b30bba5",
+        "Conjectures.Cuts.Taskbc46ba566725330f7755fcc9",
+        "Conjectures.Cuts.Taskd21826def4c724d563eb1108",
+        "Conjectures.Cuts.Task1dc03b5e3964215bb441d3a4",
+        "Conjectures.Cuts.Taskff68355aa08eac2ee7404efe"
+      ],
       "file": "lean/Conjectures/Goldbach/LinnikTwelveWeightedLowerGrh.lean",
       "module": "Conjectures.Goldbach.LinnikTwelveWeightedLowerGrh",
       "track": "linnik-all-range",
@@ -22139,7 +22750,11 @@
       "program": "grh",
       "role": "conditional",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-rh-schoenfeld-pi-assembly",
+        "L-goldbach-rh-schoenfeld-psi",
+        "L-goldbach-zeta-zero-count-explicit"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/ShortIntervalFourFifthsGrh.lean",
       "module": "Conjectures.Goldbach.ShortIntervalFourFifthsGrh",
@@ -22315,7 +22930,9 @@
       "program": "correlation",
       "parallel": true,
       "depends_on": [
-        "L-goldbach-major-numerator-dilation"
+        "L-goldbach-major-numerator-dilation",
+        "L-goldbach-frontier-grh-medium-zones",
+        "L-goldbach-grh-goldbach-exception-density"
       ],
       "role": "lemma",
       "imports": [
@@ -22340,13 +22957,30 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2325",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-bulk-clipped-defect-cap",
+        "L-goldbach-bulk-off-coherence",
+        "L-goldbach-bulk-off-coherence-transfer"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.BulkClippedDefectCap",
+        "Conjectures.Goldbach.BulkOffCoherenceTransfer"
+      ],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.BulkBinaryDefect",
       "file": "lean/Conjectures/Goldbach/BulkBinaryDefect.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-bulk-clipped-defect-cap",
+            "L-goldbach-bulk-off-coherence"
+          ],
+          "bridge": "L-goldbach-bulk-off-coherence-transfer",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-bulk-binary-packet",
@@ -22362,13 +22996,32 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2325",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-packet-capped-signed-floor",
+        "L-goldbach-packet-resonant-prime-energy",
+        "L-goldbach-packet-cap-comparison",
+        "L-goldbach-packet-from-capped-energy"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.PacketCapComparison",
+        "Conjectures.Goldbach.PacketFromCappedEnergy"
+      ],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.BulkBinaryPacket",
       "file": "lean/Conjectures/Goldbach/BulkBinaryPacket.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-capped-signed-floor",
+            "L-goldbach-packet-resonant-prime-energy",
+            "L-goldbach-packet-cap-comparison"
+          ],
+          "bridge": "L-goldbach-packet-from-capped-energy",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-bulk-binary-partition",
@@ -22428,13 +23081,25 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-bulk-energy-cap",
+        "L-goldbach-bulk-energy-to-clipped"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
       "module": "Conjectures.Goldbach.BulkClippedDefectCap",
       "file": "lean/Conjectures/Goldbach/BulkClippedDefectCap.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-bulk-energy-cap"
+          ],
+          "bridge": "L-goldbach-bulk-energy-to-clipped",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-bulk-count-equivalence",
@@ -22493,13 +23158,32 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2325",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-bulk-binary-packet",
+        "L-goldbach-bulk-binary-defect",
+        "L-goldbach-bulk-binary-partition",
+        "L-goldbach-bulk-binary-recombine"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.BulkBinaryPartition",
+        "Conjectures.Goldbach.BulkBinaryRecombine"
+      ],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.BulkFixed288",
       "file": "lean/Conjectures/Goldbach/BulkFixed288.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-bulk-binary-packet",
+            "L-goldbach-bulk-binary-defect",
+            "L-goldbach-bulk-binary-partition"
+          ],
+          "bridge": "L-goldbach-bulk-binary-recombine",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-bulk-near-shift-bound",
@@ -23010,13 +23694,27 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-short-order-center-count",
+        "L-goldbach-packet-remaining-center-count",
+        "L-goldbach-packet-model-from-center-counts"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketAllRationalModelMass",
       "file": "lean/Conjectures/Goldbach/PacketAllRationalModelMass.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-short-order-center-count",
+            "L-goldbach-packet-remaining-center-count"
+          ],
+          "bridge": "L-goldbach-packet-model-from-center-counts",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-binary-orbit-second-moment",
@@ -23098,7 +23796,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-deep-weak-levels"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
@@ -23142,13 +23842,27 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-packet-deep-late-levels",
+        "L-goldbach-packet-spikes-from-late-levels"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.PacketSpikesFromLateLevels"
+      ],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketDeepSpikeEnergy",
       "file": "lean/Conjectures/Goldbach/PacketDeepSpikeEnergy.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-deep-late-levels"
+          ],
+          "bridge": "L-goldbach-packet-spikes-from-late-levels",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-deep-weak-levels",
@@ -23186,7 +23900,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-progression-leakage"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -23252,7 +23968,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-mangoldt-masked-error"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "conditional",
@@ -23274,7 +23992,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-deep-moderate-values"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "conditional",
@@ -23340,7 +24060,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-doubling-tilt"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -23432,8 +24154,16 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-packet-even-lag-support",
+        "L-goldbach-packet-even-mask-primitive",
+        "L-goldbach-packet-sparse-lag-budget"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.PacketEvenLagSupport",
+        "Conjectures.Goldbach.PacketEvenMaskPrimitive",
+        "Conjectures.Goldbach.PacketSparseLagBudget"
+      ],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketLongWheelExcess",
@@ -23454,7 +24184,10 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-mangoldt-uniform-spectral-error",
+        "L-goldbach-packet-mask-log-decay"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -23520,7 +24253,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-upper-tail-half"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -23542,7 +24277,10 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-rational-peak-far-tails",
+        "L-goldbach-packet-rational-center-stability"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "conditional",
@@ -23608,7 +24346,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-divisor-mixture-leakage"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
@@ -23652,7 +24392,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-binary-orbit-second-moment"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
@@ -23696,13 +24438,26 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-rational-peak-far-tails",
+        "L-goldbach-packet-all-rational-model-mass",
+        "L-goldbach-packet-remaining-peak-overlap-from-full"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketRemainingPeakOverlap",
       "file": "lean/Conjectures/Goldbach/PacketRemainingPeakOverlap.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-all-rational-model-mass"
+          ],
+          "bridge": "L-goldbach-packet-remaining-peak-overlap-from-full",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-remaining-rational-shell-from-model",
@@ -23740,13 +24495,27 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-rational-peak-excess",
+        "L-goldbach-packet-remaining-peak-overlap",
+        "L-goldbach-packet-remaining-rational-shell-from-model"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketRemainingRationalShell",
       "file": "lean/Conjectures/Goldbach/PacketRemainingRationalShell.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-rational-peak-excess",
+            "L-goldbach-packet-remaining-peak-overlap"
+          ],
+          "bridge": "L-goldbach-packet-remaining-rational-shell-from-model",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-resonant-low-peaks",
@@ -23762,7 +24531,10 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-mask-log-decay",
+        "L-goldbach-packet-upper-tail-half"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -23784,13 +24556,62 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-packet-lag-energy-identity",
+        "L-goldbach-packet-wheel-masked-budget",
+        "L-goldbach-packet-short-wheel-error",
+        "L-goldbach-packet-long-wheel-excess",
+        "L-goldbach-packet-energy-from-lags",
+        "L-goldbach-packet-short-order-shell",
+        "L-goldbach-packet-remaining-rational-shell",
+        "L-goldbach-packet-deep-spike-energy",
+        "L-goldbach-packet-energy-from-rational-regions",
+        "L-goldbach-packet-mangoldt-resonant-energy",
+        "L-goldbach-packet-energy-from-mangoldt"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.PacketLagEnergyIdentity",
+        "Conjectures.Goldbach.PacketWheelMaskedBudget",
+        "Conjectures.Goldbach.PacketShortWheelError",
+        "Conjectures.Goldbach.PacketEnergyFromLags",
+        "Conjectures.Goldbach.PacketShortOrderShell",
+        "Conjectures.Goldbach.PacketRemainingRationalShell",
+        "Conjectures.Goldbach.PacketEnergyFromRationalRegions",
+        "Conjectures.Goldbach.PacketEnergyFromMangoldt"
+      ],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketResonantPrimeEnergy",
       "file": "lean/Conjectures/Goldbach/PacketResonantPrimeEnergy.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-lag-energy-identity",
+            "L-goldbach-packet-wheel-masked-budget",
+            "L-goldbach-packet-short-wheel-error",
+            "L-goldbach-packet-long-wheel-excess"
+          ],
+          "bridge": "L-goldbach-packet-energy-from-lags",
+          "request_id": "fixed-budget-binary-packet"
+        },
+        {
+          "inputs": [
+            "L-goldbach-packet-short-order-shell",
+            "L-goldbach-packet-remaining-rational-shell",
+            "L-goldbach-packet-deep-spike-energy"
+          ],
+          "bridge": "L-goldbach-packet-energy-from-rational-regions",
+          "request_id": "fixed-budget-binary-packet"
+        },
+        {
+          "inputs": [
+            "L-goldbach-packet-mangoldt-resonant-energy"
+          ],
+          "bridge": "L-goldbach-packet-energy-from-mangoldt",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-short-centers-from-moduli",
@@ -23850,13 +24671,28 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-binary-orbit-second-moment",
+        "L-goldbach-packet-smooth-moduli-weight",
+        "L-goldbach-packet-short-period-large-prime-weight",
+        "L-goldbach-packet-short-centers-from-moduli"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketShortOrderCenterCount",
       "file": "lean/Conjectures/Goldbach/PacketShortOrderCenterCount.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-smooth-moduli-weight",
+            "L-goldbach-packet-short-period-large-prime-weight"
+          ],
+          "bridge": "L-goldbach-packet-short-centers-from-moduli",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-short-order-peak-overlap-from-full",
@@ -23894,13 +24730,26 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-rational-peak-far-tails",
+        "L-goldbach-packet-all-rational-model-mass",
+        "L-goldbach-packet-short-order-peak-overlap-from-full"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketShortOrderPeakOverlap",
       "file": "lean/Conjectures/Goldbach/PacketShortOrderPeakOverlap.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-all-rational-model-mass"
+          ],
+          "bridge": "L-goldbach-packet-short-order-peak-overlap-from-full",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-short-order-shell-from-model",
@@ -23938,13 +24787,27 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-rational-peak-excess",
+        "L-goldbach-packet-short-order-peak-overlap",
+        "L-goldbach-packet-short-order-shell-from-model"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "target",
       "module": "Conjectures.Goldbach.PacketShortOrderShell",
       "file": "lean/Conjectures/Goldbach/PacketShortOrderShell.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-rational-peak-excess",
+            "L-goldbach-packet-short-order-peak-overlap"
+          ],
+          "bridge": "L-goldbach-packet-short-order-shell-from-model",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-short-period-large-prime-weight",
@@ -23982,7 +24845,10 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-mask-log-decay",
+        "L-goldbach-packet-short-lag-envelope"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -24048,7 +24914,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-resonant-low-peaks"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "conditional",
@@ -24092,7 +24960,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-exponential-moment"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -24180,7 +25050,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-wheel-minor-leakage"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -24202,13 +25074,28 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-wheel-geometric",
+        "L-goldbach-packet-wheel-smooth-envelope",
+        "L-goldbach-packet-wheel-grid-tail",
+        "L-goldbach-packet-wheel-envelope-transfer"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
       "module": "Conjectures.Goldbach.PacketWheelMinorLeakage",
       "file": "lean/Conjectures/Goldbach/PacketWheelMinorLeakage.lean",
-      "route_source": "minor-truncation"
+      "route_source": "minor-truncation",
+      "static_reductions": [
+        {
+          "inputs": [
+            "L-goldbach-packet-wheel-smooth-envelope",
+            "L-goldbach-packet-wheel-grid-tail"
+          ],
+          "bridge": "L-goldbach-packet-wheel-envelope-transfer",
+          "request_id": "fixed-budget-binary-packet"
+        }
+      ]
     },
     {
       "id": "L-goldbach-packet-wheel-smooth-envelope",
@@ -24224,7 +25111,9 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-wheel-geometric"
+      ],
       "imports": [],
       "track": "minor-truncation",
       "role": "lemma",
@@ -24295,7 +25184,12 @@
       "challenge_only": true,
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-packet-lag-energy-identity",
+        "L-goldbach-packet-short-wheel-error",
+        "L-goldbach-packet-wheel-minor-leakage",
+        "L-goldbach-packet-progression-leakage"
+      ],
       "file": "lean/Conjectures/Goldbach/WheelModelLogSquareDecay.lean",
       "module": "Conjectures.Goldbach.WheelModelLogSquareDecay",
       "route_source": "minor-truncation"
@@ -24548,6 +25442,9 @@
       "challenge_only": true,
       "imports": [],
       "depends_on": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+      ],
       "file": "lean/Conjectures/Goldbach/ChenPairAdmissibleShifts.lean",
       "module": "Conjectures.Goldbach.ChenPairAdmissibleShifts",
       "route_source": "progressions"
@@ -24566,7 +25463,9 @@
       "source": "https://doi.org/10.1093/qmath/haac008",
       "program": "correlation",
       "track": "progressions",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-ratios-prescribed-classes"
+      ],
       "role": "target",
       "parallel": true,
       "challenge_only": true,
@@ -24611,11 +25510,20 @@
       "track": "progressions",
       "program": "correlation",
       "role": "target",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-unconditional-minor-five-sixths",
+        "L-goldbach-major-arc-abel-approximation",
+        "L-goldbach-multiplicative-large-sieve"
+      ],
       "imports": [],
       "parallel": true,
       "challenge_only": true,
       "source": "https://arxiv.org/html/2606.29559v1#S4.SS2",
+      "cut_imports": [
+        "Conjectures.Cuts.Refutef73dd19ed730d8e91e120a82",
+        "Conjectures.Cuts.Cuta66748c31e7dae88603b97c6",
+        "Conjectures.Cuts.Taskfa6ac3f46e1c59c671c0c60c"
+      ],
       "file": "lean/Conjectures/Goldbach/SevenFactorProductShift.lean",
       "module": "Conjectures.Goldbach.SevenFactorProductShift",
       "route_source": "progressions"
@@ -24746,7 +25654,19 @@
       "track": "representations",
       "program": "correlation",
       "role": "target",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-rough-fifth-mass",
+        "L-goldbach-reciprocal-chord-sum",
+        "L-goldbach-farey-initial-sieve-lower",
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-polynomial-fourier-transference",
+        "L-goldbach-farey-cube-sqrt-density-ratio",
+        "L-twin-primes-cofactor-two-linear-sieve",
+        "L-goldbach-dyn-thin-window-exceptions",
+        "L-goldbach-frontier-vaughan-type1-elimination",
+        "L-goldbach-finite-large-sieve",
+        "L-goldbach-short-progressions-mean-theta"
+      ],
       "imports": [],
       "parallel": true,
       "challenge_only": true,
@@ -24773,7 +25693,9 @@
       "parallel": true,
       "challenge_only": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "file": "lean/Conjectures/Goldbach/BeattyCommonExceptions.lean",
       "module": "Conjectures.Goldbach.BeattyCommonExceptions",
       "route_source": "representations"
@@ -25039,7 +25961,11 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/research/problems/goldbach/routes/representations/beaumont-geometric-tools.md",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-dyn-thin-window-exceptions",
+        "L-goldbach-low-skirt-from-short-progressions"
+      ],
       "track": "representations",
       "role": "lemma",
       "imports": [],
@@ -25241,7 +26167,8 @@
       "program": "correlation",
       "parallel": true,
       "depends_on": [
-        "L-goldbach-dyn-interior-box"
+        "L-goldbach-dyn-interior-box",
+        "L-goldbach-dyadic-cell-short-prime-floor"
       ],
       "module": "Conjectures.Goldbach.DynBlockFirstMass",
       "file": "lean/Conjectures/Goldbach/DynBlockFirstMass.lean",
@@ -25695,7 +26622,15 @@
       "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/research/problems/goldbach/routes/representations/dynamical-hitting.md",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-dyn-block-first-mass",
+        "L-goldbach-dyn-block-collision-budget",
+        "L-goldbach-dyn-short-restricted-power-saving",
+        "L-goldbach-dyn-ultrashort-restricted-hit",
+        "L-goldbach-estermann-almost-all-polylog",
+        "L-goldbach-continuous-parseval",
+        "L-goldbach-frontier-skirt-polylog-moduli"
+      ],
       "module": "Conjectures.Goldbach.DynThinWindowExceptions",
       "file": "lean/Conjectures/Goldbach/DynThinWindowExceptions.lean",
       "imports": [],
@@ -25855,7 +26790,9 @@
       "source": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-progression-error"
+      ],
       "imports": [],
       "track": "representations",
       "role": "lemma",
@@ -25990,7 +26927,9 @@
       "source": "https://arxiv.org/pdf/1910.05187v2",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-frontier-grh-medium-zones"
+      ],
       "role": "lemma",
       "file": "lean/Conjectures/Goldbach/GrimmeltLogEndpoint.lean",
       "module": "Conjectures.Goldbach.GrimmeltLogEndpoint",
@@ -26017,6 +26956,11 @@
       "challenge_only": true,
       "imports": [],
       "depends_on": [],
+      "cut_imports": [
+        "Conjectures.Cuts.Cut218d855612afdaffe0ceaada",
+        "Conjectures.Cuts.Task71799e0ede6b7191722a0363",
+        "Conjectures.Cuts.Task31e1f893f221331ee19710f3"
+      ],
       "file": "lean/Conjectures/Goldbach/MixedPiatetskiShapiroAsymptotic.lean",
       "module": "Conjectures.Goldbach.MixedPiatetskiShapiroAsymptotic",
       "route_source": "representations"
@@ -26114,7 +27058,9 @@
       "role": "target",
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-frontier-grh-medium-zones"
+      ],
       "file": "lean/Conjectures/Goldbach/ShortWindowImprovedDensity.lean",
       "module": "Conjectures.Goldbach.ShortWindowImprovedDensity",
       "route_source": "representations"
@@ -26133,7 +27079,9 @@
       "source": "https://arxiv.org/pdf/1910.05187v2",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-frontier-grh-medium-zones"
+      ],
       "role": "lemma",
       "file": "lean/Conjectures/Goldbach/ShortWindowPowerExceptions.lean",
       "module": "Conjectures.Goldbach.ShortWindowPowerExceptions",
@@ -26224,8 +27172,12 @@
       "role": "target",
       "challenge_only": true,
       "parallel": true,
-      "imports": [],
-      "depends_on": [],
+      "imports": [
+        "Conjectures.Goldbach.RatiosUniformPrimePairs"
+      ],
+      "depends_on": [
+        "L-goldbach-ratios-uniform-prime-pairs"
+      ],
       "file": "lean/Conjectures/Goldbach/SelbergThetaSingleLog.lean",
       "module": "Conjectures.Goldbach.SelbergThetaSingleLog",
       "route_source": "rh-grh-windows"
@@ -26339,7 +27291,9 @@
       "role": "target",
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-shifted-prime-square-layers"
+      ],
       "file": "lean/Conjectures/Goldbach/LiouvilleShiftedPrimes.lean",
       "module": "Conjectures.Goldbach.LiouvilleShiftedPrimes",
       "route_source": "rough-fifth-parity"
@@ -26359,8 +27313,12 @@
       "program": "correlation",
       "role": "target",
       "parallel": true,
-      "depends_on": [],
-      "imports": [],
+      "depends_on": [
+        "L-goldbach-wheel-local-parity-countermodel"
+      ],
+      "imports": [
+        "Conjectures.Goldbach.WheelLocalParityCountermodel"
+      ],
       "file": "lean/Conjectures/Goldbach/MoebiusGoldbachComplement.lean",
       "module": "Conjectures.Goldbach.MoebiusGoldbachComplement",
       "track": "rough-fifth-parity",
@@ -26383,7 +27341,10 @@
       "role": "conditional",
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-progression-error",
+        "L-goldbach-farey-hyperbola-rectangles"
+      ],
       "file": "lean/Conjectures/Goldbach/MoebiusShiftedPrimesLargeShift.lean",
       "module": "Conjectures.Goldbach.MoebiusShiftedPrimesLargeShift",
       "route_source": "rough-fifth-parity"
@@ -26438,7 +27399,10 @@
         "zh": "存在固定的 0<η<2/5，对每个充分大偶数 N，同一粗糙候选集 C 上补数的 Liouville 符号之和至多为 (2/5−η)|C|。",
         "en": "For one fixed 0<η<2/5 and every sufficiently large even N, the sum of the Liouville signs of the complements on the same sifted set is at most (2/5−η)|C|."
       },
-      "imports": [],
+      "imports": [
+        "Conjectures.Goldbach.MoebiusShiftedPrimesLargeShift",
+        "Conjectures.Goldbach.UnitaryMoebiusSignPatterns"
+      ],
       "program": "correlation",
       "brief": {
         "zh": "对各个指定偶数单侧控制 p 为素数时的 λ(N−p)。该和包括三个和四个素因子的补数；粗糙集合中不可预先只保留素数及半素数。文献提供相关的莫比乌斯扭曲分布思路，并未证明这个 Liouville 预算。",
@@ -26450,7 +27414,12 @@
       "role": "target",
       "module": "Conjectures.Goldbach.RoughFifthLiouville",
       "file": "lean/Conjectures/Goldbach/RoughFifthLiouville.lean",
-      "route_source": "rough-fifth-parity"
+      "route_source": "rough-fifth-parity",
+      "depends_on": [
+        "L-goldbach-liouville-shifted-primes",
+        "L-goldbach-moebius-shifted-primes-large-shift",
+        "L-goldbach-unitary-moebius-sign-patterns"
+      ]
     },
     {
       "id": "L-goldbach-rough-fifth-mass",
@@ -26554,7 +27523,9 @@
       "role": "target",
       "parallel": true,
       "imports": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-arc-major-floor"
+      ],
       "file": "lean/Conjectures/Goldbach/UnitaryMoebiusSignPatterns.lean",
       "module": "Conjectures.Goldbach.UnitaryMoebiusSignPatterns",
       "route_source": "rough-fifth-parity"
@@ -26574,7 +27545,11 @@
       "program": "correlation",
       "role": "target",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-progression-error",
+        "L-goldbach-farey-cube-sqrt-density-ratio",
+        "L-goldbach-farey-initial-sieve-lower"
+      ],
       "imports": [],
       "track": "rough-fifth-parity",
       "file": "lean/Conjectures/Goldbach/WheelLocalParityCountermodel.lean",
@@ -26680,7 +27655,9 @@
       "source": "https://arxiv.org/pdf/math/0201299",
       "program": "correlation",
       "parallel": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-binary-shift-order-tail"
+      ],
       "imports": [],
       "track": "series",
       "role": "target",
@@ -26885,7 +27862,9 @@
       "program": "correlation",
       "parallel": true,
       "assumptions": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-b13-residual-short-window-concentration"
+      ],
       "role": "lemma",
       "imports": [],
       "file": "lean/Conjectures/Goldbach/B13ResidualDyadicMeanSquare.lean",
@@ -26931,7 +27910,13 @@
       "program": "correlation",
       "parallel": true,
       "assumptions": [],
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-b13-nondividing-residue-reduction",
+        "L-goldbach-b13-bounded-step-product-saving",
+        "L-goldbach-b13-far-inner-arithmetic-cuts",
+        "L-goldbach-farey-hyperbola-rectangles",
+        "L-goldbach-mixed-b13-short-even-mean"
+      ],
       "role": "lemma",
       "imports": [],
       "file": "lean/Conjectures/Goldbach/B13ResidualShortWindowConcentration.lean",
@@ -27235,7 +28220,10 @@
       "imports": [],
       "track": "theta-reflection",
       "role": "lemma",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-dyadic-cell-short-prime-floor",
+        "L-goldbach-rough-fifth-mass"
+      ],
       "module": "Conjectures.Goldbach.CentralPrimeAlmostPrimeSeven",
       "file": "lean/Conjectures/Goldbach/CentralPrimeAlmostPrimeSeven.lean",
       "route_source": "theta-reflection"
@@ -27483,7 +28471,9 @@
       "source": "https://arxiv.org/abs/2608.14777",
       "program": "correlation",
       "track": "vaughan-bilinear",
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "role": "target",
       "parallel": true,
       "challenge_only": true,
@@ -27509,7 +28499,9 @@
       "role": "target",
       "parallel": true,
       "challenge_only": true,
-      "depends_on": [],
+      "depends_on": [
+        "L-goldbach-grh-goldbach-exception-density"
+      ],
       "imports": [],
       "file": "lean/Conjectures/Goldbach/PrimeSquareDenominatorCancellation.lean",
       "module": "Conjectures.Goldbach.PrimeSquareDenominatorCancellation",
@@ -27678,6 +28670,9 @@
       "imports": [
         "Conjectures.Goldbach.FrontierMedcoreModelFloor"
       ],
+      "cut_imports": [
+        "Conjectures.Cuts.Task5aa871ac442c97a2fb9b9b80"
+      ],
       "file": "lean/Conjectures/Goldbach/WideRemainderInnerFloor.lean",
       "module": "Conjectures.Goldbach.WideRemainderInnerFloor",
       "route_source": "wide-arc-signed-remainder"
@@ -27698,7 +28693,8 @@
       "program": "correlation",
       "role": "lemma",
       "depends_on": [
-        "L-goldbach-skirt-paired-annulus-kernel"
+        "L-goldbach-skirt-paired-annulus-kernel",
+        "L-goldbach-frontier-grh-medium-zones"
       ],
       "parallel": true,
       "challenge_only": false,
@@ -27758,7 +28754,8 @@
         "L-goldbach-frontier-skirt-polylog-moduli",
         "L-goldbach-wide-remainder-inner-floor",
         "L-goldbach-wide-remainder-outer-floor",
-        "L-goldbach-wide-signed-remainder-bridge"
+        "L-goldbach-wide-signed-remainder-bridge",
+        "L-goldbach-frontier-grh-medium-zones"
       ],
       "parallel": true,
       "challenge_only": true,
@@ -27783,7 +28780,12 @@
         "en": "Fix both test vectors and compare their norms with one normalization. Arithmetic matching and strict separation remain open. Start with the central first moment, the sieve envelope or the local second moment; these allow exceptional targets."
       },
       "feeds": [
-        "representations"
+        "representations",
+        "odd-character-interference",
+        "dyadic-reflection",
+        "farey-inverse-sieve",
+        "linnik-all-range",
+        "exceptions"
       ]
     },
     {
@@ -27798,7 +28800,8 @@
       },
       "feeds": [
         "powers",
-        "exceptions"
+        "exceptions",
+        "representations"
       ]
     },
     {
@@ -27843,7 +28846,8 @@
       },
       "feeds": [
         "series",
-        "rational-model"
+        "rational-model",
+        "exceptions"
       ]
     },
     {
@@ -27857,7 +28861,10 @@
         "en": "Normalize local counts and control truncated products for the major-arc main term."
       },
       "feeds": [
-        "arc-budget"
+        "arc-budget",
+        "exceptions",
+        "farey-inverse-sieve",
+        "linnik-all-range"
       ]
     },
     {
@@ -27871,7 +28878,8 @@
         "en": "Use character orthogonality, inversion and energy on a finite cyclic group as an independent coefficient model."
       },
       "feeds": [
-        "integrals"
+        "integrals",
+        "finite-rfc-third"
       ]
     },
     {
@@ -27886,7 +28894,9 @@
       },
       "feeds": [
         "arc-budget",
-        "exceptions"
+        "exceptions",
+        "minor-truncation",
+        "linnik-all-range"
       ]
     },
     {
@@ -27939,7 +28949,9 @@
         "zh": "这些任务可给出几乎处处的结果。要排除最后一个例外，还需要逐点输入或把整数计数严格压到一以下。",
         "en": "These estimates can give almost-all results. Eliminating the last exception needs pointwise information or an exceptional count strictly below one."
       },
-      "feeds": []
+      "feeds": [
+        "exceptional-set-four-sevenths"
+      ]
     },
     {
       "id": "rh-strip-geometry",
@@ -27980,7 +28992,8 @@
         "en": "Follow prim_zero; separate nonvanishing, product stability and the total cost."
       },
       "feeds": [
-        "progressions"
+        "progressions",
+        "explicit-sieve-analytic-inputs"
       ]
     },
     {
@@ -28036,7 +29049,9 @@
         "en": "Check the upstream all-moduli zero statement and derive from the project's grh-progression-error endpoint bound. Keep GRH explicit."
       },
       "feeds": [
-        "progressions"
+        "progressions",
+        "arc-budget",
+        "exceptions"
       ]
     },
     {
@@ -28092,7 +29107,8 @@
         "en": "Keep the original arcs and frequency. Use the short support and Parseval on the small terms, then study the signed bulk."
       },
       "feeds": [
-        "arc-budget"
+        "arc-budget",
+        "exceptions"
       ]
     },
     {
@@ -28106,7 +29122,9 @@
         "en": "Partition minor arcs into medium core, skirt, and deep zones; prove unconditional Fejér model positivity; and split medium-arc approximation into 5 open sub-conjectures across Siegel, Gallagher, and BV modulus bands."
       },
       "feeds": [
-        "arc-budget"
+        "arc-budget",
+        "exceptions",
+        "representations"
       ]
     },
     {
@@ -28121,7 +29139,9 @@
       },
       "feeds": [
         "frontier-medium-arc-scales",
-        "arc-budget"
+        "arc-budget",
+        "exceptions",
+        "representations"
       ]
     },
     {
@@ -28135,7 +29155,9 @@
         "en": "A refutation of the deep fourth-moment bound is under review (#2508). Positive claims on that task are paused pending kernel verification. The three-quarters estimate and second-moment/anti-spike transfer remain open."
       },
       "feeds": [
-        "arc-budget"
+        "arc-budget",
+        "exceptional-set-four-sevenths",
+        "exceptions"
       ]
     },
     {
@@ -28150,7 +29172,11 @@
       },
       "feeds": [
         "frontier-medium-arc-scales",
-        "arc-budget"
+        "arc-budget",
+        "exceptions",
+        "minor-truncation",
+        "representations",
+        "wide-arc-signed-remainder"
       ]
     },
     {
@@ -28178,7 +29204,8 @@
         "zh": "为每个次弧点找到既约有理逼近，控制该逼近下一个分母长度区间上的倒弦长之和，并将指数和的一致估计转化为三元傅里叶系数的上界。"
       },
       "feeds": [
-        "arc-budget"
+        "arc-budget",
+        "representations"
       ],
       "route_source": "bilinear-minor-dispersion"
     },
@@ -28210,7 +29237,8 @@
       "feeds": [
         "frontier-grh-and-zero-chains",
         "frontier-medium-arc-scales",
-        "odd-character-interference"
+        "odd-character-interference",
+        "dyadic-reflection"
       ],
       "route_source": "character-arc-windows"
     },
@@ -28339,7 +29367,12 @@
         "rh-grh-windows",
         "progressions",
         "finite-rfc-third",
-        "large-sieve-dispersion"
+        "large-sieve-dispersion",
+        "arc-budget",
+        "exceptions",
+        "finite-rfc-fourth",
+        "linnik-all-range",
+        "weak-chen-bounds"
       ],
       "route_source": "explicit-sieve-analytic-inputs"
     },
@@ -28356,7 +29389,11 @@
       "feeds": [
         "frontier-type2-dyadic-matrix",
         "frontier-medium-arc-scales",
-        "representations"
+        "representations",
+        "exceptions",
+        "farey-inverse-sieve",
+        "finite-rfc-third",
+        "wide-arc-signed-remainder"
       ],
       "route_source": "explicit-skirt-inputs"
     },
@@ -28371,7 +29408,10 @@
         "en": "Label the central denominator pairs on a single Farey insertion layer by their inverses. Compare full-window CRT counts with modular hyperbola counts in subwindows, then group sieve losses by the least prime factor."
       },
       "feeds": [
-        "representations"
+        "representations",
+        "exceptions",
+        "rough-fifth-parity",
+        "signed-factor-windows"
       ],
       "route_source": "farey-inverse-sieve"
     },
@@ -28418,7 +29458,8 @@
         "en": "Verify prime pairs above the computation boundary, lift the rough-number wheel and count square remainders among Chen candidates."
       },
       "feeds": [
-        "representations"
+        "representations",
+        "finite-rfc-third"
       ],
       "route_source": "finite-rfc-second"
     },
@@ -28433,7 +29474,9 @@
         "en": "Verify further prime pairs above the published cutoff, bound errors on fixed major arcs and improve the finite-range factor and Chen count estimates."
       },
       "feeds": [
-        "representations"
+        "representations",
+        "exceptions",
+        "weak-chen-bounds"
       ],
       "route_source": "finite-rfc-third"
     },
@@ -28505,7 +29548,9 @@
       },
       "feeds": [
         "rational-model",
-        "arc-budget"
+        "arc-budget",
+        "exceptions",
+        "progressions"
       ],
       "route_source": "major-arc-model-assembly"
     },
@@ -28521,7 +29566,8 @@
       },
       "feeds": [
         "arc-budget",
-        "exceptions"
+        "exceptions",
+        "rh-grh-windows"
       ],
       "route_source": "ratios-conditional"
     },
@@ -28537,7 +29583,9 @@
       },
       "feeds": [
         "representations",
-        "arc-budget"
+        "arc-budget",
+        "exceptions",
+        "explicit-sieve-analytic-inputs"
       ],
       "route_source": "rough-fifth-parity"
     },
@@ -28553,7 +29601,9 @@
       },
       "feeds": [
         "arc-budget",
-        "exceptions"
+        "exceptions",
+        "explicit-sieve-analytic-inputs",
+        "progressions"
       ],
       "route_source": "selberg-large-sieve-and-power-saving"
     },
@@ -28569,7 +29619,9 @@
       },
       "feeds": [
         "frontier-type2-dyadic-matrix",
-        "frontier-moment-antispike"
+        "frontier-moment-antispike",
+        "exceptions",
+        "finite-rfc-third"
       ],
       "route_source": "signed-factor-windows"
     },
@@ -28600,7 +29652,8 @@
       },
       "feeds": [
         "arc-budget",
-        "exceptions"
+        "exceptions",
+        "representations"
       ],
       "route_source": "unconditional-circle-milestones"
     },
@@ -28615,7 +29668,8 @@
         "zh": "在次弧系数的一类和二类指数和中保留乘积截断与频率间距。"
       },
       "feeds": [
-        "arc-budget"
+        "arc-budget",
+        "farey-inverse-sieve"
       ],
       "route_source": "vaughan-bilinear"
     },
@@ -28645,7 +29699,8 @@
         "en": "Reuse the proved low-modulus skirt and split the remaining widened arcs by distance to rational points."
       },
       "feeds": [
-        "frontier-medium-arc-scales"
+        "frontier-medium-arc-scales",
+        "exceptional-set-four-sevenths"
       ],
       "route_source": "wide-arc-signed-remainder"
     }

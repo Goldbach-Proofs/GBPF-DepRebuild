@@ -16,5 +16,14 @@
   "challenge_only": true,
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [
+    "L-goldbach-polynomial-fourier-transference",
+    "L-goldbach-farey-initial-sieve-lower",
+    "L-goldbach-farey-cube-sqrt-density-ratio",
+    "L-twin-primes-cofactor-two-linear-sieve",
+    "L-goldbach-dyn-thin-window-exceptions",
+    "L-goldbach-frontier-vaughan-type1-elimination",
+    "L-goldbach-finite-large-sieve",
+    "L-goldbach-short-progressions-mean-theta"
+  ]
 }

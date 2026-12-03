@@ -16,5 +16,8 @@
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "imports": []
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Task20c84ec9385d1d3d93b0cb34"
+  ]
 }

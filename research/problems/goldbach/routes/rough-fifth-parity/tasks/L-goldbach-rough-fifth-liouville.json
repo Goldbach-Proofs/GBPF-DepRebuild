@@ -5,7 +5,10 @@
     "zh": "存在固定的 0<η<2/5，对每个充分大偶数 N，同一粗糙候选集 C 上补数的 Liouville 符号之和至多为 (2/5−η)|C|。",
     "en": "For one fixed 0<η<2/5 and every sufficiently large even N, the sum of the Liouville signs of the complements on the same sifted set is at most (2/5−η)|C|."
   },
-  "imports": [],
+  "imports": [
+    "Conjectures.Goldbach.MoebiusShiftedPrimesLargeShift",
+    "Conjectures.Goldbach.UnitaryMoebiusSignPatterns"
+  ],
   "program": "correlation",
   "brief": {
     "zh": "对各个指定偶数单侧控制 p 为素数时的 λ(N−p)。该和包括三个和四个素因子的补数；粗糙集合中不可预先只保留素数及半素数。文献提供相关的莫比乌斯扭曲分布思路，并未证明这个 Liouville 预算。",

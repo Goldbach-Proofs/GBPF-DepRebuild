@@ -13,6 +13,14 @@
   "program": "grh",
   "role": "target",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-linnik-ten-all-range-reduction",
+    "L-goldbach-linnik-ten-binary-bridge",
+    "L-goldbach-linnik-ten-high-range-reduction",
+    "L-goldbach-linnik-short-interval-bridge-wide",
+    "L-goldbach-short-interval-four-fifths-grh",
+    "L-goldbach-linnik-ten-slab-range-grh",
+    "L-goldbach-linnik-ten-tail-range-grh"
+  ],
   "imports": []
 }

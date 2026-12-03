@@ -12,7 +12,12 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-packet-wheel-geometric",
+    "L-goldbach-packet-wheel-smooth-envelope",
+    "L-goldbach-packet-wheel-grid-tail",
+    "L-goldbach-packet-wheel-envelope-transfer"
+  ],
   "imports": [],
   "track": "minor-truncation",
   "role": "lemma",

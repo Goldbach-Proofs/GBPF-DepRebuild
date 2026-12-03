@@ -16,7 +16,8 @@
   "depends_on": [
     "L-goldbach-rfc11-top316-anchor-bank",
     "L-goldbach-rfc11-top316-six-repairs",
-    "L-goldbach-rfc11-descending-tail"
+    "L-goldbach-rfc11-descending-tail",
+    "L-goldbach-rfc11-top316-first-bank-cover"
   ],
   "imports": [
     "Conjectures.Goldbach.Rfc11Top316AnchorBank",

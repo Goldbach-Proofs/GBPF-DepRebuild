@@ -12,7 +12,9 @@
   "source": "https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf#page=3",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-frontier-skirt-polylog-moduli"
+  ],
   "imports": [],
   "track": "explicit-skirt-inputs",
   "role": "lemma",

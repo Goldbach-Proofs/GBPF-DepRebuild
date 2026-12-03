@@ -17,7 +17,8 @@
   "challenge_only": true,
   "depends_on": [
     "L-goldbach-continuous-parseval",
-    "L-goldbach-estermann-almost-all-polylog"
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-digital-sparse-weight-slices"
   ],
   "imports": [
     "Conjectures.Goldbach.ContinuousParseval",

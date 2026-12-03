@@ -9,9 +9,12 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlencode
 
-from build_catalogue import build, read, register_community_imports, write
+from build_catalogue import (
+    COMMUNITY_PROOF, CUT_MODULE, build, parse_lean_imports, read, register_community_imports, write,
+)
 
 BRANCH = "automation/proof-imports"
+SYNCED_GAP_FIELDS = ("imports", "depends_on", "cut_imports", "static_reductions")
 
 
 def pending_imports(base):
@@ -20,10 +23,30 @@ def pending_imports(base):
         gap for desk in read(paths[1]).values() for gap in desk["gaps"]
     ]
     available = {g["id"]: g["module"] for g in gaps if (base / g["file"]).is_file()}
-    return any(g["id"] not in available and any(
+    by_module = {
+        g["module"]: g["id"]
+        for g in gaps
+        if "module" in g and COMMUNITY_PROOF.fullmatch(g["module"])
+    }
+    if any(g["id"] not in available and any(
         dep in available and available[dep] not in g.get("imports", [])
         for dep in g.get("depends_on", [])
-    ) for g in gaps)
+    ) for g in gaps):
+        return True
+    for g in gaps:
+        if g["id"] not in available:
+            continue
+        proof = base / g["file"]
+        if proof.is_symlink() or not proof.is_file():
+            continue
+        existing_deps = set(g.get("depends_on", []))
+        existing_cuts = set(g.get("cut_imports", []))
+        for imp in parse_lean_imports(proof.read_text(encoding="utf-8", errors="replace")):
+            if imp in by_module and by_module[imp] != g["id"] and by_module[imp] not in existing_deps:
+                return True
+            if CUT_MODULE.fullmatch(imp) and imp not in existing_cuts:
+                return True
+    return False
 
 
 def pending_import_pull(app, repo, *, max_pages=20):
@@ -113,7 +136,13 @@ def open_import_pr(app, store, root, repo, revision_tree, git_blob):
                 target.write_bytes(before[member.name])
         research = stage / "research"
         data = build(research)
-        register_community_imports(research, data, proof_available=available)
+        register_community_imports(
+            research, data, proof_available=available,
+            read_proof=lambda rel: (base / rel).read_bytes() if available(rel) else None,
+        )
+        for name, catalogue in data.items():
+            write(research / name, catalogue)
+        data = build(research)
         for name, catalogue in data.items():
             path = research / name
             if catalogue != read(path):
@@ -125,14 +154,24 @@ def open_import_pr(app, store, root, repo, revision_tree, git_blob):
                 continue
             previous, updated = json.loads(old), json.loads(new)
             if "/tasks/" in name:
-                previous["imports"] = updated.get("imports", [])
+                for field in SYNCED_GAP_FIELDS:
+                    if field in updated:
+                        previous[field] = updated[field]
+                    else:
+                        previous.pop(field, None)
             else:
                 old_desks = [previous] if name.endswith("/gaps.json") else previous.values()
                 new_desks = [updated] if name.endswith("/gaps.json") else updated.values()
                 for old_desk, new_desk in zip(old_desks, new_desks, strict=True):
+                    if "tracks" in old_desk and "tracks" in new_desk:
+                        for old_track, new_track in zip(old_desk["tracks"], new_desk["tracks"], strict=True):
+                            old_track["feeds"] = new_track.get("feeds", [])
                     for old_gap, new_gap in zip(old_desk["gaps"], new_desk["gaps"], strict=True):
-                        if old_gap.get("imports", []) != new_gap.get("imports", []):
-                            old_gap["imports"] = new_gap["imports"]
+                        for field in SYNCED_GAP_FIELDS:
+                            if field in new_gap:
+                                old_gap[field] = new_gap[field]
+                            else:
+                                old_gap.pop(field, None)
             if previous != updated:
                 raise ValueError(f"Automatic import registration would change other fields: {name}")
             blob = app.request("POST", f"{repo}/git/blobs",

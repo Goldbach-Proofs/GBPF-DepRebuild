@@ -15,6 +15,8 @@
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-binary-shift-exception-union"
+  ],
   "imports": []
 }

@@ -12,7 +12,12 @@
   "source": "https://arxiv.org/pdf/math/0201299",
   "program": "exceptions",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-deep-three-quarters-exceptional-zero-criterion",
+    "L-goldbach-dyadic-cell-short-prime-floor",
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-rough-fifth-mass"
+  ],
   "imports": [],
   "track": "exceptions",
   "role": "target",

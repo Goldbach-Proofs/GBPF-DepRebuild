@@ -15,6 +15,10 @@
   "role": "target",
   "challenge_only": true,
   "parallel": true,
-  "imports": [],
-  "depends_on": []
+  "imports": [
+    "Conjectures.Goldbach.RatiosUniformPrimePairs"
+  ],
+  "depends_on": [
+    "L-goldbach-ratios-uniform-prime-pairs"
+  ]
 }

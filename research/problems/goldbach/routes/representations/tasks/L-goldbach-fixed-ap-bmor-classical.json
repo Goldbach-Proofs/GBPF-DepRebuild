@@ -12,7 +12,9 @@
   "source": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-grh-progression-error"
+  ],
   "imports": [],
   "track": "representations",
   "role": "lemma"

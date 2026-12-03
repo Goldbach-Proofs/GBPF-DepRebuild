@@ -12,7 +12,9 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f4f754c4709c0c1b2dbc67e4c8f74ce2475b8935/research/ROADMAP.md",
   "program": "exceptions",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-binary-shift-sieve-cost"
+  ],
   "imports": [],
   "track": "exceptions",
   "role": "target",

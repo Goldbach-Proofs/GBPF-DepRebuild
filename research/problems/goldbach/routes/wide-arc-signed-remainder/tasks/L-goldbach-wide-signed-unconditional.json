@@ -18,7 +18,8 @@
     "L-goldbach-frontier-skirt-polylog-moduli",
     "L-goldbach-wide-remainder-inner-floor",
     "L-goldbach-wide-remainder-outer-floor",
-    "L-goldbach-wide-signed-remainder-bridge"
+    "L-goldbach-wide-signed-remainder-bridge",
+    "L-goldbach-frontier-grh-medium-zones"
   ],
   "parallel": true,
   "challenge_only": true,

@@ -15,5 +15,8 @@
   "role": "conditional",
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [
+    "L-goldbach-grh-progression-error",
+    "L-goldbach-farey-hyperbola-rectangles"
+  ]
 }

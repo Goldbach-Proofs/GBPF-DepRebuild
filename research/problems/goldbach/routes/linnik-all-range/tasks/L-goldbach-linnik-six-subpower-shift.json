@@ -12,9 +12,13 @@
   "source": "https://arxiv.org/html/2610.15784v1#S1",
   "program": "correlation",
   "track": "linnik-all-range",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-linnik-six-forbidden-exponents"
+  ],
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "imports": []
+  "imports": [
+    "Conjectures.Goldbach.LinnikSixForbiddenExponents"
+  ]
 }

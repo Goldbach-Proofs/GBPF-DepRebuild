@@ -120,7 +120,8 @@ class CatalogueTests(unittest.TestCase):
     def test_new_route_labels_and_dependencies(self):
         from graphlib import TopologicalSorter
 
-        by_id = {g["id"]: g for g in GAPS}
+        all_gaps = GAPS + [gap for problem in PROBLEMS.values() for gap in problem["gaps"]]
+        by_id = {g["id"]: g for g in all_gaps}
         graph = TopologicalSorter()
         seen = set()
         for track, prefix in (("theta-reflection", "TH"), ("odd-character-interference", "OC")):
@@ -139,6 +140,32 @@ class CatalogueTests(unittest.TestCase):
                     self.assertIn(dep, by_id)
                 graph.add(g["id"], *g["depends_on"])
         list(graph.static_order())
+
+    def test_global_cross_desk_dag_and_static_reductions(self):
+        from graphlib import TopologicalSorter
+
+        all_gaps = GAPS + [gap for problem in PROBLEMS.values() for gap in problem["gaps"]]
+        by_id = {g["id"]: g for g in all_gaps}
+        graph = TopologicalSorter()
+        reduction_count = 0
+        for g in all_gaps:
+            deps = g.get("depends_on", [])
+            for dep in deps:
+                self.assertIn(dep, by_id, g["id"])
+            graph.add(g["id"], *deps)
+            for red in g.get("static_reductions", []):
+                reduction_count += 1
+                self.assertTrue(red["inputs"])
+                self.assertIn(red["bridge"], by_id)
+                for inp in red["inputs"]:
+                    self.assertIn(inp, by_id)
+                    self.assertIn(inp, deps)
+                self.assertIn(red["bridge"], deps)
+        list(graph.static_order())
+        self.assertGreaterEqual(reduction_count, 20)
+        # Verify real proof imports and change-sets were reconciled into depends_on.
+        self.assertTrue(by_id["L-goldbach-linnik-ten-all-even-grh"]["depends_on"])
+        self.assertIn("L-twin-primes-unconditional-short", by_id["L-goldbach-bv-endpoint-split"]["depends_on"])
 
     def test_mellin_windows_allow_nonzero_compactly_supported_functions(self):
         # At the pinned Mathlib revision the top ContDiff order denotes analyticity.

@@ -20,5 +20,8 @@
   "challenge_only": false,
   "imports": [
     "Conjectures.Goldbach.FrontierMedcoreModelFloor"
+  ],
+  "cut_imports": [
+    "Conjectures.Cuts.Task5aa871ac442c97a2fb9b9b80"
   ]
 }

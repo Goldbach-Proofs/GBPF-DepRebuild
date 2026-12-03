@@ -13,7 +13,11 @@
   "program": "correlation",
   "role": "target",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-grh-progression-error",
+    "L-goldbach-farey-cube-sqrt-density-ratio",
+    "L-goldbach-farey-initial-sieve-lower"
+  ],
   "imports": [],
   "track": "rough-fifth-parity"
 }

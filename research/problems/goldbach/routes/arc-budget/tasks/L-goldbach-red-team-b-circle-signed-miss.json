@@ -11,7 +11,9 @@
   },
   "depends_on": [
     "L-goldbach-log-correlation-iff",
-    "L-goldbach-minor-saving-iff-major-upper"
+    "L-goldbach-minor-saving-iff-major-upper",
+    "L-goldbach-grh-progression-error",
+    "L-goldbach-arc-disjoint"
   ],
   "imports": [
     "Conjectures.Goldbach.LogCorrelationIff",

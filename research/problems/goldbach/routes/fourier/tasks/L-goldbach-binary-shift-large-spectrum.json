@@ -12,7 +12,9 @@
   "source": "https://arxiv.org/pdf/math/0201299",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-binary-shift-fourier-fourth"
+  ],
   "imports": [],
   "track": "fourier",
   "role": "target",

@@ -13,11 +13,19 @@
   "depends_on": [
     "L-goldbach-explicit-psi-sub-theta",
     "L-goldbach-abel-theta-to-pi-li",
-    "L-goldbach-gm-unsmooth-psi-ap"
+    "L-goldbach-gm-unsmooth-psi-ap",
+    "L-goldbach-gm-dirichlet-zero-count",
+    "L-goldbach-gm-primitive-euler-loss",
+    "L-goldbach-gm-smoothed-explicit-formula",
+    "L-goldbach-gm-smoothing-kernel-mellin",
+    "L-goldbach-rh-schoenfeld-psi"
   ],
   "imports": [],
   "parallel": true,
   "source": "https://arxiv.org/abs/2208.01229",
   "track": "explicit-sieve-analytic-inputs",
-  "role": "conditional"
+  "role": "conditional",
+  "cut_imports": [
+    "Conjectures.Cuts.Task2cd45dcb6a324c35c44bc6fc"
+  ]
 }

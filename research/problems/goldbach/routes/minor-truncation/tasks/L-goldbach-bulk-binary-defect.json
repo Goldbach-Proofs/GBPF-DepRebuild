@@ -12,8 +12,15 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2325",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
-  "imports": [],
+  "depends_on": [
+    "L-goldbach-bulk-clipped-defect-cap",
+    "L-goldbach-bulk-off-coherence",
+    "L-goldbach-bulk-off-coherence-transfer"
+  ],
+  "imports": [
+    "Conjectures.Goldbach.BulkClippedDefectCap",
+    "Conjectures.Goldbach.BulkOffCoherenceTransfer"
+  ],
   "track": "minor-truncation",
   "role": "target",
   "module": "Conjectures.Goldbach.BulkBinaryDefect",

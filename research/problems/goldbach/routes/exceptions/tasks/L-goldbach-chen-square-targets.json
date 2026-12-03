@@ -16,5 +16,12 @@
   "challenge_only": true,
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Cut7efff205cefc119489df1080",
+    "Conjectures.Cuts.Task763de5f85b2797f6b7a9f994",
+    "Conjectures.Cuts.Task499aafec0108780dbe144c35",
+    "Conjectures.Cuts.Task29b8bb2aa376cb5aa234a647",
+    "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+  ]
 }

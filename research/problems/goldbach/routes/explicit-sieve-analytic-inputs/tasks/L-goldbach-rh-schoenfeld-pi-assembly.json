@@ -13,7 +13,8 @@
   "depends_on": [
     "L-goldbach-explicit-psi-sub-theta",
     "L-goldbach-abel-theta-to-pi-li",
-    "L-goldbach-rh-schoenfeld-psi"
+    "L-goldbach-rh-schoenfeld-psi",
+    "L-goldbach-mertens-small-range-cert"
   ],
   "imports": [],
   "parallel": true,

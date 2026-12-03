@@ -18,7 +18,8 @@
     "Conjectures.Goldbach.PrimitivePartnerCubicMass"
   ],
   "depends_on": [
-    "L-goldbach-primitive-partner-cubic-mass"
+    "L-goldbach-primitive-partner-cubic-mass",
+    "L-goldbach-dyadic-cell-short-prime-floor"
   ],
   "track": "exceptions"
 }

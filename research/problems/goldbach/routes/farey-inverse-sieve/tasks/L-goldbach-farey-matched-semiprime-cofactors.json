@@ -9,7 +9,9 @@
     "zh": "在最小因子相对接近的细对角带中研究反射相关。因子指数带宽约为 1/log n，比固定指数矩形更薄；固定矩形的渐近式无法直接给出此结论。先对相邻倍区间做双线性估计，再求和并控制例外。",
     "en": "This is a shrinking diagonal strip of exponent width O(1/log n), finer than fixed rectangles. Sum bilinear estimates on adjacent dyadic factor intervals and retain power-saving control of exceptional even targets."
   },
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-binary-shift-exception-union"
+  ],
   "imports": [],
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/3819",
   "program": "correlation",

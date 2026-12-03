@@ -15,7 +15,8 @@
   "parallel": true,
   "depends_on": [
     "L-goldbach-farey-initial-sieve-upper",
-    "L-goldbach-farey-first-hit-middle-lower"
+    "L-goldbach-farey-first-hit-middle-lower",
+    "L-goldbach-farey-initial-sieve-lower"
   ],
   "imports": [
     "Conjectures.Goldbach.FareyInitialSieveLower"

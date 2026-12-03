@@ -15,7 +15,10 @@
   "imports": [],
   "track": "theta-reflection",
   "role": "lemma",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-dyadic-cell-short-prime-floor",
+    "L-goldbach-rough-fifth-mass"
+  ],
   "module": "Conjectures.Goldbach.CentralPrimeAlmostPrimeSeven",
   "file": "lean/Conjectures/Goldbach/CentralPrimeAlmostPrimeSeven.lean"
 }

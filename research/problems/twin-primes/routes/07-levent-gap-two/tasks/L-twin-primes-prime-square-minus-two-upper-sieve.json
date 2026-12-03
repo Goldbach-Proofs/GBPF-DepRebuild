@@ -14,7 +14,9 @@
   "role": "lemma",
   "parallel": true,
   "depends_on": [
-    "L-twin-primes-quadratic-square-sieve-residues"
+    "L-twin-primes-quadratic-square-sieve-residues",
+    "L-twin-primes-cofactor-two-linear-sieve",
+    "L-goldbach-coset-logrange-ap"
   ],
   "imports": []
 }

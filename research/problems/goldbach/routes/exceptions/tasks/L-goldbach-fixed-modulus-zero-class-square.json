@@ -14,7 +14,14 @@
   "role": "lemma",
   "parallel": true,
   "depends_on": [
-    "L-goldbach-frontier-no-siegel-zero"
+    "L-goldbach-frontier-no-siegel-zero",
+    "L-goldbach-b13-bilateral-vaughan-reduction",
+    "L-goldbach-binary-shift-short-mixed-energy",
+    "L-goldbach-dyn-thin-window-exceptions",
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-farey-hyperbola-rectangles",
+    "L-goldbach-major-fixed-144",
+    "L-goldbach-three-quarters-exceptional-dirichlet-windows"
   ],
   "imports": [
     "Conjectures.Goldbach.B13BilateralVaughanReduction",

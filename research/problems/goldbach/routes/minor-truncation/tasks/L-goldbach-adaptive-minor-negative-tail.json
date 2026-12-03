@@ -13,7 +13,9 @@
   "program": "correlation",
   "parallel": true,
   "depends_on": [
-    "L-goldbach-major-numerator-dilation"
+    "L-goldbach-major-numerator-dilation",
+    "L-goldbach-frontier-grh-medium-zones",
+    "L-goldbach-grh-goldbach-exception-density"
   ],
   "role": "lemma",
   "imports": [

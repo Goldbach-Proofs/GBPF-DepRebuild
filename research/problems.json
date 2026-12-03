@@ -6103,12 +6103,18 @@
         "depends_on": [
           "L-twin-primes-window-bridge",
           "L-twin-primes-divisor-bridge",
-          "L-twin-primes-energy-bridge-v2"
+          "L-twin-primes-energy-bridge-v2",
+          "L-twin-primes-liouville-shift-two-moments",
+          "L-twin-primes-liouville-red1-finite-twins",
+          "L-twin-primes-admissible-triple-unconditional",
+          "L-twin-primes-gap-at-most-four",
+          "L-twin-primes-ratios-conditional-endpoint"
         ],
         "imports": [
           "Conjectures.TwinPrimes.WindowBridge",
           "Conjectures.TwinPrimes.DivisorBridge",
-          "Conjectures.TwinPrimes.EnergyBridgeV2"
+          "Conjectures.TwinPrimes.EnergyBridgeV2",
+          "Conjectures.TwinPrimes.RatiosConditionalEndpoint"
         ],
         "challenge_only": true,
         "reductions": true,
@@ -6543,7 +6549,9 @@
         "program": "correlation",
         "role": "lemma",
         "parallel": true,
-        "depends_on": [],
+        "depends_on": [
+          "L-goldbach-rough-fifth-mass"
+        ],
         "imports": [],
         "file": "lean/Conjectures/TwinPrimes/FifthRootRoughPrimeMass.lean",
         "module": "Conjectures.TwinPrimes.FifthRootRoughPrimeMass",
@@ -6565,7 +6573,9 @@
         "program": "correlation",
         "role": "lemma",
         "parallel": true,
-        "depends_on": [],
+        "depends_on": [
+          "L-twin-primes-cofactor-two-linear-sieve"
+        ],
         "imports": [],
         "file": "lean/Conjectures/TwinPrimes/FirstFactorDoubledFifthBand.lean",
         "module": "Conjectures.TwinPrimes.FirstFactorDoubledFifthBand",
@@ -6685,7 +6695,9 @@
         "role": "lemma",
         "parallel": true,
         "depends_on": [
-          "L-twin-primes-quadratic-square-sieve-residues"
+          "L-twin-primes-quadratic-square-sieve-residues",
+          "L-twin-primes-cofactor-two-linear-sieve",
+          "L-goldbach-coset-logrange-ap"
         ],
         "imports": [],
         "file": "lean/Conjectures/TwinPrimes/PrimeSquareMinusTwoUpperSieve.lean",
@@ -7312,7 +7324,12 @@
         "program": "correlation",
         "role": "lemma",
         "parallel": true,
-        "depends_on": [],
+        "depends_on": [
+          "L-goldbach-gm-unsmooth-psi-ap",
+          "L-goldbach-mertens-small-range-cert",
+          "L-goldbach-rh-schoenfeld-pi-assembly",
+          "L-goldbach-rh-schoenfeld-psi"
+        ],
         "imports": [],
         "file": "lean/Conjectures/TwinPrimes/ChenTailGrh.lean",
         "module": "Conjectures.TwinPrimes.ChenTailGrh",
@@ -13139,11 +13156,17 @@
         },
         "source": "https://github.com/CGandGameEngineLearner/landau-fourth-problem-1.323/blob/42cd8945093d9c82379dc9193b2e5fb6c8758c78/README.md",
         "program": "correlation",
-        "imports": [],
+        "imports": [
+          "Conjectures.QuadraticPrimes.LiouvilleRed3FactorDistribution"
+        ],
         "parallel": true,
         "lpf_exponent": "2",
         "challenge_only": true,
-        "reductions": true
+        "reductions": true,
+        "depends_on": [
+          "L-quadratic-primes-liouville-quadratic-moments",
+          "L-quadratic-primes-liouville-red3-factor-distribution"
+        ]
       },
       {
         "id": "L-quadratic-primes-prime-power-roots",
@@ -18210,7 +18233,10 @@
         "program": "correlation",
         "parallel": true,
         "depends_on": [
-          "L-quadratic-primes-sieve-mobius-count"
+          "L-quadratic-primes-sieve-mobius-count",
+          "L-goldbach-rough-fifth-mass",
+          "L-quadratic-primes-levent-fixed-a-prime-power-roots",
+          "L-twin-primes-cofactor-two-linear-sieve"
         ],
         "imports": [
           "Conjectures.QuadraticPrimes.SieveMobiusCount"
@@ -18829,7 +18855,9 @@
         "program": "foundation",
         "role": "lemma",
         "parallel": true,
-        "depends_on": [],
+        "depends_on": [
+          "L-twin-primes-cofactor-two-linear-sieve"
+        ],
         "imports": [],
         "file": "lean/Conjectures/QuadraticPrimes/SwitchedCofactorSmallSieve.lean",
         "module": "Conjectures.QuadraticPrimes.SwitchedCofactorSmallSieve",
@@ -29862,6 +29890,17 @@
         "depends_on": [],
         "imports": [],
         "reductions": true,
+        "cut_imports": [
+          "Conjectures.Cuts.Cute69bfe67e07eb96eab1dee7c",
+          "Conjectures.Cuts.Cutbc626dd829b4fab408b6416f",
+          "Conjectures.Cuts.Task5400ba537e7d29138aafacb0",
+          "Conjectures.Cuts.Cutc126be1ee896fced2eb1d79f",
+          "Conjectures.Cuts.Task7c5825d2c46cb3605a272e8e",
+          "Conjectures.Cuts.Cut765c05a2c4e9e804a8aaaf5f",
+          "Conjectures.Cuts.Taskcbccc9d5812a56f6aa4581d3",
+          "Conjectures.Cuts.Cut3b8ff484100ea7f27c661e88",
+          "Conjectures.Cuts.Taskffecbfb927838e88467ff6d0"
+        ],
         "file": "lean/Conjectures/LogRank/ImprovedGeneralRectangleExponent.lean",
         "module": "Conjectures.LogRank.ImprovedGeneralRectangleExponent",
         "track": "general-monochromatic-rectangles",
@@ -32461,7 +32500,8 @@
           "en": "Use the same Frey curve, seventh-degree field and full marked orbit at p=337. Enlarge the coefficient ring to Dₛ=ℤₚ[pˢπ] for every s≤t. Prove equality with rDₛ, then compute the exact index p^(21s). Use the old containment, invert τ(r)/r inside Dₛ, and compute the determinant in the power basis. The normalized deficit is (3s−t−1/7)log p. Use verified modules from any desk. Find them at https://jenkins-hook.goldbach.tech/verified-imports.json and import each on a separate line. See gap.imports for suggestions. The limit is 16 community modules including transitive dependencies."
         },
         "depends_on": [
-          "L-joshi-abc-red-team-frey-orbit-radical-obstruction"
+          "L-joshi-abc-red-team-frey-orbit-radical-obstruction",
+          "L-joshi-abc-red-team-tame-theta-orbit-deficit"
         ],
         "imports": [
           "Conjectures.JoshiAbc.RedTeamFreyOrbitRadicalObstruction"
@@ -32537,10 +32577,18 @@
         "role": "endpoint",
         "parallel": true,
         "depends_on": [
-          "L-joshi-abc-height-bridge"
+          "L-joshi-abc-height-bridge",
+          "L-joshi-abc-red-team-frey-orbit-radical-obstruction",
+          "L-joshi-abc-red-team-counterexample-theta-volume",
+          "L-joshi-abc-red-team-order-saturation",
+          "L-joshi-abc-red-team-joint-theta-minors"
         ],
         "imports": [
-          "Conjectures.JoshiAbc.HeightBridge"
+          "Conjectures.JoshiAbc.HeightBridge",
+          "Conjectures.JoshiAbc.RedTeamFreyOrbitRadicalObstruction",
+          "Conjectures.JoshiAbc.RedTeamCounterexampleThetaVolume",
+          "Conjectures.JoshiAbc.RedTeamOrderSaturation",
+          "Conjectures.JoshiAbc.RedTeamJointThetaMinors"
         ],
         "challenge_only": true,
         "track": "07-global-heights",
@@ -36927,6 +36975,9 @@
         "program": "foundation",
         "parallel": true,
         "imports": [],
+        "depends_on": [
+          "L-goldbach-rough-fifth-mass"
+        ],
         "file": "lean/Conjectures/Erdos/P345.lean",
         "module": "Conjectures.Erdos.P345",
         "track": "problems",
@@ -37807,6 +37858,10 @@
         "parallel": true,
         "source": "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/462.lean#L39",
         "imports": [],
+        "depends_on": [
+          "L-goldbach-rh-schoenfeld-psi",
+          "L-goldbach-explicit-psi-sub-theta"
+        ],
         "file": "lean/Conjectures/Erdos/P462.lean",
         "module": "Conjectures.Erdos.P462",
         "track": "problems",
@@ -40167,6 +40222,10 @@
         "parallel": true,
         "source": "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/768.lean#L78",
         "imports": [],
+        "depends_on": [
+          "L-goldbach-multiplicative-large-sieve",
+          "L-goldbach-coset-logrange-ap"
+        ],
         "file": "lean/Conjectures/Erdos/P768.lean",
         "module": "Conjectures.Erdos.P768",
         "track": "problems",
@@ -41807,6 +41866,10 @@
         "parallel": true,
         "source": "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/971.lean#L42",
         "imports": [],
+        "depends_on": [
+          "L-twin-primes-unconditional-short",
+          "L-goldbach-binary-shift-short-mixed-energy"
+        ],
         "file": "lean/Conjectures/Erdos/P971.lean",
         "module": "Conjectures.Erdos.P971",
         "track": "problems",
@@ -46396,10 +46459,14 @@
         "role": "target",
         "parallel": true,
         "reductions": true,
-        "imports": [],
+        "imports": [
+          "Conjectures.OddPerfect.SingleDeficitSeeds"
+        ],
         "depends_on": [
           "L-odd-perfect-short-order-cap",
-          "L-odd-perfect-short-order-coverage"
+          "L-odd-perfect-short-order-coverage",
+          "L-odd-perfect-coprime-square-repair",
+          "L-odd-perfect-single-deficit-seeds"
         ],
         "file": "lean/Conjectures/OddPerfect/Finiteness.lean",
         "module": "Conjectures.OddPerfect.Finiteness",
@@ -46424,8 +46491,8 @@
         "reductions": true,
         "imports": [],
         "depends_on": [],
-        "module": "Conjectures.OddPerfect.ShortOrderCap",
         "file": "lean/Conjectures/OddPerfect/ShortOrderCap.lean",
+        "module": "Conjectures.OddPerfect.ShortOrderCap",
         "track": "blue-factor-chains",
         "route_source": "blue-factor-chains"
       },
@@ -46447,8 +46514,8 @@
         "reductions": true,
         "imports": [],
         "depends_on": [],
-        "module": "Conjectures.OddPerfect.ShortOrderCoverage",
         "file": "lean/Conjectures/OddPerfect/ShortOrderCoverage.lean",
+        "module": "Conjectures.OddPerfect.ShortOrderCoverage",
         "track": "blue-factor-chains",
         "route_source": "blue-factor-chains"
       },
@@ -46470,8 +46537,8 @@
         "reductions": true,
         "imports": [],
         "depends_on": [],
-        "module": "Conjectures.OddPerfect.CoprimeSquareRepair",
         "file": "lean/Conjectures/OddPerfect/CoprimeSquareRepair.lean",
+        "module": "Conjectures.OddPerfect.CoprimeSquareRepair",
         "track": "red-escape",
         "route_source": "red-escape"
       },
@@ -46493,8 +46560,8 @@
         "reductions": true,
         "imports": [],
         "depends_on": [],
-        "module": "Conjectures.OddPerfect.SingleDeficitSeeds",
         "file": "lean/Conjectures/OddPerfect/SingleDeficitSeeds.lean",
+        "module": "Conjectures.OddPerfect.SingleDeficitSeeds",
         "track": "red-escape",
         "route_source": "red-escape"
       }

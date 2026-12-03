@@ -9,12 +9,21 @@
     "zh": "这是逐偶数极限的可独立推进的弱化，仍须超越 Kai Fan（arXiv:2306.03347）的单坐标估计。展开平方会得到两对反射拆分的相关和；用 n 自己的 V 和移动筛点再做窗口平均。小均方误差可控制窗口中未达到旧筛下界的目标比例。",
     "en": "A mesoscopic intermediate goal for #3819. Expand the square into two reflected pairs, retaining the moving sieve cutoff and each target’s local normalization. Fan’s single-coordinate estimate does not control this four-variable correlation."
   },
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-farey-initial-sieve-upper",
+    "L-goldbach-coset-normalized-euler",
+    "L-goldbach-coset-euler-lower",
+    "L-goldbach-beaumont-one-sided-hole-cluster",
+    "L-goldbach-short-progressions-mean-theta"
+  ],
   "imports": [],
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/3819",
   "program": "correlation",
   "track": "farey-inverse-sieve",
   "role": "target",
   "parallel": true,
-  "challenge_only": true
+  "challenge_only": true,
+  "cut_imports": [
+    "Conjectures.Cuts.Taskcaa983ad2e4cf85fd9e7f35d"
+  ]
 }

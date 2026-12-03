@@ -13,6 +13,10 @@
   "program": "correlation",
   "role": "lemma",
   "parallel": true,
-  "depends_on": [],
-  "imports": ["Conjectures.TwinPrimes.UnconditionalShort"]
+  "depends_on": [
+    "L-twin-primes-unconditional-short"
+  ],
+  "imports": [
+    "Conjectures.TwinPrimes.UnconditionalShort"
+  ]
 }

@@ -12,9 +12,22 @@
   },
   "source": "https://arxiv.org/abs/2402.07921",
   "imports": [],
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-gm-smoothed-explicit-formula",
+    "L-goldbach-grh-goldbach-exception-density",
+    "L-goldbach-grh-progression-error",
+    "L-goldbach-low-skirt-from-short-progressions",
+    "L-goldbach-major-fixed-144",
+    "L-goldbach-rh-short-interval-large",
+    "L-twin-primes-positive-product",
+    "L-twin-primes-unconditional-short"
+  ],
   "role": "target",
   "parallel": true,
   "program": "correlation",
-  "challenge_only": true
+  "challenge_only": true,
+  "cut_imports": [
+    "Conjectures.Cuts.Cut45ccb164bd89f85492572eef",
+    "Conjectures.Cuts.Task8b7914fda3576b5d83934765"
+  ]
 }

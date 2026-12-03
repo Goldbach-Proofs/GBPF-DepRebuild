@@ -19,5 +19,8 @@
   "track": "frontier-type2-dyadic-matrix",
   "imports": [
     "Conjectures.Goldbach.Type2MovingDiagonalMoment"
+  ],
+  "cut_imports": [
+    "Conjectures.Cuts.Taskec8ca83430e2a9ce530c235f"
   ]
 }

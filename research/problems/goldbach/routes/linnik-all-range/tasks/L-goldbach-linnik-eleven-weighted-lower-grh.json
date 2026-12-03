@@ -13,6 +13,8 @@
   "program": "grh",
   "role": "conditional",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-linnik-eleven-high-range-grh"
+  ],
   "imports": []
 }

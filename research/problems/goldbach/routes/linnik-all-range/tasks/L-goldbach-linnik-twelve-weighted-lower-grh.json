@@ -13,6 +13,21 @@
   "program": "grh",
   "role": "conditional",
   "parallel": true,
-  "depends_on": [],
-  "imports": []
+  "depends_on": [
+    "L-goldbach-gm-smoothed-explicit-formula",
+    "L-goldbach-gm-dirichlet-zero-count"
+  ],
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Cuta039a9d54df9c2b52696b8ff",
+    "Conjectures.Cuts.Cut76d5a2b569d642e7a8dd6f65",
+    "Conjectures.Cuts.Cut6d26ed8b0207236fc4d083c2",
+    "Conjectures.Cuts.Task6e09701433da33e11e22a7e1",
+    "Conjectures.Cuts.Taskd839aaae20bfc2f1e7917bc3",
+    "Conjectures.Cuts.Task76d281535372b9e11b30bba5",
+    "Conjectures.Cuts.Taskbc46ba566725330f7755fcc9",
+    "Conjectures.Cuts.Taskd21826def4c724d563eb1108",
+    "Conjectures.Cuts.Task1dc03b5e3964215bb441d3a4",
+    "Conjectures.Cuts.Taskff68355aa08eac2ee7404efe"
+  ]
 }

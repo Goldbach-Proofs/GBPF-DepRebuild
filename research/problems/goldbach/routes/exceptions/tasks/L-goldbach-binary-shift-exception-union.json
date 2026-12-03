@@ -12,7 +12,16 @@
   "source": "https://arxiv.org/abs/1804.09084",
   "program": "exceptions",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-fixed-modulus-zero-class-square",
+    "L-goldbach-b13-bilateral-vaughan-reduction",
+    "L-goldbach-binary-shift-short-mixed-energy",
+    "L-goldbach-dyn-thin-window-exceptions",
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-farey-hyperbola-rectangles",
+    "L-goldbach-major-fixed-144",
+    "L-goldbach-three-quarters-exceptional-dirichlet-windows"
+  ],
   "imports": [
     "Conjectures.Goldbach.EstermannAlmostAllPolylog"
   ],

@@ -12,5 +12,9 @@
   "program": "foundation",
   "parallel": true,
   "source": "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/768.lean#L78",
-  "imports": []
+  "imports": [],
+  "depends_on": [
+    "L-goldbach-multiplicative-large-sieve",
+    "L-goldbach-coset-logrange-ap"
+  ]
 }

@@ -14,10 +14,18 @@
   "role": "endpoint",
   "parallel": true,
   "depends_on": [
-    "L-joshi-abc-height-bridge"
+    "L-joshi-abc-height-bridge",
+    "L-joshi-abc-red-team-frey-orbit-radical-obstruction",
+    "L-joshi-abc-red-team-counterexample-theta-volume",
+    "L-joshi-abc-red-team-order-saturation",
+    "L-joshi-abc-red-team-joint-theta-minors"
   ],
   "imports": [
-    "Conjectures.JoshiAbc.HeightBridge"
+    "Conjectures.JoshiAbc.HeightBridge",
+    "Conjectures.JoshiAbc.RedTeamFreyOrbitRadicalObstruction",
+    "Conjectures.JoshiAbc.RedTeamCounterexampleThetaVolume",
+    "Conjectures.JoshiAbc.RedTeamOrderSaturation",
+    "Conjectures.JoshiAbc.RedTeamJointThetaMinors"
   ],
   "challenge_only": true,
   "track": "07-global-heights",

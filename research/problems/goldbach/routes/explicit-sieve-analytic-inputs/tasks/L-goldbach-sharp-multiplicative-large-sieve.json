@@ -10,7 +10,10 @@
     "zh": "证明锐利常数版（无 π）加法大筛不等式（Selberg 优函数或 Montgomery–Vaughan 1973 加权 Hilbert 不等式得常数 N − 1 + Q²），再由本原特征高斯和展开 |τ(χ)|² = q 提升至乘性特征和。允许导入已验证社区模块（≤ 16 个）。"
   },
   "program": "correlation",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-rough-fifth-mass",
+    "L-goldbach-selberg-sharp-large-sieve"
+  ],
   "imports": [],
   "parallel": true,
   "source": "https://doi.org/10.1112/S0025579300004708",

@@ -16,5 +16,14 @@
   "challenge_only": true,
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [
+    "L-goldbach-cubic-fixed-linear-defect",
+    "L-goldbach-unconditional-minor-five-sixths",
+    "L-goldbach-deep-three-quarters-exceptional-zero-criterion",
+    "L-goldbach-rough-fifth-mass",
+    "L-goldbach-packet-totient-harmonic-budget",
+    "L-quadratic-primes-levent-finite-dft-parseval",
+    "L-goldbach-minor-type-two-lcm-gcd-budget",
+    "L-goldbach-central-prime-almost-prime-seven"
+  ]
 }

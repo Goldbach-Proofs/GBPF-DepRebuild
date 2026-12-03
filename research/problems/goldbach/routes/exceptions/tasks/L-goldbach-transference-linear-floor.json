@@ -16,5 +16,7 @@
   "challenge_only": true,
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [
+    "L-goldbach-polynomial-fourier-transference"
+  ]
 }

@@ -12,7 +12,11 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/research/problems/goldbach/routes/representations/beaumont-geometric-tools.md",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-dyn-thin-window-exceptions",
+    "L-goldbach-low-skirt-from-short-progressions"
+  ],
   "track": "representations",
   "role": "lemma",
   "imports": []

@@ -17,6 +17,7 @@
   "challenge_only": true,
   "imports": [],
   "depends_on": [
-    "L-goldbach-reflected-major-sharp-floor"
+    "L-goldbach-reflected-major-sharp-floor",
+    "L-goldbach-reflected-shifted-pair-moment"
   ]
 }

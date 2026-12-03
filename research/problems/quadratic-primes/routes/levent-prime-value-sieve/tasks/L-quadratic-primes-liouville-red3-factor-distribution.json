@@ -13,7 +13,10 @@
   "program": "correlation",
   "parallel": true,
   "depends_on": [
-    "L-quadratic-primes-sieve-mobius-count"
+    "L-quadratic-primes-sieve-mobius-count",
+    "L-goldbach-rough-fifth-mass",
+    "L-quadratic-primes-levent-fixed-a-prime-power-roots",
+    "L-twin-primes-cofactor-two-linear-sieve"
   ],
   "imports": [
     "Conjectures.QuadraticPrimes.SieveMobiusCount"

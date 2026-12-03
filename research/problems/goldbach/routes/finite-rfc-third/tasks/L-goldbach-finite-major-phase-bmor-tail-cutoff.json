@@ -13,6 +13,8 @@
   "program": "correlation",
   "role": "conditional",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-finite-major-phase-bmor-three-ranges"
+  ],
   "imports": []
 }

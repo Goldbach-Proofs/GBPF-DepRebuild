@@ -16,5 +16,18 @@
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "imports": []
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Cutf9903e1cd953e96a2af6d8e3",
+    "Conjectures.Cuts.Task0c19fb0ae51c94c6eb54f174",
+    "Conjectures.Cuts.Taskc3a0d32cd777e2de393c1312",
+    "Conjectures.Cuts.Task40761de5724ae4e06f711dd6",
+    "Conjectures.Cuts.Cut527d31b21a9922b5bad27671",
+    "Conjectures.Cuts.Task1ab74a857aa064cb6062d8b5",
+    "Conjectures.Cuts.Cutabf16701807f501ba882db3d",
+    "Conjectures.Cuts.Task20b5659b31c04bbd09e1afb6",
+    "Conjectures.Cuts.Cutb388e0cfb30747aecce89493",
+    "Conjectures.Cuts.Cut8bca111ea6ba6645034088f8",
+    "Conjectures.Cuts.Taskdc0a505371b58c19da53c009"
+  ]
 }

@@ -11,7 +11,8 @@
   },
   "program": "foundation",
   "depends_on": [
-    "L-goldbach-euler-loss-power-loss"
+    "L-goldbach-euler-loss-power-loss",
+    "L-goldbach-finite-fixed-nonunit-mangoldt"
   ],
   "imports": [
     "Conjectures.Goldbach.EulerLossPowerLoss"

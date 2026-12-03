@@ -13,6 +13,12 @@
   "program": "grh",
   "role": "conditional",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-rh-short-interval-large",
+    "L-goldbach-gm-smoothed-explicit-formula",
+    "L-goldbach-gm-dirichlet-zero-count",
+    "L-goldbach-gm-smoothing-kernel-mellin",
+    "L-goldbach-linnik-eleven-unsplit-upper"
+  ],
   "imports": []
 }

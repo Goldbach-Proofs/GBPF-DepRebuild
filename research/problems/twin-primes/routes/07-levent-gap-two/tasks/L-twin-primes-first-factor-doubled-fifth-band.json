@@ -13,6 +13,8 @@
   "program": "correlation",
   "role": "lemma",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-twin-primes-cofactor-two-linear-sieve"
+  ],
   "imports": []
 }

@@ -16,5 +16,8 @@
   "role": "target",
   "parallel": true,
   "program": "correlation",
-  "challenge_only": true
+  "challenge_only": true,
+  "cut_imports": [
+    "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+  ]
 }

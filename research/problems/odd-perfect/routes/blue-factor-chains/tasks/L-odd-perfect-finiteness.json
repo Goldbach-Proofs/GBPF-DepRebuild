@@ -14,9 +14,13 @@
   "role": "target",
   "parallel": true,
   "reductions": true,
-  "imports": [],
+  "imports": [
+    "Conjectures.OddPerfect.SingleDeficitSeeds"
+  ],
   "depends_on": [
     "L-odd-perfect-short-order-cap",
-    "L-odd-perfect-short-order-coverage"
+    "L-odd-perfect-short-order-coverage",
+    "L-odd-perfect-coprime-square-repair",
+    "L-odd-perfect-single-deficit-seeds"
   ]
 }

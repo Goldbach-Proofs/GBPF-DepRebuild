@@ -16,6 +16,7 @@
   "parallel": true,
   "imports": [],
   "depends_on": [
-    "L-goldbach-near-extremal-partner-count"
+    "L-goldbach-near-extremal-partner-count",
+    "L-goldbach-sharp-singular-series-ratios"
   ]
 }

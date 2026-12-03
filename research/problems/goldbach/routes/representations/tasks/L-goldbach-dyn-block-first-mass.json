@@ -13,7 +13,8 @@
   "program": "correlation",
   "parallel": true,
   "depends_on": [
-    "L-goldbach-dyn-interior-box"
+    "L-goldbach-dyn-interior-box",
+    "L-goldbach-dyadic-cell-short-prime-floor"
   ],
   "module": "Conjectures.Goldbach.DynBlockFirstMass",
   "file": "lean/Conjectures/Goldbach/DynBlockFirstMass.lean",

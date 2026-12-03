@@ -10,7 +10,9 @@
     "zh": "运用陈氏切换技巧：固定合数端 rq 的算术级数并用线性筛/Selberg 上界筛结合 Bombieri–Vinogradov 定理（水平 1/2）控制素数 p，再对 r ∈ [N^τ, √N] 积分求和即得经典常数 8。可导入已验证社区模块（≤ 16 个）。"
   },
   "program": "correlation",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-analytic-large-sieve"
+  ],
   "imports": [],
   "parallel": true,
   "source": "https://doi.org/10.1360/ya1973-16-2-157",

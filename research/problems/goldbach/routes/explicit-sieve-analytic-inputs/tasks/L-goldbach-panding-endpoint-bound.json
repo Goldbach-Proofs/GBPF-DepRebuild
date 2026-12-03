@@ -15,5 +15,9 @@
   "parallel": true,
   "source": "https://doi.org/10.1007/BF02006964",
   "track": "explicit-sieve-analytic-inputs",
-  "role": "lemma"
+  "role": "lemma",
+  "cut_imports": [
+    "Conjectures.Cuts.Taske724d7d203de1af512de02c5",
+    "Conjectures.Cuts.Refute381823bab84c203ff962aeb2"
+  ]
 }

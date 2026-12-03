@@ -11,8 +11,7 @@
   },
   "program": "grh",
   "depends_on": [
-    "L-goldbach-zeta-zero-count-explicit",
-    "L-goldbach-zeta-truncated-explicit-psi"
+    "L-goldbach-zeta-zero-count-explicit"
   ],
   "imports": [],
   "parallel": true,

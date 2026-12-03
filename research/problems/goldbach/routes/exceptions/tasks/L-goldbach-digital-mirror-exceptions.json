@@ -15,6 +15,12 @@
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "depends_on": [],
-  "imports": []
+  "depends_on": [
+    "L-goldbach-binary-shift-exception-union",
+    "L-goldbach-continuous-parseval"
+  ],
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Task15427979739773da697a0459"
+  ]
 }

@@ -13,6 +13,9 @@
   "program": "correlation",
   "role": "lemma",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-rfc11-top316-first-bank-cover",
+    "L-goldbach-rfc11-top316-anchor-bank"
+  ],
   "imports": []
 }

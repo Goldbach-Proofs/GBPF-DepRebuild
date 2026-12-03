@@ -9,12 +9,19 @@
     "zh": "讨论 #4314 的困难在解析正性。这里提出可以直接推出五幂结论的较强中间猜想：反射 m↦N−m 保持奇目标集不变，固定盈余给出至少 c|U| 个不同的相遇点。Li–Liu 第 7 节用加权混合矩处理 GRH 情形；这里需要无条件的支撑估计。",
     "en": "Reflection yields at least c|U| distinct intersections and hence a five-power two-prime representation for each large even target. Li–Liu Section 7 uses weighted mixed moments under GRH. This asks for unconditional support surplus, providing an analytic objective beyond witness extraction."
   },
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-binary-shift-order-tail",
+    "L-goldbach-grh-goldbach-exception-density",
+    "L-goldbach-continuous-parseval"
+  ],
   "imports": [],
   "source": "https://arxiv.org/html/2610.15784v1#S2",
   "program": "exceptions",
   "track": "linnik-all-range",
   "role": "target",
   "parallel": true,
-  "challenge_only": true
+  "challenge_only": true,
+  "cut_imports": [
+    "Conjectures.Cuts.Taskd7633dd858178f9bdbc49612"
+  ]
 }

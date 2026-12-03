@@ -13,6 +13,10 @@
   "program": "grh",
   "role": "conditional",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-rh-schoenfeld-pi-assembly",
+    "L-goldbach-rh-schoenfeld-psi",
+    "L-goldbach-zeta-zero-count-explicit"
+  ],
   "imports": []
 }

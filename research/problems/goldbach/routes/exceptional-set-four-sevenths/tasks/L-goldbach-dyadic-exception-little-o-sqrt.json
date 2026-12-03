@@ -12,9 +12,15 @@
   "source": "https://arxiv.org/html/2610.26756v1#S1",
   "program": "correlation",
   "track": "exceptional-set-four-sevenths",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-grh-goldbach-exception-density",
+    "L-goldbach-digital-mirror-exceptions"
+  ],
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "imports": []
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b"
+  ]
 }

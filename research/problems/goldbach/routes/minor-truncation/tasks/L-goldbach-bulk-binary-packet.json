@@ -12,8 +12,16 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2325",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
-  "imports": [],
+  "depends_on": [
+    "L-goldbach-packet-capped-signed-floor",
+    "L-goldbach-packet-resonant-prime-energy",
+    "L-goldbach-packet-cap-comparison",
+    "L-goldbach-packet-from-capped-energy"
+  ],
+  "imports": [
+    "Conjectures.Goldbach.PacketCapComparison",
+    "Conjectures.Goldbach.PacketFromCappedEnergy"
+  ],
   "track": "minor-truncation",
   "role": "target",
   "module": "Conjectures.Goldbach.BulkBinaryPacket",

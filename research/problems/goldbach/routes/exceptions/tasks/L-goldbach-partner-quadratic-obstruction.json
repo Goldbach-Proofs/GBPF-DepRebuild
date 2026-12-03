@@ -16,7 +16,8 @@
   "parallel": true,
   "imports": [],
   "depends_on": [
-    "L-goldbach-primitive-partner-cubic-mass"
+    "L-goldbach-primitive-partner-cubic-mass",
+    "L-goldbach-sharp-singular-series-ratios"
   ],
   "track": "exceptions"
 }

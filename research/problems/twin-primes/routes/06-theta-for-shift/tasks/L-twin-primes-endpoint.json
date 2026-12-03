@@ -18,12 +18,18 @@
   "depends_on": [
     "L-twin-primes-window-bridge",
     "L-twin-primes-divisor-bridge",
-    "L-twin-primes-energy-bridge-v2"
+    "L-twin-primes-energy-bridge-v2",
+    "L-twin-primes-liouville-shift-two-moments",
+    "L-twin-primes-liouville-red1-finite-twins",
+    "L-twin-primes-admissible-triple-unconditional",
+    "L-twin-primes-gap-at-most-four",
+    "L-twin-primes-ratios-conditional-endpoint"
   ],
   "imports": [
     "Conjectures.TwinPrimes.WindowBridge",
     "Conjectures.TwinPrimes.DivisorBridge",
-    "Conjectures.TwinPrimes.EnergyBridgeV2"
+    "Conjectures.TwinPrimes.EnergyBridgeV2",
+    "Conjectures.TwinPrimes.RatiosConditionalEndpoint"
   ],
   "challenge_only": true,
   "reductions": true

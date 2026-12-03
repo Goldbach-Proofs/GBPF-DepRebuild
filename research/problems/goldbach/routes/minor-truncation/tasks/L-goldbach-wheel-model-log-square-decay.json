@@ -16,5 +16,10 @@
   "challenge_only": true,
   "parallel": true,
   "imports": [],
-  "depends_on": []
+  "depends_on": [
+    "L-goldbach-packet-lag-energy-identity",
+    "L-goldbach-packet-short-wheel-error",
+    "L-goldbach-packet-wheel-minor-leakage",
+    "L-goldbach-packet-progression-leakage"
+  ]
 }

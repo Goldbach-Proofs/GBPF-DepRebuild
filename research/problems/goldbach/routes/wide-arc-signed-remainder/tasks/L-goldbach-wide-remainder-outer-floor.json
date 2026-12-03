@@ -14,7 +14,8 @@
   "program": "correlation",
   "role": "lemma",
   "depends_on": [
-    "L-goldbach-skirt-paired-annulus-kernel"
+    "L-goldbach-skirt-paired-annulus-kernel",
+    "L-goldbach-frontier-grh-medium-zones"
   ],
   "parallel": true,
   "challenge_only": false,

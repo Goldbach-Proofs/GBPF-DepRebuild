@@ -13,6 +13,11 @@
   "program": "correlation",
   "role": "lemma",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-gm-unsmooth-psi-ap",
+    "L-goldbach-mertens-small-range-cert",
+    "L-goldbach-rh-schoenfeld-pi-assembly",
+    "L-goldbach-rh-schoenfeld-psi"
+  ],
   "imports": []
 }

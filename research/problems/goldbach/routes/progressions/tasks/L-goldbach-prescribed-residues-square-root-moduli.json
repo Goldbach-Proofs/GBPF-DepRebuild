@@ -12,7 +12,9 @@
   "source": "https://doi.org/10.1093/qmath/haac008",
   "program": "correlation",
   "track": "progressions",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-ratios-prescribed-classes"
+  ],
   "role": "target",
   "parallel": true,
   "challenge_only": true,

@@ -15,6 +15,13 @@
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "depends_on": [],
-  "imports": []
+  "depends_on": [
+    "L-goldbach-grh-goldbach-exception-density"
+  ],
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Cut2b10b8639224c243c3d4ea32",
+    "Conjectures.Cuts.Cutd359700e53e1a7ddb4c89e2b",
+    "Conjectures.Cuts.Cuta490c0aff63ad1c67964ea37"
+  ]
 }

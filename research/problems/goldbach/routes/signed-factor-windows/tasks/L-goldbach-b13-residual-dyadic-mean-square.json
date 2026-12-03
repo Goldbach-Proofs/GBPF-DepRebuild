@@ -13,7 +13,9 @@
   "program": "correlation",
   "parallel": true,
   "assumptions": [],
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-b13-residual-short-window-concentration"
+  ],
   "role": "lemma",
   "imports": []
 }

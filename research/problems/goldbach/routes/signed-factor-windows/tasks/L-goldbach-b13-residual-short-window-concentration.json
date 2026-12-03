@@ -13,7 +13,13 @@
   "program": "correlation",
   "parallel": true,
   "assumptions": [],
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-b13-nondividing-residue-reduction",
+    "L-goldbach-b13-bounded-step-product-saving",
+    "L-goldbach-b13-far-inner-arithmetic-cuts",
+    "L-goldbach-farey-hyperbola-rectangles",
+    "L-goldbach-mixed-b13-short-even-mean"
+  ],
   "role": "lemma",
   "imports": []
 }

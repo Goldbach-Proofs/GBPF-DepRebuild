@@ -18,6 +18,8 @@
   "track": "exceptions",
   "role": "lemma",
   "depends_on": [
-    "L-goldbach-short-progressions-mean-theta"
+    "L-goldbach-short-progressions-mean-theta",
+    "L-goldbach-grh-windows-window",
+    "L-goldbach-explicit-psi-sub-theta"
   ]
 }

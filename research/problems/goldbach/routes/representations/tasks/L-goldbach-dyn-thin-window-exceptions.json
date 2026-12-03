@@ -12,7 +12,15 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/research/problems/goldbach/routes/representations/dynamical-hitting.md",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-dyn-block-first-mass",
+    "L-goldbach-dyn-block-collision-budget",
+    "L-goldbach-dyn-short-restricted-power-saving",
+    "L-goldbach-dyn-ultrashort-restricted-hit",
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-continuous-parseval",
+    "L-goldbach-frontier-skirt-polylog-moduli"
+  ],
   "module": "Conjectures.Goldbach.DynThinWindowExceptions",
   "file": "lean/Conjectures/Goldbach/DynThinWindowExceptions.lean",
   "imports": [],

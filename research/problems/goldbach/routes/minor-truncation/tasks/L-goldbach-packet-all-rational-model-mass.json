@@ -12,7 +12,11 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-packet-short-order-center-count",
+    "L-goldbach-packet-remaining-center-count",
+    "L-goldbach-packet-model-from-center-counts"
+  ],
   "imports": [],
   "track": "minor-truncation",
   "role": "target",

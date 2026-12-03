@@ -12,7 +12,9 @@
   "source": "https://arxiv.org/abs/2608.14777",
   "program": "correlation",
   "track": "vaughan-bilinear",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-grh-goldbach-exception-density"
+  ],
   "role": "target",
   "parallel": true,
   "challenge_only": true,

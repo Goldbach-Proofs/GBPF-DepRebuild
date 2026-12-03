@@ -14,5 +14,16 @@
   "parallel": true,
   "depends_on": [],
   "imports": [],
-  "reductions": true
+  "reductions": true,
+  "cut_imports": [
+    "Conjectures.Cuts.Cute69bfe67e07eb96eab1dee7c",
+    "Conjectures.Cuts.Cutbc626dd829b4fab408b6416f",
+    "Conjectures.Cuts.Task5400ba537e7d29138aafacb0",
+    "Conjectures.Cuts.Cutc126be1ee896fced2eb1d79f",
+    "Conjectures.Cuts.Task7c5825d2c46cb3605a272e8e",
+    "Conjectures.Cuts.Cut765c05a2c4e9e804a8aaaf5f",
+    "Conjectures.Cuts.Taskcbccc9d5812a56f6aa4581d3",
+    "Conjectures.Cuts.Cut3b8ff484100ea7f27c661e88",
+    "Conjectures.Cuts.Taskffecbfb927838e88467ff6d0"
+  ]
 }

@@ -11,10 +11,14 @@
   },
   "program": "foundation",
   "depends_on": [
-    "L-goldbach-mertens-abel-bridge"
+    "L-goldbach-mertens-abel-bridge",
+    "L-goldbach-mertens-mid-range-lower",
+    "L-goldbach-mertens-mid-range-upper",
+    "L-goldbach-mertens-mid-range-assembly"
   ],
   "imports": [
-    "Conjectures.Goldbach.MertensAbelBridge"
+    "Conjectures.Goldbach.MertensAbelBridge",
+    "Conjectures.Goldbach.MertensMidRangeAssembly"
   ],
   "parallel": true,
   "source": "https://arxiv.org/abs/2207.09452",

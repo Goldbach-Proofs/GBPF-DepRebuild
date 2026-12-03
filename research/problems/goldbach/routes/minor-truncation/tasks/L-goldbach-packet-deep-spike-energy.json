@@ -12,8 +12,13 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
-  "imports": [],
+  "depends_on": [
+    "L-goldbach-packet-deep-late-levels",
+    "L-goldbach-packet-spikes-from-late-levels"
+  ],
+  "imports": [
+    "Conjectures.Goldbach.PacketSpikesFromLateLevels"
+  ],
   "track": "minor-truncation",
   "role": "target",
   "module": "Conjectures.Goldbach.PacketDeepSpikeEnergy",

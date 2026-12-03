@@ -9,7 +9,9 @@
     "zh": "素数数目与指数对的朴素计数表明 L=o(√log X) 时总表示数为 o(X)。在临界尺度可尝试控制两枚二幂之和的差所加权的素数对相关；必须扣除对角碰撞。该题研究用多少不同指数就能支撑反射法。",
     "en": "The prime count and the number of exponent pairs force density zero when L=o(√log X). Seek a second-moment bound at the counting threshold, separating equal shifts and different representations. This quantifies the exponent budget of a reflection method."
   },
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-binary-shift-short-mixed-energy"
+  ],
   "imports": [],
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/4314",
   "program": "exceptions",

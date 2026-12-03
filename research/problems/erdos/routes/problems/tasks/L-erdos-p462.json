@@ -12,5 +12,9 @@
   "program": "foundation",
   "parallel": true,
   "source": "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/462.lean#L39",
-  "imports": []
+  "imports": [],
+  "depends_on": [
+    "L-goldbach-rh-schoenfeld-psi",
+    "L-goldbach-explicit-psi-sub-theta"
+  ]
 }

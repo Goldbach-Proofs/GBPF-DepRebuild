@@ -12,9 +12,18 @@
   "track": "progressions",
   "program": "correlation",
   "role": "target",
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-unconditional-minor-five-sixths",
+    "L-goldbach-major-arc-abel-approximation",
+    "L-goldbach-multiplicative-large-sieve"
+  ],
   "imports": [],
   "parallel": true,
   "challenge_only": true,
-  "source": "https://arxiv.org/html/2606.29559v1#S4.SS2"
+  "source": "https://arxiv.org/html/2606.29559v1#S4.SS2",
+  "cut_imports": [
+    "Conjectures.Cuts.Refutef73dd19ed730d8e91e120a82",
+    "Conjectures.Cuts.Cuta66748c31e7dae88603b97c6",
+    "Conjectures.Cuts.Taskfa6ac3f46e1c59c671c0c60c"
+  ]
 }

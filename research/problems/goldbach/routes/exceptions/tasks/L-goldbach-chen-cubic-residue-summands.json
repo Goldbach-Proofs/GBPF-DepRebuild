@@ -15,6 +15,22 @@
   "role": "target",
   "parallel": true,
   "challenge_only": true,
-  "depends_on": [],
-  "imports": []
+  "depends_on": [
+    "L-twin-primes-power-count",
+    "L-goldbach-farey-initial-sieve-lower",
+    "L-goldbach-frontier-no-siegel-zero",
+    "L-goldbach-multiplicative-large-sieve",
+    "L-goldbach-unconditional-minor-five-sixths",
+    "L-goldbach-finite-major-phase-reduced-parseval",
+    "L-goldbach-quartic-square-slice",
+    "L-goldbach-gm-smoothed-explicit-formula",
+    "L-goldbach-gm-dirichlet-zero-count",
+    "L-goldbach-b13-bilateral-vaughan-reduction",
+    "L-goldbach-binary-shift-short-mixed-energy"
+  ],
+  "imports": [],
+  "cut_imports": [
+    "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+    "Conjectures.Cuts.Refute359fb2bfba7687230b3e5a26"
+  ]
 }

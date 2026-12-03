@@ -14,7 +14,8 @@
   "parallel": true,
   "depends_on": [
     "L-goldbach-deep-three-quarters-exceptional-zero-criterion",
-    "L-goldbach-estermann-almost-all-polylog"
+    "L-goldbach-estermann-almost-all-polylog",
+    "L-goldbach-grh-progression-error"
   ],
   "imports": [
     "Conjectures.Goldbach.DeepThreeQuartersExceptionalZeroCriterion",

@@ -12,8 +12,16 @@
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/2327",
   "program": "correlation",
   "parallel": true,
-  "depends_on": [],
-  "imports": [],
+  "depends_on": [
+    "L-goldbach-packet-even-lag-support",
+    "L-goldbach-packet-even-mask-primitive",
+    "L-goldbach-packet-sparse-lag-budget"
+  ],
+  "imports": [
+    "Conjectures.Goldbach.PacketEvenLagSupport",
+    "Conjectures.Goldbach.PacketEvenMaskPrimitive",
+    "Conjectures.Goldbach.PacketSparseLagBudget"
+  ],
   "track": "minor-truncation",
   "role": "target",
   "module": "Conjectures.Goldbach.PacketLongWheelExcess",

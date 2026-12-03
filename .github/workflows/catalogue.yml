@@ -8,6 +8,7 @@ on:
       - research/check-statement-scope.lean
       - research/strong-goldbach.lean
       - research/ROADMAP.md
+      - 'research/change-sets/**'
       - 'research/problems/**'
       - research/build_catalogue.py
       - research/test_route_sources.py
@@ -23,6 +24,7 @@ on:
       - research/check-statement-scope.lean
       - research/strong-goldbach.lean
       - research/ROADMAP.md
+      - 'research/change-sets/**'
       - 'research/problems/**'
       - research/build_catalogue.py
       - research/test_route_sources.py

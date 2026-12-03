@@ -9,7 +9,9 @@
     "zh": "#4220 的合入证明只需所有移位都有一个见证，允许 X^(4/5) 个坏中心。新题既增加重数又缩小坏集；须检验近 1 零点会不会使归一化主项变小。对单一移位证明异常估计时要为随后 O(log X) 个平移的并集留余量。",
     "en": "PR #4220 proves positivity at every small shift outside X^(4/5) centers. Improve both the representation floor and the exceptional exponent. Quantify the near-one-zero contribution and reserve enough saving to sum the individual exceptional sets."
   },
-  "depends_on": [],
+  "depends_on": [
+    "L-goldbach-grh-goldbach-exception-density"
+  ],
   "imports": [],
   "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/4220",
   "program": "exceptions",

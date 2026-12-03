@@ -394,12 +394,19 @@ def public_records(conn, parent_id=None):
     return {gap: list(cuts.values()) for gap, cuts in records.items()}
 
 
-def assembly_plans(conn, gaps, after=0):
-    """Freeze the exact accepted modules for each complete alternative, in binder order."""
-    live = conn.execute("SELECT run,parent FROM reductions WHERE state='live' AND run>? ORDER BY run",
-                        (after,)).fetchall()
-    if not live:
-        return
+STATIC_RUN_BASE = 1_000_000_000
+STATIC_RUN_SPAN = 900_000_000
+
+
+def static_reduction_run(parent_id, bridge_id, inputs):
+    """Deterministic positive integer run cursor for a static sufficient_reduction."""
+    raw = f"static:{parent_id}:{bridge_id}:{','.join(inputs)}".encode("utf-8")
+    offset = int.from_bytes(hashlib.sha256(raw).digest()[:8], "big") % STATIC_RUN_SPAN
+    return STATIC_RUN_BASE + offset
+
+
+def assembly_plans(conn, gaps, after=0, *, external_resolver=None):
+    """Freeze the exact accepted modules for each complete dynamic cut or static reduction."""
     gaps = catalogue(conn, gaps)
 
     def evidence(record_row, gap):
@@ -423,33 +430,83 @@ def assembly_plans(conn, gaps, after=0):
 
     def child_proof(gap):
         if gap not in resolved:
-            cert = conn.execute("SELECT certificate FROM assembled_proofs WHERE gap=?", (gap,)).fetchone()
-            resolved[gap] = (json.loads(cert[0])["proof"] if cert else
-                             evidence(conn.execute(ordinary, (gap,)).fetchone(), gap))
+            if gap in gaps:
+                cert = conn.execute("SELECT certificate FROM assembled_proofs WHERE gap=?", (gap,)).fetchone()
+                resolved[gap] = (json.loads(cert[0])["proof"] if cert else
+                                 evidence(conn.execute(ordinary, (gap,)).fetchone(), gap))
+            elif external_resolver is not None:
+                resolved[gap] = external_resolver(gap)
+            else:
+                resolved[gap] = None
         return resolved[gap]
 
     inactive = inactive_tasks(conn)
-    for run, parent in live:
-        if parent in inactive or parent not in gaps or gaps[parent].get("refutation") or child_proof(parent):
+    refuted = refutations(conn)
+    candidates = []
+
+    for run, parent in conn.execute(
+        "SELECT run,parent FROM reductions WHERE state='live' AND run>? ORDER BY run", (after,)
+    ).fetchall():
+        candidates.append((run, "cut", parent, None))
+
+    for parent, gap in gaps.items():
+        for spec in gap.get("static_reductions", ()):
+            inputs = spec.get("inputs", ())
+            bridge = spec.get("bridge")
+            if not inputs or not bridge:
+                continue
+            s_run = static_reduction_run(parent, bridge, inputs)
+            if s_run > after:
+                candidates.append((s_run, "static_reduction", parent, spec))
+
+    candidates.sort(key=lambda item: item[0])
+
+    for run, kind, parent, spec in candidates:
+        if (parent in inactive or parent not in gaps or parent in refuted
+                or gaps[parent].get("refutation") or child_proof(parent)):
             continue
-        children = [key for key, in conn.execute(
-            "SELECT child FROM cut_premises WHERE run=? ORDER BY position", (run,))]
-        if not children or any(child not in gaps or gaps[child].get("refutation") for child in children):
-            continue
-        premises = [child_proof(child) for child in children]
-        if all(premises):
+        parent_gap = gaps[parent]
+        if kind == "cut":
+            children = [key for key, in conn.execute(
+                "SELECT child FROM cut_premises WHERE run=? ORDER BY position", (run,))]
+            if not children or any(
+                child not in gaps or child in refuted or gaps[child].get("refutation")
+                for child in children
+            ):
+                continue
+            premises = [child_proof(child) for child in children]
+            if not all(premises):
+                continue
             row = conn.execute(records + "AND v.run_id=? ORDER BY v.attempt LIMIT 1", (run,)).fetchone()
-            cut = evidence(row, parent)
-            if cut:
-                yield {"parent": parent, "run": run, "statement": gaps[parent]["statement"],
-                       "proof": {**cut, "premises": premises}}
+            head_proof = evidence(row, parent)
+        else:
+            inputs = list(spec["inputs"])
+            bridge = spec["bridge"]
+            if any(inp in refuted or (inp in gaps and gaps[inp].get("refutation")) for inp in [*inputs, bridge]):
+                continue
+            premises = [child_proof(inp) for inp in inputs]
+            if not all(premises):
+                continue
+            head_proof = child_proof(bridge)
+        if head_proof:
+            plan = {
+                "parent": parent,
+                "run": run,
+                "kind": kind,
+                "statement": parent_gap["statement"],
+                "proof": {**head_proof, "premises": premises},
+            }
+            if "module" in parent_gap and "file" in parent_gap:
+                plan["target_module"] = parent_gap["module"]
+                plan["target_file"] = parent_gap["file"]
+            yield plan
 
 
 def plan_hash(plan):
     return digest(json.dumps(plan, sort_keys=True, separators=(",", ":")))
 
 
-def complete(conn, desk, result):
+def complete(conn, desk, result, *, external_resolver=None):
     """Compare the worker's pinned plan again inside the transaction recording completion."""
     run, parent = result["run"], result["parent"]
     if type(run) is not int or run <= 0 or not isinstance(result["plan_hash"], str):
@@ -457,16 +514,26 @@ def complete(conn, desk, result):
     existing = conn.execute("SELECT certificate FROM assembled_proofs WHERE gap=?", (parent,)).fetchone()
     if existing:
         return json.loads(existing[0])["plan_hash"] == result["plan_hash"]
-    plan = next((p for p in assembly_plans(conn, desk.gaps, run - 1) if p["run"] == run), None)
+    plan = next((
+        p for p in assembly_plans(conn, desk.gaps, run - 1, external_resolver=external_resolver)
+        if p["run"] == run and p["parent"] == parent
+    ), None)
     if not plan or plan_hash(plan) != result["plan_hash"]:
         return False
-    module = "Conjectures.Cuts.Assembly" + result["plan_hash"][:24]
+    module = plan.get("target_module") or ("Conjectures.Cuts.Assembly" + result["plan_hash"][:24])
     source, manifest = result["source"], result["manifest"]
     if not isinstance(source, str) or not isinstance(manifest, dict):
         raise ValueError("Missing assembly source or manifest")
     if not any(m["module"] == module and m["sha256"] == digest(source) for m in manifest["rests_on"]):
         raise ValueError("Missing checked assembly source")
-    cert = {**result, "proof": plan["proof"], "module": module, "statement_sha256": digest(plan["statement"])}
+    cert = {
+        **result,
+        "proof": plan["proof"],
+        "kind": plan.get("kind", "cut"),
+        "module": module,
+        "file": plan.get("target_file") or ("lean/" + module.replace(".", "/") + ".lean"),
+        "statement_sha256": digest(plan["statement"]),
+    }
     conn.execute("INSERT INTO assembled_proofs VALUES (?,?,?)", (parent, run, json.dumps(cert)))
     conn.execute("UPDATE reductions SET state='completed' WHERE run=?", (run,))
     desk.settle(conn, parent, "prove", int(time.time()))

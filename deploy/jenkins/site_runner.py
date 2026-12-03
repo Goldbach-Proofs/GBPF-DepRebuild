@@ -342,8 +342,15 @@ def main():
         desk_url = os.environ.get("GOLDBACH_DESK_URL")
         secret_file = os.environ.get("GOLDBACH_DESK_SECRET_FILE")
         if desk_url and secret_file:
-            Thread(target=poll_assemblies, daemon=True,
-                   args=(server.slots, TRUSTED_BASE, ROOT, desk_url.rstrip("/"), secret_file)).start()
+            Thread(
+                target=poll_assemblies,
+                daemon=True,
+                args=(server.slots, TRUSTED_BASE, ROOT, desk_url.rstrip("/"), secret_file),
+                kwargs={
+                    "database": os.environ.get("GOLDBACH_CI_DATABASE"),
+                    "schedule_dir": os.environ.get("GOLDBACH_MERGE_SCHEDULE_DIR", "/run/goldbach-ci-proof-merge"),
+                },
+            ).start()
         server.serve_forever()
 
 

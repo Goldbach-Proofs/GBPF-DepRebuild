@@ -546,16 +546,82 @@ def eligible(db, first_job_id, limit=BATCH):
         ORDER BY j.id LIMIT ?""", (first_job_id, int(time.time()), limit)).fetchall()
 
 
+def eligible_assemblies(db, limit=BATCH):
+    if limit <= 0 or not db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='assembly_publications'"
+    ).fetchone():
+        return []
+    return db.execute(
+        """SELECT plan_hash, lemma_id, run_id, kind, target_module, path, source,
+                  manifest, contributors, attempts
+           FROM assembly_publications
+           WHERE state='pending' OR (state='retry' AND retry_at<=?)
+           ORDER BY rowid LIMIT ?""",
+        (int(time.time()), limit),
+    ).fetchall()
+
+
 RETRY_ERRORS = (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError)
 
 
 @dataclass
 class Job:
-    id: int
+    id: int | str
     pr: int
     head: str
     record: dict
     attempts: int
+    assembled: bool = False
+    plan_hash: str | None = None
+
+
+def prepare_assembly_job(row):
+    plan_hash, lemma_id, run_id, kind, target_module, path, source, manifest_raw, contribs_raw, attempts = row
+    content = bytes(source) if not isinstance(source, bytes) else source
+    if not PROOF_MODULE.fullmatch(target_module) or path != "lean/" + module_path(target_module):
+        raise SkipMerge("Invalid assembled target module path")
+    manifest = json.loads(manifest_raw)
+    record = {
+        "lemma_id": lemma_id,
+        "kind": "prove",
+        "assembly_kind": kind,
+        "module": target_module,
+        "verdict": "ACCEPTED",
+        "run_id": run_id,
+        "manifest": manifest,
+    }
+    hashes = manifest_hashes(record, target_module)
+    expected = hashes.pop(target_module)
+    if hashlib.sha256(content).hexdigest() != expected:
+        raise SkipMerge("Assembled source digest differs from verified manifest")
+    raw_handles = [
+        h for h in json.loads(contribs_raw or "[]")
+        if isinstance(h, str) and h.strip() and not re.search(r"[\x00-\x1f<>]", h)
+    ]
+    credit = f"\nContributors: {', '.join('@' + h for h in raw_handles)}" if raw_handles else ""
+    message = (
+        f"Assemble {lemma_id} ({target_module})\n\n"
+        f"Task desk assembly run: {run_id} ({kind}){credit}\n"
+    )
+    job = Job(
+        id=f"assembly:{plan_hash}",
+        pr=0,
+        head=plan_hash[:40],
+        record=record,
+        attempts=attempts,
+        assembled=True,
+        plan_hash=plan_hash,
+    )
+    proof = PrivateProof(
+        path=path,
+        hashes=hashes,
+        expected=expected,
+        content=content,
+        author="Goldbach CI",
+        email="goldbach-ci@users.noreply.github.com",
+        message=message,
+    )
+    return job, proof
 
 
 def preflight(job, app, base, submissions_dir):
@@ -575,12 +641,29 @@ def drain(db, app, store, first_job_id, *, dry_run=False, submissions_dir=None, 
         attempts INTEGER NOT NULL, retry_at INTEGER NOT NULL)""")
     jobs = [Job(job_id, pr, head, json.loads(payload), attempts)
             for job_id, pr, head, payload, attempts in eligible(db, first_job_id)]
-    if not jobs:
+    asm_rows = eligible_assemblies(db, max(0, BATCH - len(jobs)))
+    if not jobs and not asm_rows:
         return
     base = (store / "current").resolve(strict=True)
-    with ThreadPoolExecutor(max_workers=BATCH) as pool:
-        futures = [pool.submit(preflight, job, app, base, submissions_dir) for job in jobs]
-        prepared = {job.id: future.result() for job, future in zip(jobs, futures)}
+    prepared = {}
+    if jobs:
+        with ThreadPoolExecutor(max_workers=BATCH) as pool:
+            futures = [pool.submit(preflight, job, app, base, submissions_dir) for job in jobs]
+            prepared.update({job.id: future.result() for job, future in zip(jobs, futures)})
+    for row in asm_rows:
+        try:
+            asm_job, asm_proof = prepare_assembly_job(row)
+        except RETRY_ERRORS as error:
+            plan_hash, lemma_id, run_id, _, _, _, _, _, _, attempts = row
+            asm_job = Job(
+                id=f"assembly:{plan_hash}", pr=0, head=plan_hash[:40],
+                record={"lemma_id": lemma_id, "run_id": run_id, "kind": "prove"},
+                attempts=attempts, assembled=True, plan_hash=plan_hash,
+            )
+            prepared[asm_job.id] = error
+        else:
+            prepared[asm_job.id] = asm_proof
+        jobs.append(asm_job)
 
     # Only move uploads ahead of unrelated PRs. At a colliding path or a dependency
     # on an earlier PR, finish this prefix and pick up the rest in the next batch.
@@ -648,8 +731,14 @@ def drain(db, app, store, first_job_id, *, dry_run=False, submissions_dir=None, 
             try:
                 check_id = publish_main_check(app, revision, job.record)
                 if desk_url and desk_secret:
-                    report_published(desk_url, desk_secret, run_id=job.record["run_id"],
-                                     gap=job.record["lemma_id"], commit_sha=revision, check_id=check_id)
+                    report_published(
+                        desk_url, desk_secret,
+                        run_id=job.record["run_id"],
+                        gap=job.record["lemma_id"],
+                        commit_sha=revision,
+                        check_id=check_id,
+                        **({"assembled": True} if job.assembled else {}),
+                    )
             except RateLimited as error:
                 cooldown = error
                 continue
@@ -665,8 +754,8 @@ def record_result(db, job, submissions_dir, revision, path=None, content=None, *
     retry_at = 0
     if error is None:
         state = "merged"
-        logging.info("%s %s proof source published at %s",
-                     "PR" if job.pr else "Private submission", job.pr or job.head, revision)
+        kind_label = "Assembly" if job.assembled else ("PR" if job.pr else "Private submission")
+        logging.info("%s %s proof source published at %s", kind_label, job.pr or job.head, revision)
     elif isinstance(error, SkipMerge):
         state = "skipped"
         logging.info("Submission %s: %s", job.pr or job.head, error)
@@ -676,12 +765,23 @@ def record_result(db, job, submissions_dir, revision, path=None, content=None, *
         reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else str(error)
         logging.warning("Submission %s: %s", job.pr or job.head, reason)
     with db:
-        db.execute("INSERT OR REPLACE INTO proof_merges VALUES (?,?,?,?,?)",
-                   (job.id, state, revision, job.attempts + 1, retry_at))
+        if job.assembled:
+            db.execute(
+                """UPDATE assembly_publications
+                   SET state=?, revision=?, attempts=?, retry_at=?
+                   WHERE plan_hash=?""",
+                (state, revision, job.attempts + 1, retry_at, job.plan_hash),
+            )
+            sibling_job_id = -(1 + (int(job.plan_hash[:12], 16) % (1 << 48)))
+        else:
+            db.execute("INSERT OR REPLACE INTO proof_merges VALUES (?,?,?,?,?)",
+                       (job.id, state, revision, job.attempts + 1, retry_at))
+            sibling_job_id = job.id
         if state == "merged" and job.record.get("kind", "prove") == "prove":
-            proof_siblings.enqueue(db, job.id, proof_siblings.Publication(
+            proof_siblings.enqueue(db, sibling_job_id, proof_siblings.Publication(
                 job.record["lemma_id"], job.record["run_id"], path, git_blob(content), revision))
-    if not job.pr and state in ("merged", "skipped") and submissions_dir and SHA.fullmatch(job.head):
+    if (not job.pr and not job.assembled and state in ("merged", "skipped")
+            and submissions_dir and SHA.fullmatch(job.head)):
         shutil.rmtree(submissions_dir / job.head, ignore_errors=True)
 
 
@@ -769,7 +869,7 @@ def run_batch(args):
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
                 logging.warning("Automatic import registration deferred: %s", error)
             if args.schedule_dir:
-                return bool(eligible(db, args.first_job_id, limit=1))
+                return bool(eligible(db, args.first_job_id, limit=1) or eligible_assemblies(db, limit=1))
 
 
 def main():

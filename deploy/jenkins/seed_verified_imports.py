@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -10,18 +11,34 @@ from pathlib import Path
 from merge_proofs import git_blob, snapshot_for
 from verdict_manifest import PROOF_MODULE, module_path
 
+CUT_ARTIFACT_MODULE = re.compile(r"Conjectures\.Cuts\.(?:Task|Cut|Refute)[0-9a-f]{24}")
+
 
 def export_records(directory):
     records = {}
     for path in directory.glob("*.sqlite3"):
         with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
-            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='verdicts'").fetchone():
-                continue
-            for body, in db.execute("SELECT body FROM verdicts WHERE json_extract(body,'$.verdict')='ACCEPTED'"):
-                record = json.loads(body)
-                for item in (record.get("manifest") or {}).get("rests_on", []):
-                    if PROOF_MODULE.fullmatch(item["module"]):
-                        records.setdefault(record["lemma_id"], {}).setdefault(item["module"], set()).add(item["sha256"])
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='verdicts'").fetchone():
+                for body, in db.execute("SELECT body FROM verdicts WHERE json_extract(body,'$.verdict')='ACCEPTED'"):
+                    record = json.loads(body)
+                    for item in (record.get("manifest") or {}).get("rests_on", []):
+                        mod = item["module"]
+                        if PROOF_MODULE.fullmatch(mod):
+                            records.setdefault(record["lemma_id"], {}).setdefault(mod, set()).add(item["sha256"])
+                            if CUT_ARTIFACT_MODULE.fullmatch(mod):
+                                records.setdefault("__cuts__", {}).setdefault(mod, set()).add(item["sha256"])
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='assembled_proofs'").fetchone():
+                for gap, cert_raw in db.execute("SELECT gap, certificate FROM assembled_proofs"):
+                    cert = json.loads(cert_raw)
+                    mod = cert.get("module", "")
+                    if not PROOF_MODULE.fullmatch(mod):
+                        continue
+                    for item in (cert.get("manifest") or {}).get("rests_on", []):
+                        if item.get("module") == mod and "sha256" in item:
+                            records.setdefault(gap, {}).setdefault(mod, set()).add(item["sha256"])
+                    if isinstance(cert.get("source"), str):
+                        digest = hashlib.sha256(cert["source"].encode("utf-8")).hexdigest()
+                        records.setdefault(gap, {}).setdefault(mod, set()).add(digest)
     return {gap: {m: sorted(values) for m, values in modules.items()} for gap, modules in records.items()}
 
 
@@ -32,17 +49,31 @@ def seed(store, evidence, tree, revision):
     for desk in json.loads((base / "research/problems.json").read_bytes()).values():
         tasks.extend(desk["gaps"])
     index = {}
-    for task in tasks:
-        module = task["module"]
-        if not PROOF_MODULE.fullmatch(module) or task["file"] != "lean/" + module_path(module):
-            continue
-        path = base / task["file"]
+
+    def _try_register(module, allowed_digests):
+        if not PROOF_MODULE.fullmatch(module) or not allowed_digests:
+            return
+        rel = "lean/" + module_path(module)
+        path = base / rel
         if path.is_symlink() or not path.is_file():
-            continue
+            return
         source = path.read_bytes()
         digest = hashlib.sha256(source).hexdigest()
-        if digest in evidence.get(task["id"], {}).get(module, []) and tree.get(task["file"]) == git_blob(source):
+        if digest in allowed_digests and tree.get(rel) == git_blob(source):
             index[module] = digest
+
+    for task in tasks:
+        module = task["module"]
+        if task.get("file") != "lean/" + module_path(module):
+            continue
+        _try_register(module, evidence.get(task["id"], {}).get(module, []))
+
+    # Preserve dynamic Cut/Task/Refute modules and assembled modules present on main & snapshot.
+    for bucket in evidence.values():
+        for module, digests in bucket.items():
+            if module not in index and (CUT_ARTIFACT_MODULE.fullmatch(module) or module.startswith("Conjectures.")):
+                _try_register(module, digests)
+
     if not index:
         raise ValueError("No matching accepted and merged modules")
     with snapshot_for(store, base, revision) as stage:

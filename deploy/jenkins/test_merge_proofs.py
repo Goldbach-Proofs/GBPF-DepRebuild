@@ -450,3 +450,69 @@ class MergeProofTests(unittest.TestCase):
         self.assertTrue(recent_a.exists())
         self.assertTrue(recent_b.exists())
         self.assertTrue(in_flight_stage.exists())
+
+    @unittest.skipUnless(os.name == "posix", "uses the Jenkins snapshot filesystem")
+    def test_assembled_proof_publishes_to_main_snapshot_and_verified_imports(self):
+        from assemble import enqueue_assembly_publication
+
+        store = self.base.parent
+        current = store / "current"
+        current.symlink_to(self.base)
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        asm_source = (
+            "import Mathlib\nimport Conjectures.Goldbach.Child1\n\n"
+            "-- goldbach-assembled-proof\n"
+            "theorem Conjectures.Goldbach.Test : (True) :=\n  @Conjectures.Goldbach.Child1\n"
+        )
+        asm_digest = hashlib.sha256(asm_source.encode()).hexdigest()
+        child_digest = "c" * 64
+        plan = {
+            "parent": "L-test",
+            "run": 1_000_000_042,
+            "kind": "static_reduction",
+            "target_module": self.module,
+            "target_file": self.file,
+            "statement": "True",
+            "proof": {"handle": "bridge-author", "premises": [{"handle": "child-solver"}]},
+        }
+        result = {
+            "parent": "L-test",
+            "run": 1_000_000_042,
+            "plan_hash": "9" * 64,
+            "source": asm_source,
+            "manifest": {
+                "rests_on": [
+                    {"module": self.module, "sha256": asm_digest},
+                    {"module": "Conjectures.Goldbach.Child1", "sha256": child_digest},
+                ],
+                "defs": [],
+            },
+        }
+        enqueue_assembly_publication(db, plan, result)
+
+        def fake_batch(repo, app, tasks, base, dry_run):
+            self.assertEqual(len(tasks), 1)
+            key, item = tasks[0]
+            self.assertEqual(item.path, self.file)
+            self.assertIn("@bridge-author", item.message)
+            self.assertIn("@child-solver", item.message)
+            return {key: (self.merged, item.path, item.content)}
+
+        with patch("merge_proofs.eligible", return_value=[]), \
+             patch("merge_proofs.ProofGit"), \
+             patch("merge_proofs.private_batch", side_effect=fake_batch), \
+             patch("merge_proofs.publish_main_check", return_value=777), \
+             patch("merge_proofs.report_published") as rep:
+            drain(db, Mock(), store, 1, desk_url="https://example.test/api/desk", desk_secret=b"sec")
+
+        self.assertEqual((current / self.file).read_text(), asm_source)
+        verified = json.loads((current / "verified-imports.json").read_text())
+        self.assertEqual(verified[self.module], asm_digest)
+        rep.assert_called_once_with(
+            "https://example.test/api/desk", b"sec",
+            run_id=1_000_000_042, gap="L-test", commit_sha=self.merged, check_id=777, assembled=True,
+        )
+        state, rev = db.execute("SELECT state, revision FROM assembly_publications").fetchone()
+        self.assertEqual((state, rev), ("merged", self.merged))
+        self.assertEqual(db.execute("SELECT count(*) FROM proof_sibling_queue").fetchone()[0], 1)

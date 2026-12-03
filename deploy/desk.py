@@ -2515,6 +2515,26 @@ class Desk:
                 or (check_id is not None and not positive_id(check_id, (1 << 53) - 1))):
             return error(400, "invalid_published")
         with self.transaction(write=True) as conn:
+            if body.get("assembled"):
+                if not conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='assembled_proofs'"
+                ).fetchone():
+                    return error(409, "no_accepted_run")
+                assembled = conn.execute(
+                    "SELECT certificate FROM assembled_proofs WHERE gap = ? AND run = ?",
+                    (gap, run_id),
+                ).fetchone()
+                if assembled is None:
+                    return error(409, "no_accepted_run")
+                cert = json.loads(assembled["certificate"])
+                cert["published_sha"] = commit_sha
+                if check_id is not None:
+                    cert["check_id"] = check_id
+                conn.execute(
+                    "UPDATE assembled_proofs SET certificate = ? WHERE gap = ? AND run = ?",
+                    (json.dumps(cert), gap, run_id),
+                )
+                return 200, {"published": True, "commit_sha": commit_sha}
             lease = conn.execute(
                 "SELECT * FROM goldbach_leases WHERE run_id = ? AND gap = ? AND verdict = 'ACCEPTED'",
                 (run_id, gap),

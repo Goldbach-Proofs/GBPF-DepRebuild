@@ -141,9 +141,11 @@ def report_moderation(url, secret, *, kind, handle, github_uid=None, run_id=None
     return signed_request(url.rstrip("/") + "/moderation-event", secret, payload)
 
 
-def report_published(url, secret, *, run_id, gap, commit_sha, check_id=None):
+def report_published(url, secret, *, run_id, gap, commit_sha, check_id=None, assembled=False):
     body = {"run_id": run_id, "gap": gap, "commit_sha": commit_sha}
     if check_id is not None:
         body["check_id"] = check_id
+    if assembled:
+        body["assembled"] = True
     payload = json.dumps(body).encode()
     return signed_request(url.rstrip("/") + "/published", secret, payload)

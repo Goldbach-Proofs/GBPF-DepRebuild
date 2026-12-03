@@ -1,0 +1,27 @@
+[Unit]
+Description=Goldbach research site and verdict receiver (%i)
+After=network-online.target
+
+[Service]
+User=goldbach-web
+Group=goldbach-web
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+StateDirectory=goldbach-web
+LoadCredential=webhook:/etc/goldbach-web/webhook
+LoadCredential=fullchain.pem:/etc/letsencrypt/live/www.movan.tech/fullchain.pem
+LoadCredential=privkey.pem:/etc/letsencrypt/live/www.movan.tech/privkey.pem
+Environment=GOLDBACH_BIND=127.0.0.1
+ExecStart=/usr/bin/python3 /opt/goldbach-web-%i/server.py
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=180
+TimeoutStopSec=300
+MemoryMax=512M
+CPUQuota=200%
+
+[Install]
+WantedBy=multi-user.target

@@ -4,8 +4,8 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /opt/goldbach-web/publish_catalogue.py
-TimeoutStartSec=5min
+ExecStart=/usr/bin/python3 /usr/local/libexec/goldbach/publish_catalogue.py
+TimeoutStartSec=120min
 UMask=0022
 NoNewPrivileges=yes
 PrivateTmp=yes

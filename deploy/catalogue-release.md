@@ -10,13 +10,17 @@ AI 从最新 main 开分支，为目录变更提交 PR。项目所有者或授�
 
 ```sh
 install -d -m 0755 /opt/goldbach-catalogues
-python3 /opt/goldbach-web/publish_catalogue.py --bootstrap "$LIVE_BASE_SHA"
+python3 /usr/local/libexec/goldbach/publish_catalogue.py --bootstrap "$LIVE_BASE_SHA" --color blue
 install -m 0644 deploy/goldbach-catalogue.service deploy/goldbach-catalogue.timer /etc/systemd/system/
+install -d -m 0755 /etc/systemd/system/goldbach-catalogue.service.d
+install -m 0644 deploy/goldbach-catalogue-release-lock.conf /etc/systemd/system/goldbach-catalogue.service.d/release-lock.conf
 systemctl daemon-reload
 systemctl enable --now goldbach-catalogue.timer
 ```
 
-加载器一次解析 current 指向的不可变版本。新版本目录完整落盘后，发布器原子切换链接、仅重启 goldbach-web，并从生产 health 核对 catalogue_revision；失败时切回原版本。若线上清单与 Git 基线不同，三方合并保留现网差异；有冲突时在切换前退出。核验 API 和服务记录无需部署令牌。对批量发布检查各台 api/catalogue-status 和新题详情；公开变更记录入口为 research-changes?lang=zh。
+`release-lock.conf` 让目录发布器与站点发布器共用 `/opt/goldbach-catalogues/site-release.lock`，两者不会同时切换。
+
+加载器一次解析 current 指向的不可变版本。新版本目录完整落盘后，发布器原子切换链接、仅重启主实例 `goldbach-web@<color>`（缺省取状态文件里的主实例，可用 `--color` 指定），先直连该实例的 `/health` 核对 catalogue_revision，目标实例是主实例且没有灰度流量时再核对公网 health；失败时切回原版本。灰度期间（只读流量权重不为 0）发布器会直接拒绝执行，因为两个实例都在启动时读取目录；另一个实例未停止时同样拒绝，目录发布只能安排在灰度窗口之外。若线上清单与 Git 基线不同，三方合并保留现网差异；有冲突时在切换前退出。核验 API 和服务记录无需部署令牌。对批量发布检查各台 api/catalogue-status 和新题详情；公开变更记录入口为 research-changes?lang=zh。
 
 ## 发布社区引理导入
 
@@ -74,7 +78,7 @@ python3 /opt/goldbach-ci/controller/reconcile_proof_prs.py --apply-plan preview.
 
 ## 故障处理
 
-查看 journalctl -u goldbach-catalogue.service，区分身份不符、CI 待完成、清单合并冲突和重载失败。网络错误由下一轮定时器重试。需要人工回滚时先停止 timer 和发布服务，核对旧版本后原子切回 current，重启 goldbach-web 并核对 health。恢复 timer 前在 Git 上创建并审核修复 PR；若队列头仍是有冲突或未获授权的提交，须由管理员明确核对并协调基线。历史记录属于正在提供服务的快照。
+查看 journalctl -u goldbach-catalogue.service，区分身份不符、CI 待完成、清单合并冲突和重载失败。网络错误由下一轮定时器重试。日志里出现 `is not stopped` 说明另一个实例仍在运行，先按[蓝绿灰度发布](canary-release.md)停掉它再重试。回滚重载再次失败时 `pending` 会保留，下一轮会重新核对实例是否真的在提供 `current` 并补一次重启。需要人工回滚时先停止 timer 和发布服务，核对旧版本后原子切回 current，重启主实例并核对 health。恢复 timer 前在 Git 上创建并审核修复 PR；若队列头仍是有冲突或未获授权的提交，须由管理员明确核对并协调基线。历史记录属于正在提供服务的快照。
 
 ## 启用可核验拆题
 

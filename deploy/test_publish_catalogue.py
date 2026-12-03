@@ -64,9 +64,16 @@ class CataloguePublisherTests(unittest.TestCase):
             with patch.object(pub, "STORE", root), patch.object(pub, "CURRENT", current), patch.object(pub, "git", blob):
                 with patch.object(pub, "reload_revision", side_effect=[RuntimeError(), None]):
                     with self.assertRaises(RuntimeError):
-                        pub.activate(new, new+"^1", pr, dict(id=9))
+                        pub.activate(new, new+"^1", pr, dict(id=9), "blue")
                 self.assertEqual(current.resolve(), old)
+                self.assertFalse((root / "pending").exists())
+                with patch.object(pub, "reload_revision", side_effect=[RuntimeError(), RuntimeError()]):
+                    with self.assertRaises(RuntimeError):
+                        pub.activate(new, new+"^1", pr, dict(id=9), "blue")
+                self.assertEqual(current.resolve(), old)
+                self.assertTrue((root / "pending").exists())
                 with patch.object(pub, "reload_revision"):
-                    pub.activate(new, new+"^1", pr, dict(id=9))
+                    pub.activate(new, new+"^1", pr, dict(id=9), "blue")
+                self.assertFalse((root / "pending").exists())
                 self.assertEqual(json.loads((current / "history.json").read_text())[0]["sha"], new)
                 self.assertEqual(json.loads((current / pub.FILES[0]).read_text()), {"new":1})

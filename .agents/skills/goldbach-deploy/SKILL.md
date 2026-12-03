@@ -10,7 +10,8 @@ description: Deploy or update the Goldbach Open Conjecture Platform, verify the 
 从仓库根目录运行命令。部署步骤和按变更类型选择的检查见 [发布与回滚](references/release.md)。服务配置、依赖、凭据文件位置和双入口架构见仓库的 [部署文档](../../../deploy/README.md)。
 
 - **网站更新**：在 PR 里列出可见效果和测试。新增 JS、CSS 或图片要检查应用资源路由和两种入口下的路径。上线后确认提交对应的 CI 通过、健康接口显示预期版本，并实际打开页面。
-- **任务清单**：对照 `research/gaps.json` 和 `research/problems.json`，确认新增 ID 唯一，已发布命题及其哈希按预期保留。目录由服务器定时器按 main 第一父链自动发布（`goldbach-catalogue.timer`，约 5 分钟，见[研究清单自动发布](../../../deploy/catalogue-release.md)）：先核验确切提交的 `Goldbach CI / catalogue release`，等待轮询后逐个核对受影响研究台的公开任务和 health 的 `catalogue_revision`。不要手动把清单拷到 `/opt/goldbach-web/`；只有首次启用或自动发布器未运行时才按该文档的初始化步骤处理。
+- **任务清单**：对照 `research/gaps.json` 和 `research/problems.json`，确认新增 ID 唯一，已发布命题及其哈希按预期保留。目录由服务器定时器按 main 第一父链自动发布（`goldbach-catalogue.timer`，约 5 分钟，见[研究清单自动发布](../../../deploy/catalogue-release.md)）：先核验确切提交的 `Goldbach CI / catalogue release`，等待轮询后逐个核对受影响研究台的公开任务和 health 的 `catalogue_revision`。不要手动把清单拷到实例目录 `/opt/goldbach-web-<color>/`；只有首次启用或自动发布器未运行时才按该文档的初始化步骤处理。
+- **蓝绿与灰度**：线上有两个实例（blue `8443`、green `8444`）共用一份状态目录，平时只运行主实例。发版、切流、提升与回滚用 `/usr/local/libexec/goldbach/canary.sh`，见[蓝绿灰度发布](../../../deploy/canary-release.md)。灰度期间必须暂停两个发布定时器，两个发布器在只读流量权重不为 0 时会直接拒绝执行。
 - **工作流、代理或凭据**：Jenkins 流水线和控制服务使用 `deploy/jenkins/` 的配置。nginx 改动仅涉及项目专属虚拟主机或子路径，配置通过 `nginx -t` 后平滑重载。systemd 单元或 drop-in 修改后执行 `daemon-reload`。现有业务、生产数据库和站点凭据都在发布文件清单之外。
 
 使用开发者自己的授权账号与服务器权限。只有获准更新生产时才运行生产命令。凭据通过 systemd 或各自的凭据存储提供。Git、提交描述、日志、截图和命令输出只记录必要的版本与验证结果。部署完成时给出提交 SHA、实际更新文件、线上验证结果和适用的回滚备份位置。

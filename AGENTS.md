@@ -16,7 +16,7 @@
 ## 上线必须走 CI 发布流程（强制）
 
 - 需要上线的改动一律按 [部署技能](.agents/skills/goldbach-deploy/SKILL.md) 走发布流程：提交 PR，由有发布权限的维护者合并到 `main`，等同一 SHA 的 `Goldbach CI / site release`（任务清单为 `Goldbach CI / catalogue release`）通过，由服务器定时器发布，再用健康接口的 `site_revision` 核对线上版本。
-- 禁止在生产服务器上直接编辑、覆盖或热修运行文件，包括 `/opt/goldbach-web/` 下的模板、静态资源和 Python 模块，以及 `/opt/goldbach-catalogues/` 下的任务清单；也不要用 `sed`、`cp`、`install` 等方式把工作区或未提交内容推到服务器。改一行提示文字、临时验证、"先改线上再补 PR"都算违规。
+- 禁止在生产服务器上直接编辑、覆盖或热修运行文件，包括 `/opt/goldbach-web-blue/` 与 `/opt/goldbach-web-green/` 下的模板、静态资源和 Python 模块，以及 `/opt/goldbach-catalogues/` 下的任务清单；也不要用 `sed`、`cp`、`install` 等方式把工作区或未提交内容推到服务器。改一行提示文字、临时验证、"先改线上再补 PR"都算违规。
 - 原因：发布器会比对线上文件与 Git 版本，发现运行文件与 Git 两个版本都不一致时会阻塞后续全部发布（`Live file differs from both Git versions`），直到维护者核对现场。手工改动会让整个站点的更新队列停住。
 - 线上确需紧急修复时：保留现场并告知维护者；修复仍走 PR 加 CI 发布，或由维护者按 [网站自动发布](deploy/site-release.md) 的排障与回滚步骤处理。不得自行绕过发布器。
 - nginx、systemd、凭据等发布清单之外的配置由服务器维护者单独更新，Agent 同样不要手工改动生产。

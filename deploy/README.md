@@ -6,12 +6,13 @@
 
 | 用途 | 仓库文件 | 部署位置 |
 | --- | --- | --- |
-| HTTPS 服务、任务台、在线统计、研究指数和账号绑定 | `deploy/{server,desk,presence,landau,github_identity,zhihu_oauth}.py` | `/opt/goldbach-web/` |
+| HTTPS 服务、任务台、在线统计、研究指数和账号绑定 | `deploy/{server,desk,presence,landau,github_identity,zhihu_oauth}.py` | `/opt/goldbach-web-blue/` 与 `/opt/goldbach-web-green/`，见[蓝绿灰度发布](canary-release.md) |
 | 中英文页面、脚本、样式、参与指南和图片 | `deploy/*.{html,js,css,svg,png}`、`deploy/join*.txt` | 同上。页面图标使用 SVG，部署目录还保存 PNG 版本。 |
 | 主问题及分站任务 | `research/gaps.json`、`research/problems.json` | `/opt/goldbach-catalogues/<sha>/`，由 `deploy/publish_catalogue.py` 切换 `current` 链接，见[研究清单自动发布](catalogue-release.md) |
 | 默认语言选择 | `deploy/china-apnic.txt` | 同上，服务启动时读取 |
-| systemd 服务及知乎凭据引用 | `deploy/goldbach-web.service`、`deploy/zhihu-oauth.conf` | `/etc/systemd/system/goldbach-web.service` 及其 `.d/` 目录 |
+| systemd 服务及知乎凭据引用 | `deploy/goldbach-web@.service`、`deploy/goldbach-web-blue.conf`、`deploy/goldbach-web-green.conf`、`deploy/zhihu-oauth.conf` | `/etc/systemd/system/goldbach-web@.service` 及其 `.d/` 目录，两个实例各一个端口 drop-in |
 | 主域名代理 | [goldbach.tech.conf](nginx/goldbach.tech.conf) | `/etc/nginx/sites-enabled/goldbach.tech` |
+| 蓝绿分流规则 | [goldbach-canary.conf](nginx/goldbach-canary.conf) | `/etc/nginx/conf.d/goldbach-canary.conf`，与 `canary.sh` 生成的 `goldbach-canary-routes.conf` 一起加载 |
 | movan.tech 的子路径代理 | [goldbach-location.conf](nginx/goldbach-location.conf) | `/etc/nginx/snippets/goldbach-location.conf`，在已有 HTTPS 虚拟主机的 `server` 块中通过 `include` 加载 |
 
 `deploy/issue_fleet_pass.py` 供管理员签发团队凭证。`tools/goldbach.py` 是参与者客户端。证明源文件在 `lean/`，本地检查工具在 `tools/`，生产 CI 和任务队列配置在 `deploy/jenkins/`。线上 SQLite 状态由 systemd 的 `StateDirectory` 管理，证书和服务凭据按 unit 指定的路径在部署机上提供。
@@ -22,7 +23,7 @@
 
 ### 知乎账号与赞助单位
 
-生产站的初始 lifesize 账号配置见 `deploy/sponsor-admin.conf`，安装到 goldbach-web.service.d/ 后重载 systemd 并重启 goldbach-web。
+生产站的初始 lifesize 账号配置见 `deploy/sponsor-admin.conf`，安装到 goldbach-web@.service.d/ 后重载 systemd 并重启两个实例。
 
 右上角的知乎入口使用已登记的 www.goldbach.tech 回调域名。登录后从头像旁的「设置」投稿，管理员在同页审核或撤展。服务器用 Pillow 解码后重新生成静态 PNG。请在运行服务的 Python 环境安装 Pillow。投稿、审核人和状态保存在现有状态目录的 contributor-links.sqlite3。
 
@@ -46,21 +47,21 @@
 
 ## GitHub 贡献者授权和知乎署名
 
-站点维护者在 GitHub 注册专用 GitHub App，开启 Device Flow，权限只保留默认的身份读取所需范围，无需仓库写权限。将公开的 Client ID 设为 `goldbach-web.service` 的 `GOLDBACH_GITHUB_CLIENT_ID`，然后重载 systemd 并重启服务。设备授权不需要应用密钥，服务器验证 GitHub 返回的数字用户 ID 后即丢弃令牌。现有贡献者凭证仍可使用，旧版客户端仍可调用原验证接口。
+站点维护者在 GitHub 注册专用 GitHub App，开启 Device Flow，权限只保留默认的身份读取所需范围，无需仓库写权限。将公开的 Client ID 设为 `goldbach-web@.service` 的 `GOLDBACH_GITHUB_CLIENT_ID`，然后重载 systemd 并重启两个实例。设备授权不需要应用密钥，服务器验证 GitHub 返回的数字用户 ID 后即丢弃令牌。现有贡献者凭证仍可使用，旧版客户端仍可调用原验证接口。
 
 上线后，用工作区已有的 GitHub CLI 登录运行 `python tools/goldbach.py auth`，在 GitHub 完成授权，核对同一账号收到贡献者凭证。再从主域名实测可选的知乎署名。设备授权关闭时，浏览器仍提供原署名流程。
 
-随 `server.py` 部署 `zhihu_oauth.py` 与 `github_identity.py`。将应用凭据 JSON（字段 `app_id`、`app_key`）保存到仅 root 可读的 `/etc/goldbach-web/zhihu-oauth`，安装 `zhihu-oauth.conf` 到 `/etc/systemd/system/goldbach-web.service.d/`，再执行 daemon-reload 并重启 goldbach-web。凭据保留在服务器。已登记回调为 `https://www.goldbach.tech/auth/zhihu/callback`，应从这个域名启动会话，并在该虚拟主机的访问日志中排除授权路径。
+随 `server.py` 部署 `zhihu_oauth.py` 与 `github_identity.py`。将应用凭据 JSON（字段 `app_id`、`app_key`）保存到仅 root 可读的 `/etc/goldbach-web/zhihu-oauth`，安装 `zhihu-oauth.conf` 到 `/etc/systemd/system/goldbach-web@.service.d/`，再执行 daemon-reload 并重启实例。凭据保留在服务器。已登记回调为 `https://www.goldbach.tech/auth/zhihu/callback`，应从这个域名启动会话，并在该虚拟主机的访问日志中排除授权路径。
 
 来自 movan.tech 的参与者可从贡献榜进入管理页面。知乎回调必须匹配浏览器中未过期的一次性 state。服务端从知乎读取基础资料后丢弃令牌。参与者授权绑定 GitHub 时须明确同意公开署名，之后可重新登录知乎并解绑。站点在独立的 contributor-links.sqlite3 中保存绑定及限时会话。跨项目沿用 GitHub 贡献记录。
 
 运行 `python -B -m unittest deploy.test_zhihu deploy.test_github_identity` 检查绑定流程。实测授权需使用可公开访问的登记域名与参与者自己的知乎账号。若平台回调缺少 state，页面终止绑定，需向平台确认 state 回传或受支持的替代机制。
 
-Nginx strips the /goldbach/ prefix on movan.tech and forwards to the HTTPS service on 127.0.0.1:8443. The upstream service reads its certificate through systemd credentials. Restart the service after its certificate renews or the APNIC file is refreshed. Nginx sets the visitor address used for language selection. Visitors can override it with ?lang=zh or ?lang=en.
+Nginx strips the /goldbach/ prefix on movan.tech and forwards to the HTTPS service on 127.0.0.1:8443 (blue) or 127.0.0.1:8444 (green). The upstream service reads its certificate through systemd credentials. Restart the service after its certificate renews or the APNIC file is refreshed. Nginx sets the visitor address used for language selection. Visitors can override it with ?lang=zh or ?lang=en.
 
 ## 拆题开关
 
-新拆题默认冻结。Desk 读取环境变量 `GOLDBACH_CUTS_ENABLED`，未设为 `1` 时：`claim --kind cut` 返回 `cuts_closed`，任务详情的 `takes_cuts` 为 false 且 `cut_reason` 为 `cuts_closed`，冻结后送达的拆题裁决记为 surplus，不发布子题也不发拆题分。已发布的子题、已有 live 拆法和组合核验不受影响。要重新开放，在 `goldbach-web.service` 的 drop-in 中设置 `GOLDBACH_CUTS_ENABLED=1`，执行 `systemctl daemon-reload` 后重启 `goldbach-web`。
+新拆题默认冻结。Desk 读取环境变量 `GOLDBACH_CUTS_ENABLED`，未设为 `1` 时：`claim --kind cut` 返回 `cuts_closed`，任务详情的 `takes_cuts` 为 false 且 `cut_reason` 为 `cuts_closed`，冻结后送达的拆题裁决记为 surplus，不发布子题也不发拆题分。已发布的子题、已有 live 拆法和组合核验不受影响。要重新开放，在 `goldbach-web@.service` 的 drop-in 中设置 `GOLDBACH_CUTS_ENABLED=1`，执行 `systemctl daemon-reload` 后重启两个实例。
 
 ## Jenkins 生产 CI
 
@@ -70,9 +71,9 @@ Jenkins 仅在产生 `ACCEPTED` 或 `REJECTED` 后向网站发送签名裁决，
 
 Jenkins 裁决字段包括 `lemma_id`、`head_sha`、`verdict`、`manifest`、`run_id` 和 `run_attempt`。ACCEPTED 的 manifest 含 rests_on 与 defs，各为包含 module 和 sha256 的数组。REJECTED 使用 null。SQLite 按 run_id 和 run_attempt 去重。
 
-服务端目录 /opt/goldbach-web，状态目录 /var/lib/goldbach-web。公网入口使用 nginx 的 HTTPS 443 端口。
+服务端目录 `/opt/goldbach-web-blue` 与 `/opt/goldbach-web-green`，状态目录 `/var/lib/goldbach-web` 由两个实例共用。公网入口使用 nginx 的 HTTPS 443 端口。
 
-发布站点时，按上表将应用、页面、静态资源和地区数据放入 `/opt/goldbach-web/`，再重启 `goldbach-web`。两个任务清单由目录发布器写入 `/opt/goldbach-catalogues/`、切换 `current` 链接并自行重启服务（见[研究清单自动发布](catalogue-release.md)）。主域名的 `GET /api/catalogue-status` 和 movan.tech 的 `GET /goldbach/api/catalogue-status` 提供供工具使用的冻结命题哈希、验证状态及领取状态。网页使用 /api/overview 获取汇总，打开路线后分页读 /api/task-page，展开单题时读 /api/task。旧 /api/status 请求返回 410。
+发布站点时，站点发布器按上表把应用、页面、静态资源和地区数据写入目标实例目录（`/opt/goldbach-web-blue` 或 `/opt/goldbach-web-green`），再重启该实例。两个任务清单由目录发布器写入 `/opt/goldbach-catalogues/`、切换 `current` 链接并自行重启主实例（见[研究清单自动发布](catalogue-release.md)）；目录由两个实例在启动时共享读取，因此目录发布必须安排在灰度窗口之外，且另一个实例处于停止状态。主域名的 `GET /api/catalogue-status` 和 movan.tech 的 `GET /goldbach/api/catalogue-status` 提供供工具使用的冻结命题哈希、验证状态及领取状态。网页使用 /api/overview 获取汇总，打开路线后分页读 /api/task-page，展开单题时读 /api/task。旧 /api/status 请求返回 410。
 
 舰队定期读取全台状态时，运行 `python tools/goldbach.py catalogue-status --problem goldbach`。输出与完整目录接口相同。命令使用 gzip，并在用户缓存目录保存每个研究台的公开清单。自定义客户端可请求 `api/catalogue-status?view=compact`，保存响应中的 `manifest`（按顺序排列的任务 ID、是否为拆题、冻结命题 SHA-256 三元组）及 `manifest_sha256`。下次附带 `&known_manifest=<摘要>`，清单相同时响应省略三元组；不匹配时在同一响应内返回新清单。每次的 `proved` 是当前已验证条目在该清单中的从零起算下标，`desk.assignments` 是当前领取状态。只查看单题时使用 `api/task?lemma=ID`。
 

@@ -6,6 +6,7 @@ import json
 import gzip
 import os
 import re
+import signal
 import sqlite3
 import ssl
 import sys
@@ -106,18 +107,54 @@ def gap_desk(gap):
 PRESENCE = SitePresence(DESKS.values())
 PAGE_VIEWS_DB = DB.with_name("page-views.sqlite3")
 IP_KEY_PATH = DB.with_name("ip-count.key")
-if not IP_KEY_PATH.exists():
-    with os.fdopen(os.open(IP_KEY_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as key_file:
-        key_file.write(os.urandom(32))
-IP_KEY = IP_KEY_PATH.read_bytes()
-if len(IP_KEY) != 32:
-    raise ValueError("Invalid IP statistics key")
-with closing(sqlite3.connect(PAGE_VIEWS_DB, timeout=10)) as conn, conn:
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA synchronous=NORMAL")
-    conn.execute("CREATE TABLE IF NOT EXISTS visitor_ips (digest BLOB PRIMARY KEY) WITHOUT ROWID")
-    conn.execute("CREATE TABLE IF NOT EXISTS page_views (source TEXT PRIMARY KEY, total INTEGER NOT NULL)")
-    conn.execute("INSERT OR IGNORE INTO page_views VALUES ('live', 0)")
+
+
+def load_ip_key():
+    try:
+        with os.fdopen(os.open(IP_KEY_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as key_file:
+            key_file.write(os.urandom(32))
+            key_file.flush()
+    except FileExistsError:
+        # A canary instance may be starting while this one still writes the shared key.
+        pass
+    for _ in range(50):
+        try:
+            key = IP_KEY_PATH.read_bytes()
+        except (FileNotFoundError, IsADirectoryError, PermissionError):
+            key = b""
+        if len(key) == 32:
+            return key
+        time.sleep(0.1)
+    raise ValueError(f"{IP_KEY_PATH} is not a 32-byte key; remove it and restart both instances")
+
+
+IP_KEY = load_ip_key()
+for attempt in range(3):
+    try:
+        with closing(sqlite3.connect(PAGE_VIEWS_DB, timeout=10)) as conn, conn:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+            conn.execute("CREATE TABLE IF NOT EXISTS visitor_ips (digest BLOB PRIMARY KEY) WITHOUT ROWID")
+            conn.execute("CREATE TABLE IF NOT EXISTS page_views (source TEXT PRIMARY KEY, total INTEGER NOT NULL)")
+            conn.execute("INSERT OR IGNORE INTO page_views VALUES ('live', 0)")
+        break
+    except sqlite3.Error as error:
+        if attempt == 2:
+            print(f"Warning: page view counter unavailable: {error}", file=sys.stderr, flush=True)
+        else:
+            time.sleep(2)
+# A canary release runs a second instance against the same state directory. WAL keeps the
+# readers of one instance from blocking the writes the other instance still receives.
+for shared_db in (DB.with_name("github-device.sqlite3"), DB.with_name("contributor-links.sqlite3")):
+    if not shared_db.is_file():
+        continue
+    try:
+        with closing(sqlite3.connect(shared_db, timeout=15)) as conn:
+            mode = conn.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+        if mode != "wal":
+            print(f"Warning: {shared_db.name} stayed in {mode} journal mode", file=sys.stderr, flush=True)
+    except sqlite3.Error as error:
+        print(f"Warning: could not switch {shared_db.name} to WAL: {error}", file=sys.stderr, flush=True)
 
 def read_presence_counts(visitor=None):
     counts = PRESENCE.snapshot(visitor)
@@ -2424,15 +2461,22 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     request_queue_size = 512
+    # Keep request threads joinable so a stop drains the work already accepted.
+    daemon_threads = False
 
     def __init__(self, address, handler):
         self.tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         self.tls.load_cert_chain(CREDS / "fullchain.pem", CREDS / "privkey.pem")
         self.slots = BoundedSemaphore(64)
+        self.stopping = False
         super().__init__(address, handler)
 
     def process_request(self, request, address):
-        self.slots.acquire()
+        # Poll so a stop is noticed even while every request slot is busy.
+        while not self.slots.acquire(timeout=1):
+            if self.stopping:
+                self.close_request(request)
+                return
         try:
             super().process_request(request, address)
         except BaseException:
@@ -2457,4 +2501,22 @@ class Server(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 if __name__ == "__main__":
-    Server(("127.0.0.1", 8443), Handler).serve_forever()
+    server = Server((os.environ.get("GOLDBACH_BIND", "127.0.0.1"),
+                     int(os.environ.get("GOLDBACH_PORT", "8443"))), Handler)
+    stopping = False
+
+    def stop(signum, frame):
+        global stopping
+        if stopping:
+            # A second signal means the drain is taking too long; exit without waiting.
+            os._exit(0)
+        stopping = True
+        server.stopping = True
+        Thread(target=server.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()

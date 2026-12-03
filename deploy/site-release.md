@@ -1,6 +1,6 @@
 # 网站自动发布
 
-开发者创建 PR，仓库所有者或获授权的网站维护者合并到 `main`。Jenkins 验证合并后的确切提交，GitHub App 回写 `Goldbach CI / site release`。服务端每三分钟拉取公开仓库并检查合并人和测试结果。符合条件时只发布检查范围内的应用模块、模板及静态资源。任务清单按 [任务发布流程](catalogue-release.md) 发布。nginx、systemd、凭据和发布器自身由服务器维护者单独更新。
+开发者创建 PR，仓库所有者或获授权的网站维护者合并到 `main`。Jenkins 验证合并后的确切提交，GitHub App 回写 `Goldbach CI / site release`。服务端每三分钟拉取公开仓库并检查合并人和测试结果。符合条件时只发布检查范围内的应用模块、模板及静态资源。任务清单按 [任务发布流程](catalogue-release.md) 发布。nginx、systemd、凭据和发布器自身由服务器维护者单独更新。两个实例的目录、端口与灰度切流见[蓝绿灰度发布](canary-release.md)。
 
 ## 开发者操作
 
@@ -24,14 +24,16 @@ install -m 0644 deploy/publish_site.py /usr/local/libexec/goldbach/publish_site.
 install -m 0644 deploy/goldbach-site-release.service deploy/goldbach-site-release.timer /etc/systemd/system/
 install -d -m 0755 /etc/systemd/system/goldbach-catalogue.service.d
 install -m 0644 deploy/goldbach-catalogue-release-lock.conf /etc/systemd/system/goldbach-catalogue.service.d/release-lock.conf
-flock -w 90 /opt/goldbach-catalogues/site-release.lock /usr/bin/python3 /usr/local/libexec/goldbach/publish_site.py --bootstrap "$LIVE_BASE_SHA"
+flock -w 1800 /opt/goldbach-catalogues/site-release.lock /usr/bin/python3 /usr/local/libexec/goldbach/publish_site.py --bootstrap "$LIVE_BASE_SHA" --color blue
 systemctl daemon-reload
 systemctl enable --now goldbach-site-release.timer
 ```
 
 ## 排障和回滚
 
-用 `journalctl -u goldbach-site-release.service` 查合并授权、CI、文件差异与健康检查。网络或 CI 未完成时定时重试。遇到直接提交、未经授权的账号合并或运行文件有差异时，由维护者核对并处理队列头。恢复前保留现场，核实改动和发布基线。每个批次先备份受影响的线上文件，再发布并重启服务。双域名健康检查不通过时恢复备份。发布器与任务清单共用锁，避免同时切换。
+用 `journalctl -u goldbach-site-release.service` 查合并授权、CI、文件差异与健康检查。网络或 CI 未完成时定时重试。遇到直接提交、未经授权的账号合并或运行文件有差异时，由维护者核对并处理队列头。恢复前保留现场，核实改动和发布基线。每个批次先备份受影响的线上文件，再发布并重启对应实例。实例自身健康检查不通过时恢复备份；目标实例是主实例且没有灰度流量时，还会核对两个公网域名。发布器与任务清单共用锁，避免同时切换。每个实例各自维护 `checkpoint-<color>` 与 `pending-<color>.json`，回滚到较旧的实例后按它自己的检查点继续补齐。
+
+`--bootstrap` 要求该颜色的检查点不存在。蓝绿迁移（见[蓝绿灰度发布](canary-release.md)）会从旧的 `checkpoint` 生成 `checkpoint-blue` 与 `checkpoint-green`，因此迁移之后不要再执行 bootstrap；确需重设基线时先删除对应的 `checkpoint-<color>`。
 
 网站发布授权通过 `goldbach-site-release.service` 的服务器 drop-in 设置。将 `GOLDBACH_SITE_RELEASE_MERGER_IDS` 设置为经核实的 GitHub 数字用户 ID，以空格分隔，并执行 `systemctl daemon-reload`。协作者还需要仓库的合并权限。撤销授权时从相同名单移除 ID 并重载。仓库所有者默认拥有网站发布权限。
 

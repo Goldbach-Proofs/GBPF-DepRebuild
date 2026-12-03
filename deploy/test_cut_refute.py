@@ -47,7 +47,36 @@ class CutFlow(DeskServerTestCase):
             data["gaps"].append({**root, "id": key, "statement": statement,
                                  "module": "Conjectures.Fixtures." + name,
                                  "file": f"lean/Conjectures/Fixtures/{name}.lean"})
+        inp1, inp2, bridge, sr_parent = (
+            PARENT + "-sr-inp1", PARENT + "-sr-inp2", PARENT + "-sr-bridge", PARENT + "-sr-parent",
+        )
+        sr_a = "∀ m : ℕ, m + 1 = 1 + m"
+        sr_b = "∀ m : ℕ, 1 * m = m"
+        for key, statement, name in (
+            (inp1, sr_a, "SrInp1"),
+            (inp2, sr_b, "SrInp2"),
+            (bridge, f"({sr_a}) → ({sr_b}) → (True)", "SrBridge"),
+        ):
+            data["gaps"].append({
+                **root, "id": key, "statement": statement, "challenge_only": True,
+                "module": "Conjectures.Fixtures." + name,
+                "file": f"lean/Conjectures/Fixtures/{name}.lean",
+            })
+        data["gaps"].append({
+            **root, "id": sr_parent, "statement": "True", "challenge_only": True,
+            "module": "Conjectures.Fixtures.SrParent",
+            "file": "lean/Conjectures/Fixtures/SrParent.lean",
+            "depends_on": [inp1, inp2, bridge],
+            "static_reductions": [{"inputs": [inp1, inp2], "bridge": bridge, "request_id": "test-sr"}],
+        })
         (folder / "gaps.json").write_text(json.dumps(data))
+        problems_data = json.loads((folder / "problems.json").read_bytes())
+        ext_slug = next(s for s in problems_data if s != "erdos" and problems_data[s]["gaps"])
+        ext_gap = problems_data[ext_slug]["gaps"][0]
+        ext_gap["depends_on"] = [*ext_gap.get("depends_on", ()), sr_parent]
+        (folder / "problems.json").write_text(json.dumps(problems_data))
+        self.ext_slug = ext_slug
+        self.ext_gap_id = ext_gap["id"]
         self.published = folder
         self.i = 0
 
@@ -574,4 +603,67 @@ class CutFlow(DeskServerTestCase):
         self.assertTrue(parent["proved"])
         self.assertEqual(parent["assembly"]["proof"], plan["proof"])
         self.assertEqual([c["status"] for c in parent["cuts"]], ["refuted", "completed"])
+        self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])
+
+    def test_static_reduction_auto_assembly_and_explicit_at_application(self):
+        self.native = False
+        inp1 = PARENT + "-sr-inp1"
+        inp2 = PARENT + "-sr-inp2"
+        bridge = PARENT + "-sr-bridge"
+        sr_parent = PARENT + "-sr-parent"
+        self.submit_task(inp1, "prove", "solver-a", "")
+        self.submit_task(bridge, "prove", "solver-bridge", "")
+        self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])
+        self.submit_task(inp2, "prove", "solver-b", "")
+        plan = self.request(DESK + "assembly-next", {}, signed=True)["plan"]
+        self.assertIsNotNone(plan)
+        self.assertEqual(plan["parent"], sr_parent)
+        self.assertEqual(plan["kind"], "static_reduction")
+        self.assertEqual(plan["target_module"], "Conjectures.Fixtures.SrParent")
+        self.assertEqual(plan["target_file"], "lean/Conjectures/Fixtures/SrParent.lean")
+        with tempfile.TemporaryDirectory() as tmp:
+            snap = Path(tmp) / "snap"
+            work = Path(tmp) / "work"
+            work.mkdir(parents=True)
+            for node in (plan["proof"], *plan["proof"]["premises"]):
+                rel = Path("lean") / module_path(node["module"])
+                target = snap / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                content = f"-- {node['module']}\n".encode()
+                target.write_bytes(content)
+                node["sha256"] = hashlib.sha256(content).hexdigest()
+            key, file, source = prepare_assembly(plan, snap, work)
+            self.assertEqual(file, "lean/Conjectures/Fixtures/SrParent.lean")
+            self.assertIn("theorem Conjectures.Fixtures.SrParent : (True) :=", source)
+            self.assertIn(
+                "(@Conjectures.Fixtures.SrBridge @Conjectures.Fixtures.SrInp1 @Conjectures.Fixtures.SrInp2)",
+                source,
+            )
+            # Re-compute plan_hash against the unmodified plan returned by assembly-next
+            orig_plan = self.request(DESK + "assembly-next", {}, signed=True)["plan"]
+            orig_hash = hashlib.sha256(json.dumps(orig_plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            source_digest = hashlib.sha256(source.encode()).hexdigest()
+            manifest = {"rests_on": [{"module": "Conjectures.Fixtures.SrParent", "sha256": source_digest}], "defs": []}
+            self.request(DESK + "assembly-complete", {
+                "parent": sr_parent, "run": orig_plan["run"], "plan_hash": orig_hash,
+                "source": source, "manifest": manifest,
+            }, signed=True)
+        detail = self.request("/api/task?lemma=" + sr_parent)
+        self.assertTrue(detail["proved"])
+        self.assertEqual(detail["assembly"]["kind"], "static_reduction")
+        self.assertEqual(detail["depends_on"], [inp1, inp2, bridge])
+        self.assertIn(self.ext_gap_id, detail["dependents"])
+        self.assertTrue(detail["dependency_nodes"][inp1]["proved"])
+        self.assertEqual(detail["dependency_nodes"][self.ext_gap_id]["problem"], self.ext_slug)
+        pub_sha = "f" * 40
+        self.request(DESK + "published", {
+            "run_id": orig_plan["run"], "gap": sr_parent,
+            "commit_sha": pub_sha, "check_id": 98765, "assembled": True,
+        }, signed=True)
+        detail_after_pub = self.request("/api/task?lemma=" + sr_parent)
+        self.assertEqual(detail_after_pub["assembly"]["published_sha"], pub_sha)
+        self.assertEqual(detail_after_pub["assembly"]["check_id"], 98765)
+        ext_detail = self.request(f"/problems/{self.ext_slug}/api/task?lemma={self.ext_gap_id}")
+        self.assertEqual(ext_detail["dependency_nodes"][sr_parent]["problem"], "goldbach")
+        self.assertTrue(ext_detail["dependency_nodes"][sr_parent]["proved"])
         self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])

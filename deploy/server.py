@@ -97,6 +97,11 @@ DESKS = {"goldbach": DESK, **{
 GAP_DESKS = {
     gap_id: slug for slug, desk in DESKS.items() for gap_id in desk.gaps
 }
+GLOBAL_DEPENDENTS = {}
+for _slug, _desk in DESKS.items():
+    for _gid, _gap in _desk.gaps.items():
+        for _dep in _gap.get("depends_on", ()):
+            GLOBAL_DEPENDENTS.setdefault(_dep, []).append(_gid)
 
 def gap_desk(gap):
     slug = GAP_DESKS.get(gap)
@@ -104,6 +109,40 @@ def gap_desk(gap):
         child = reductions.GENERATED_ID.fullmatch(gap)
         slug = child[1] if child else None
     return DESKS.get(slug)
+
+
+def resolve_external_child_proof(gap):
+    """Look up an accepted or assembled proof certificate across desks for cross-desk reductions."""
+    owner = gap_desk(gap)
+    if owner is None:
+        return None
+    with owner.transaction() as conn:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='assembled_proofs'").fetchone():
+            return None
+        cert = conn.execute("SELECT certificate FROM assembled_proofs WHERE gap=?", (gap,)).fetchone()
+        if cert:
+            return json.loads(cert[0])["proof"]
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='verdicts'").fetchone():
+            return None
+        row = conn.execute("""
+            SELECT v.body, l.handle, l.pr, l.head FROM verdicts v
+            LEFT JOIN goldbach_leases l ON l.run_id=v.run_id
+            WHERE json_extract(CAST(v.body AS TEXT),'$.verdict')='ACCEPTED'
+              AND json_extract(CAST(v.body AS TEXT),'$.lemma_id')=?
+              AND coalesce(json_extract(CAST(v.body AS TEXT),'$.kind'),'prove')='prove'
+            ORDER BY v.run_id, v.attempt LIMIT 1
+        """, (gap,)).fetchone()
+        if row is None:
+            return None
+        body, handle, pr, head = row
+        record = json.loads(body)
+        gaps = reductions.catalogue(conn, owner.gaps)
+        module = record.get("module") or gaps.get(gap, {}).get("module")
+        sha = next((item["sha256"] for item in record["manifest"]["rests_on"] if item["module"] == module), None)
+        if not sha:
+            return None
+        return dict(gap=gap, run=record["run_id"], module=module, sha256=sha,
+                    handle=handle, pr=pr, head=head or record.get("head_sha"))
 
 
 PRESENCE = SitePresence(DESKS.values())
@@ -798,7 +837,8 @@ def accepts_gzip(value):
 
 
 TASK_DETAIL_FIELDS = (
-    "id", "statement", "question", "answer_review", "brief", "source", "file", "imports", "cuts", "cut_origin",
+    "id", "statement", "question", "answer_review", "brief", "source", "file", "imports",
+    "depends_on", "static_reductions", "cut_imports", "cuts", "cut_origin",
     "takes_cuts", "cut_reason", "claims_closed_reason", "depth", "reductions_live", "refutation", "assembly",
 )
 BOARD_TASK_FIELDS = (
@@ -982,24 +1022,71 @@ def available_tasks_cached(desk, limit, offset=0):
     return {"problem": desk.slug, "available": len(available), "tasks": tasks}
 
 
+def _resolve_dependency_node(target_id, current_desk, local_by_id):
+    if target_id in local_by_id:
+        g = local_by_id[target_id]
+        return {
+            "id": target_id,
+            "problem": current_desk.slug,
+            "plain_statement": g.get("plain_statement", {}),
+            "proved": bool(g.get("proved")),
+            "resolved": bool(g.get("resolved")),
+            "route_id": g.get("route_id"),
+        }
+    owner = gap_desk(target_id)
+    if owner is None:
+        return {"id": target_id, "problem": None, "plain_statement": {}, "proved": False, "resolved": False}
+    _, owner_meta = board_snapshot_bundle(owner)
+    g = owner_meta["by_id"].get(target_id)
+    if g is None:
+        return {"id": target_id, "problem": owner.slug, "plain_statement": {}, "proved": False, "resolved": False}
+    return {
+        "id": target_id,
+        "problem": owner.slug,
+        "plain_statement": g.get("plain_statement", {}),
+        "proved": bool(g.get("proved")),
+        "resolved": bool(g.get("resolved")),
+        "route_id": g.get("route_id"),
+    }
+
+
 def task_detail_cached(desk, gap_id):
     data, meta = board_snapshot_bundle(desk)
     gap = meta["by_id"].get(gap_id)
     if gap is None:
         return None
     active, pending = desk_claim_counts(desk).get(gap_id, (0, 0))
+    dependents = list(dict.fromkeys([
+        *meta["dependents"].get(gap_id, ()),
+        *GLOBAL_DEPENDENTS.get(gap_id, ()),
+    ]))
     detail = {
         **board_task(desk, data, gap),
         **{key: gap[key] for key in TASK_DETAIL_FIELDS if key in gap},
         "active_claims": active,
         "pending_verifications": pending,
-        "dependents": meta["dependents"].get(gap_id, []),
+        "dependents": dependents,
     }
+    by_id = meta["by_id"]
+    related_ids = list(dict.fromkeys([
+        *gap.get("depends_on", ()),
+        *dependents,
+        *(
+            item
+            for red in gap.get("static_reductions", ())
+            for item in (*red.get("inputs", ()), red.get("bridge"))
+            if item
+        ),
+    ]))
+    if related_ids:
+        detail["dependency_nodes"] = {
+            rid: _resolve_dependency_node(rid, desk, by_id)
+            for rid in related_ids
+        }
     live_children = {
         child for cut in gap.get("cuts", ()) if cut["status"] == "live"
         for child in cut["children"]
     }
-    by_id = meta["by_id"]
     if live_children:
         detail["cut_inputs"] = {
             child: {
@@ -2326,7 +2413,10 @@ class Handler(BaseHTTPRequestHandler):
                         continue
                     scope = DESKS[name]
                     with scope.transaction() as conn:
-                        plan = next(reductions.assembly_plans(conn, scope.gaps, after if name == start else 0), None)
+                        plan = next(reductions.assembly_plans(
+                            conn, scope.gaps, after if name == start else 0,
+                            external_resolver=resolve_external_child_proof,
+                        ), None)
                     if plan:
                         break
                 status, result = 200, {"plan": plan, "cursor": [name, plan["run"]] if plan else ["", 0]}
@@ -2337,7 +2427,9 @@ class Handler(BaseHTTPRequestHandler):
                 if not scope:
                     raise ValueError()
                 with scope.transaction(write=True) as conn:
-                    stored = reductions.complete(conn, scope, body)
+                    stored = reductions.complete(
+                        conn, scope, body, external_resolver=resolve_external_child_proof,
+                    )
                 if stored:
                     invalidate_desk_cache(scope, verdicts=True)
                 status, result = (200, {"status": "stored"}) if stored else (409, {"error": "stale_plan"})

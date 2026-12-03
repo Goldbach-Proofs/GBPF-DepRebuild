@@ -1887,7 +1887,9 @@ body:not([data-problem]) .hero .open-status { vertical-align: middle; }
 .research-map-v4 .segments button.active{background:#1b3a2c;color:white}
 .research-map-v4 h1,.research-map-v4 h2,.research-map-v4 h3{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}
 .research-map-v4 .toolbar input{border:1px solid #c6c8bb;border-radius:var(--r-sm);background:var(--sheet);padding:8px 10px;color:var(--ink)}
-.research-map-v4 .flow-focus,.research-map-v4 .related button{background:none;border:0;padding:0;color:#2e614d;text-decoration:underline;text-align:left}
+.research-map-v4 .flow-focus,.research-map-v4 .related button,.research-map-v4 .related a{background:none;border:0;padding:0;color:#2e614d;text-decoration:underline;text-align:left}
+.detail-dependencies ul{margin:.35rem 0 .6rem;padding-inline-start:1.25rem}
+.detail-dependencies li+li{margin-top:.2rem}
 .research-map-v4 .rm-board{position:relative;background:var(--dark);color:#f3f0e6;border:1px solid #526158;border-radius:var(--r-md);padding:32px 32px 22px;overflow:hidden}
 .research-map-v4 .rm-board:before{content:"";position:absolute;inset:6px;border:1px solid #c1aa72;border-radius:var(--r-sm);pointer-events:none}
 .research-map-v4 .rm-board-header{text-align:center}

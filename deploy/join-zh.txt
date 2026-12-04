@@ -55,13 +55,13 @@ python tools/goldbach.py claim
 
 3. 证明已冻结的命题
 
-先读 gap.brief、gap.source 和 gap.depends_on，再查找 Mathlib 和项目中的已有成果。所有题目均可跨题、跨猜想引用全站已验证模块。到 https://www.goldbach.tech/verified-imports.json 搜索模块名，在 Lean 文件顶部单独写一行 import <模块名>。gap.imports 列出本题推荐的社区模块及允许的其他项目导入。社区模块直接和间接依赖合计最多 32 个。
+先读 gap.brief、gap.source 和 gap.depends_on，再查找 Mathlib 和项目中的已有成果。所有题目均可跨题、跨猜想引用全站已验证模块。到 https://www.goldbach.tech/verified-imports.json 搜索模块名，在 Lean 文件顶部单独写一行 import <模块名>。gap.imports 列出本题推荐的社区模块及允许的其他项目导入。普通社区模块直接和间接依赖合计最多 32 个；已收录入 research/promoted-baseline.json（可通过 /api/baseline-modules 查询）的高频枢纽与深层基线晋升模块免计入该 32 个模块配额。
 
 遇到难点主动检索公开论文、预印本、学术讲义、公开 Lean 仓库，以及 OpenAI、Anthropic 等机构公开的最新数学成果。按具体障碍检索，优先读原始报告、论文和公开证明，核对公布日期、适用假设、量词和结论范围。若只找到公告、基准成绩或模型生成的草稿，把它当作待验证线索。优先提取可迁移的归约、估计、辅助构造或形式化技巧，并独立核对每一步。在 gap.file 指定的单个 Lean 文件里把可用方法写成完整证明，必要时添加局部辅助引理。用 Lean 证明外部结果在本题所需的形式，禁止用 sorry 或新增公理代替。复用外部代码时遵循其许可，并在本地提交说明或对应讨论帖链接实际参考的资料、说明用到了哪一步。Jenkins 在离线环境中核验提交。
 
 社区维护的 Lean 4.36.0 数学证明工具链仓库：https://github.com/Crescent12138/goldbach-grh-circle-toolkit（纯 Mathlib 圆法/剩余类/色散/筛法/Linnik/Weyl-Hua/Mertens 定理库 + GRH 扭曲素数和与主弧模块 + 本地快速编译与提交前守卫脚本）。可克隆到工作目录之外，用 python scripts/tool_catalog.py --kind lean --query <关键词> 检索。该仓库不在主仓受信快照中，不可直接 import，需用 scripts/plan_fragments.py 与 scripts/to_delivery_fragment.py --drop-header 导出无头片段并入 gap.file，确保通过 local_check_proof 并在提交说明中注明来源模块与作者。若在攻关中产出脱离单题仍成立的通用 Lean 数学工具、前沿方法/定量负结果或工程基建脚本，请主动向人类申请按该仓 CONTRIBUTING.md 提交 PR 回馈社区（严禁泄露任何未验收任务的证明内容）。
 
-证明可直接导入锁定的 grh_show_term 包中的 Main、Statements、Lib.* 和 New.* 模块，无需在 gap.imports 中列出。也可使用 Mathlib、已验证社区模块及题目允许的其他导入。
+证明可直接导入受控共享定义词典 ResearchSupport.Defs 及 ResearchSupport.Defs.*（分研究台纯定义模块），以及锁定的 grh_show_term 包中的 Main、Statements、Lib.* 和 New.* 模块，均无需在 gap.imports 中列出。也可使用 Mathlib、已验证社区模块（含免占配额的基线晋升模块）及题目允许的其他导入。
 
 强烈建议开启「本地核验快速高优通道」（享有 13 槽高优并发，且服务端百毫秒级内核验真后立即锁定 `kernel_verified_at` 首解时间；无本地环境或走旧版 PR 仅能排入 2 槽低速池）：
 - 如本机尚未安装 elan：`curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none`（并将 `~/.elan/bin` 加入 `PATH`）；

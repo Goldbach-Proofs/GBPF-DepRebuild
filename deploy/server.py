@@ -993,6 +993,62 @@ def available_tasks(desk, limit, offset=0, *, ready_only=False, include_challeng
     return {"problem": desk.slug, "available": len(available), "tasks": tasks}
 
 
+DEFAULT_DEFS_MODULES = (
+    "ResearchSupport.Defs",
+    "ResearchSupport.Defs.Goldbach",
+    "ResearchSupport.Defs.JoshiAbc",
+    "ResearchSupport.Defs.LiLiu",
+    "ResearchSupport.Defs.LogRank",
+    "ResearchSupport.Defs.QuadraticPrimes",
+    "ResearchSupport.Defs.TwinPrimes",
+)
+
+
+def baseline_modules_payload():
+    lean_root = ROOT.parent / "lean"
+    defs_dir = lean_root / "ResearchSupport" / "Defs"
+    if defs_dir.is_dir():
+        defs_modules = [
+            "ResearchSupport.Defs",
+            *(
+                ".".join(p.relative_to(lean_root).with_suffix("").parts)
+                for p in sorted(defs_dir.rglob("*.lean"))
+            ),
+        ]
+    else:
+        defs_modules = list(DEFAULT_DEFS_MODULES)
+
+    promoted_data = {}
+    for candidate in (
+        CATALOGUE_ROOT / "promoted-baseline.json",
+        ROOT.parent / "research" / "promoted-baseline.json",
+    ):
+        if candidate.is_file():
+            try:
+                promoted_data = json.loads(candidate.read_bytes())
+                break
+            except (OSError, ValueError):
+                pass
+    modules = promoted_data.get("modules", {}) if promoted_data.get("version") == 1 else {}
+    return {
+        "max_outside_quota": 32,
+        "defs_root": "ResearchSupport.Defs",
+        "defs_modules": defs_modules,
+        "promoted_summary": promoted_data.get("summary", {"seed_count": 0, "module_count": len(modules)}),
+        "promoted_modules": [
+            {
+                "module": mod,
+                "sha256": info.get("sha256"),
+                "reason": info.get("reason"),
+                "transitive_consumers": info.get("transitive_consumers", 0),
+                "closure_size": info.get("closure_size", 1),
+            }
+            for mod, info in sorted(modules.items())
+            if isinstance(info, dict)
+        ],
+    }
+
+
 def search_task_details(desk, query, lang, scope):
     with desk.transaction() as conn:
         catalogue = reductions.catalogue(conn, desk.gaps)
@@ -2170,6 +2226,10 @@ class Handler(BaseHTTPRequestHandler):
                 ))
             except sqlite3.Error:
                 return self.reply(503, b'{"error":"tasks unavailable"}')
+        if path == "/api/baseline-modules":
+            if url.query:
+                return self.reply(400, b'{"error":"unexpected query"}')
+            return self.public_json(baseline_modules_payload(), cache="public, max-age=60")
         if path == "/api/task":
             query = parse_qs(url.query, keep_blank_values=True)
             key = query.get("lemma", [])

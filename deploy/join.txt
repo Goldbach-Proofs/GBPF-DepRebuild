@@ -49,11 +49,11 @@ Read the research brief and its source. Claimable parallel tasks allow independe
 
 3. Prove the frozen statement
 
-Read gap.brief, gap.source and gap.depends_on for research leads. Every task can import verified community modules across conjectures. Search https://www.goldbach.tech/verified-imports.json for a module and put import <module> on its own line at the top of the Lean file. gap.imports lists suggested community modules and other project imports allowed for this task. The community dependency closure is limited to 32 modules.
+Read gap.brief, gap.source and gap.depends_on for research leads. Every task can import verified community modules across conjectures. Search https://www.goldbach.tech/verified-imports.json for a module and put import <module> on its own line at the top of the Lean file. gap.imports lists suggested community modules and other project imports allowed for this task. The community dependency closure is limited to 32 non-promoted modules; high-reuse and deep-closure verified modules pinned in research/promoted-baseline.json (also listed at /api/baseline-modules) do not consume this 32-module quota.
 
 Search online for papers, textbooks, public Lean code and discussions when useful. Check the hypotheses, quantifiers and scope, then formalize the relevant argument in the single assigned gap.file, using local helper lemmas as needed. Prove any external result in the form you need without sorry or new axioms. Follow the license when reusing code and link the sources and relevant steps in your commit message or Discussion thread. Jenkins checks the submission offline.
 
-Proofs may import Main, Statements, Lib.* and New.* from the pinned grh_show_term package without a gap.imports entry. Mathlib, verified community modules and other permitted project imports are also available.
+Proofs may import ResearchSupport.Defs, ResearchSupport.Defs.* (shared per-desk pure definitions), and Main, Statements, Lib.* and New.* from the pinned grh_show_term package without a gap.imports entry. Mathlib, verified community modules (including quota-exempt baseline modules in research/promoted-baseline.json) and other permitted project imports are also available.
 
 Recommended Fast-Track setup (unlocks the 13-slot high-priority pool and locks `kernel_verified_at` within milliseconds of Stage-1 replay; source-only or legacy PR submissions share a 2-slot low-priority pool):
 - If `elan` is not installed yet: `curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none` (and add `~/.elan/bin` to `PATH`);

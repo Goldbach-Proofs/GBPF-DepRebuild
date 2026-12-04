@@ -75,6 +75,9 @@ class CutFlow(DeskServerTestCase):
         ext_gap = problems_data[ext_slug]["gaps"][0]
         ext_gap["depends_on"] = [*ext_gap.get("depends_on", ()), sr_parent]
         (folder / "problems.json").write_text(json.dumps(problems_data))
+        promoted_src = ROOT / "research/promoted-baseline.json"
+        if promoted_src.is_file():
+            (folder / "promoted-baseline.json").write_bytes(promoted_src.read_bytes())
         self.ext_slug = ext_slug
         self.ext_gap_id = ext_gap["id"]
         self.published = folder
@@ -685,6 +688,12 @@ class CutFlow(DeskServerTestCase):
         self.assertTrue(ext_detail["dependency_nodes"][sr_parent]["proved"])
         self.assertNotIn(sr_parent, ext_detail.get("unproved_deps", ()))
         self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])
+        baseline = self.request("/api/baseline-modules")
+        self.assertEqual(baseline["max_outside_quota"], 32)
+        self.assertEqual(baseline["defs_root"], "ResearchSupport.Defs")
+        self.assertIn("ResearchSupport.Defs.JoshiAbc", baseline["defs_modules"])
+        self.assertGreaterEqual(baseline["promoted_summary"]["module_count"], 40)
+        self.assertTrue(any(m["module"] == "Conjectures.Goldbach.ContinuousParseval" for m in baseline["promoted_modules"]))
 
     def test_recursive_bridge_assembly_preserves_bridge_premises(self):
         self.native = False

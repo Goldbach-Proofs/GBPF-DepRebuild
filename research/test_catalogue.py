@@ -210,6 +210,114 @@ class CatalogueTests(unittest.TestCase):
             "0 < Finset.sum (Finset.range (n + 1)) (fun p => w p * w (n - p))",
         )
 
+    def test_frontier_script_supports_cross_desk_inputs_and_plans(self):
+        import hashlib
+        import importlib.util
+        from pathlib import Path
+
+        script_path = Path(__file__).resolve().parents[1] / ".agents/skills/goldbach-research-tasks/scripts/frontier.py"
+        spec = importlib.util.spec_from_file_location("frontier_script", script_path)
+        frontier = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(frontier)
+
+        local_parent = {
+            "id": "L-twin-primes-demo-parent",
+            "statement": "∀ n : ℕ, n = n",
+            "plain_statement": {"zh": "父命题", "en": "Parent"},
+            "track": "demo",
+            "role": "milestone",
+            "depends_on": [],
+        }
+        ext_input = {
+            "id": "L-goldbach-demo-lemma",
+            "statement": "1 + 1 = 2",
+            "plain_statement": {"zh": "跨台引理", "en": "Cross-desk lemma"},
+            "track": "core",
+            "role": "lemma",
+            "depends_on": [],
+        }
+        parent_sha = hashlib.sha256(local_parent["statement"].encode("utf-8")).hexdigest()
+        snapshot = {
+            "gaps": [{"id": local_parent["id"], "proved": False, "statement_sha256": parent_sha}],
+            "desk": {"assignments": {}},
+        }
+        ext_sha = hashlib.sha256(ext_input["statement"].encode("utf-8")).hexdigest()
+        ext_status = {
+            "goldbach": {
+                "gaps": [{"id": ext_input["id"], "proved": True, "statement_sha256": ext_sha}],
+                "desk": {"assignments": {}},
+            }
+        }
+        prep = frontier.prepare(
+            [local_parent], snapshot, parent=local_parent["id"], inputs=[ext_input["id"]],
+            external_desks={"goldbach": [ext_input]}, external_status=ext_status,
+        )
+        self.assertEqual(prep["inputs"][0]["problem"], "goldbach")
+        self.assertTrue(prep["inputs"][0]["proved"])
+        self.assertEqual(
+            prep["proposed_bridge_type"],
+            f"({ext_input['statement']}) → ({local_parent['statement']})",
+        )
+
+        # Cross-desk cycle through external dependency must be rejected
+        cyclic_ext = {**ext_input, "depends_on": [local_parent["id"]]}
+        with self.assertRaisesRegex(ValueError, "depends on the proposed parent"):
+            frontier.prepare(
+                [local_parent], snapshot, parent=local_parent["id"], inputs=[ext_input["id"]],
+                external_desks={"goldbach": [cyclic_ext]},
+            )
+
+        bridge_stmt = f"({ext_input['statement']}) → (2 + 2 = 4) → ({local_parent['statement']})"
+        plan = {
+            "version": 1,
+            "problem": "twin-primes",
+            "base_revision": "a" * 40,
+            "request_id": "cross-desk-plan-check",
+            "parent": {"id": local_parent["id"], "statement_sha256": parent_sha},
+            "motivation": {"zh": "跨台复用测试", "en": "Cross-desk reuse test"},
+            "tasks": [
+                {
+                    "id": "L-twin-primes-demo-child",
+                    "statement": "2 + 2 = 4",
+                    "plain_statement": {"zh": "子命题", "en": "Child"},
+                    "brief": {"zh": "简述", "en": "Brief"},
+                    "source": "https://example.org",
+                    "program": "sieve",
+                    "parallel": True,
+                    "assumptions": [],
+                    "depends_on": [ext_input["id"]],
+                    "route": "demo",
+                },
+                {
+                    "id": "L-twin-primes-demo-bridge",
+                    "statement": bridge_stmt,
+                    "plain_statement": {"zh": "桥接", "en": "Bridge"},
+                    "brief": {"zh": "简述", "en": "Brief"},
+                    "source": "https://example.org",
+                    "program": "sieve",
+                    "parallel": True,
+                    "assumptions": [],
+                    "depends_on": [ext_input["id"], "L-twin-primes-demo-child"],
+                    "route": "demo",
+                },
+            ],
+            "links": [
+                {
+                    "kind": "sufficient_reduction",
+                    "inputs": [ext_input["id"], "L-twin-primes-demo-child"],
+                    "output": local_parent["id"],
+                    "bridge": "L-twin-primes-demo-bridge",
+                    "explanation": {"zh": "归约说明", "en": "Reduction"},
+                }
+            ],
+        }
+        reviewed = frontier.review_plan(
+            plan, [local_parent], snapshot, "twin-primes", "a" * 40,
+            external_desks={"goldbach": [ext_input]},
+        )
+        self.assertEqual(reviewed["new_tasks"], 2)
+        self.assertTrue(reviewed["bridge_obligations"][0]["matches_literal_type"])
+
 
 if __name__ == "__main__":
     unittest.main()

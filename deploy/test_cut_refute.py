@@ -204,6 +204,9 @@ class CutFlow(DeskServerTestCase):
         child_row = next(row for row in delta["gaps"] if row["id"] == child)
         self.assertEqual(child_row["plain_statement"], board[child]["plain_statement"])
         self.assertNotIn("statement", child_row)
+        child_detail = self.request(f"/api/task?lemma={child}")
+        self.assertIn(PARENT, child_detail["dependents"])
+        self.assertIn(PARENT, child_detail["dependency_nodes"])
         self.assertEqual(left[1], right[1])
         a, b, c = left[0], left[1], right[0]
         self.assertEqual(board[a]["statement"], first["children"][0])
@@ -682,3 +685,69 @@ class CutFlow(DeskServerTestCase):
         self.assertTrue(ext_detail["dependency_nodes"][sr_parent]["proved"])
         self.assertNotIn(sr_parent, ext_detail.get("unproved_deps", ()))
         self.assertIsNone(self.request(DESK + "assembly-next", {}, signed=True)["plan"])
+
+    def test_recursive_bridge_assembly_preserves_bridge_premises(self):
+        self.native = False
+        inp1 = PARENT + "-sr-inp1"
+        inp2 = PARENT + "-sr-inp2"
+        bridge = PARENT + "-sr-bridge"
+        sr_parent = PARENT + "-sr-parent"
+        # Decompose the bridge lemma itself via a dynamic cut into two sub-lemmas
+        b_sub1 = "∀ k : ℕ, k + 0 = k"
+        b_sub2 = "∀ k : ℕ, 0 + k = k"
+        self.submit_task(bridge, "cut", "bridge-splitter", [b_sub1, b_sub2])
+        bridge_detail = self.request("/api/task?lemma=" + bridge)
+        b_children = list(bridge_detail["cuts"][0]["children"])
+        self.assertEqual(len(b_children), 2)
+        for idx, b_child in enumerate(b_children):
+            c_detail = self.request("/api/task?lemma=" + b_child)
+            self.assertIn(bridge, c_detail["dependents"])
+            self.submit_task(b_child, "prove", f"bridge-sub-{idx}", "")
+
+        # Assemble `bridge` first
+        bridge_plan = self.request(DESK + "assembly-next", {}, signed=True)["plan"]
+        self.assertIsNotNone(bridge_plan)
+        self.assertEqual(bridge_plan["parent"], bridge)
+        bridge_hash = hashlib.sha256(
+            json.dumps(bridge_plan, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        bridge_src = "-- assembled bridge\n"
+        bridge_manifest = {
+            "rests_on": [{"module": "Conjectures.Fixtures.SrBridge", "sha256": hashlib.sha256(bridge_src.encode()).hexdigest()}],
+            "defs": [],
+        }
+        self.request(DESK + "assembly-complete", {
+            "parent": bridge, "run": bridge_plan["run"], "plan_hash": bridge_hash,
+            "source": bridge_src, "manifest": bridge_manifest,
+        }, signed=True)
+
+        # Now prove the static reduction's own inputs `inp1` and `inp2`
+        self.submit_task(inp1, "prove", "inp1-solver", "")
+        self.submit_task(inp2, "prove", "inp2-solver", "")
+
+        # The parent's assembly plan must preserve the bridge's own 2 premises ahead of [inp1, inp2]
+        parent_plan = self.request(DESK + "assembly-next", {}, signed=True)["plan"]
+        self.assertIsNotNone(parent_plan)
+        self.assertEqual(parent_plan["parent"], sr_parent)
+        self.assertEqual(len(parent_plan["proof"]["premises"]), 4)
+        self.assertEqual(
+            [p["handle"] for p in parent_plan["proof"]["premises"]],
+            ["bridge-sub-0", "bridge-sub-1", "inp1-solver", "inp2-solver"],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            snap = Path(tmp) / "snap"
+            work = Path(tmp) / "work"
+            work.mkdir(parents=True)
+            for node in (parent_plan["proof"], *parent_plan["proof"]["premises"]):
+                rel = Path("lean") / module_path(node["module"])
+                target = snap / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                content = f"-- {node['module']}\n".encode()
+                target.write_bytes(content)
+                node["sha256"] = hashlib.sha256(content).hexdigest()
+            _, _, source = prepare_assembly(parent_plan, snap, work)
+            expected_app = " ".join([
+                f"@{parent_plan['proof']['module']}",
+                *(f"@{p['module']}" for p in parent_plan["proof"]["premises"]),
+            ])
+            self.assertIn(f"({expected_app})", source)

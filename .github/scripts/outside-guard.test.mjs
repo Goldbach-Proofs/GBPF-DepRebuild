@@ -228,7 +228,78 @@ test('allows the GRH source modules for a task that opts in', () => {
 
 // The completed GRH adaptation: importable without the gap listing it, resolvable under the
 // Migrated snapshot, and the compact edition and the comparator file stay out.
-import { GRH_MODULE_RE, GRH_SRC, sourcePath } from './outside-guard.mjs';
+import { createHash } from 'node:crypto';
+import { DEFS_MODULE_RE, GRH_MODULE_RE, GRH_SRC, loadPromotedHashes, sourcePath } from './outside-guard.mjs';
+test('ResearchSupport.Defs and per-desk Defs submodules are importable without being listed', () => {
+  const ok = Buffer.from('import Mathlib\nimport ResearchSupport.Defs\nimport ResearchSupport.Defs.Goldbach\nimport ResearchSupport.Defs.JoshiAbc\n' + thm);
+  assert.deepEqual(checkImports(ok, []), [
+    'Mathlib',
+    'ResearchSupport.Defs',
+    'ResearchSupport.Defs.Goldbach',
+    'ResearchSupport.Defs.JoshiAbc',
+  ]);
+  assert.equal(DEFS_MODULE_RE.test('ResearchSupport.Defs'), true);
+  assert.equal(DEFS_MODULE_RE.test('ResearchSupport.Defs.JoshiAbc'), true);
+  assert.equal(DEFS_MODULE_RE.test('ResearchSupport.GRH'), false);
+  assert.equal(DEFS_MODULE_RE.test('ResearchSupport'), false);
+  assert.throws(() => checkImports(Buffer.from('import ResearchSupport\n' + thm), []), /is not allowed/);
+});
+test('closure: SHA-256 pinned promoted baseline modules stay in outside build order without consuming MAX_OUTSIDE quota', (t) => {
+  const promotedMods = Object.fromEntries(
+    Array.from({ length: 20 }, (_, k) => [`Conjectures.Goldbach.Promoted${k + 1}`, proof(['Mathlib'], `Conjectures.Goldbach.Promoted${k + 1}`)]),
+  );
+  const regularMods = many(MAX_OUTSIDE);
+  const allFiles = { ...promotedMods, ...regularMods };
+  const promotedHashes = Object.fromEntries(
+    Object.entries(promotedMods).map(([m, src]) => [m, createHash('sha256').update(src).digest('hex')]),
+  );
+  const order = [];
+  const res = importClosure(Object.keys(allFiles), tree(allFiles), judged, order, MAX_OUTSIDE, {}, { promotedHashes });
+  assert.equal(res.outside.length, 20 + MAX_OUTSIDE);
+  assert.deepEqual(res.base, []);
+
+  // Adding a 33rd unpromoted module still triggers MAX_OUTSIDE refusal
+  const tooManyRegular = many(MAX_OUTSIDE + 1);
+  assert.throws(
+    () => importClosure(
+      [...Object.keys(promotedMods), ...Object.keys(tooManyRegular)],
+      tree({ ...promotedMods, ...tooManyRegular }),
+      judged, [], MAX_OUTSIDE, {}, { promotedHashes },
+    ),
+    new RegExp(`more than ${MAX_OUTSIDE} outside modules`),
+  );
+
+  // Tampering with a promoted module's bytes refuses immediately
+  const tamperedFiles = {
+    ...promotedMods,
+    'Conjectures.Goldbach.Promoted1': promotedMods['Conjectures.Goldbach.Promoted1'] + '-- modified\n',
+  };
+  assert.throws(
+    () => importClosure(['Conjectures.Goldbach.Promoted1'], tree(tamperedFiles), judged, [], MAX_OUTSIDE, {}, { promotedHashes }),
+    /does not match its pinned sha256/,
+  );
+
+  // End-to-end CLI closure + cache-inventory --promoted test
+  const dir = mkdtempSync(join(tmpdir(), 'goldbach-promoted-test-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const write = (name, text) => {
+    const p = join(dir, name); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text);
+  };
+  const pMod = 'Conjectures.Goldbach.HubLemma';
+  const pSrc = proof(['ResearchSupport.Defs.Goldbach'], pMod);
+  const pHash = createHash('sha256').update(pSrc).digest('hex');
+  write('lean/Conjectures/Goldbach/HubLemma.lean', pSrc);
+  write('lean/ResearchSupport/Defs/Goldbach.lean', 'import Mathlib\n');
+  write('research/promoted-baseline.json', JSON.stringify({
+    version: 1,
+    modules: { [pMod]: { file: 'lean/Conjectures/Goldbach/HubLemma.lean', sha256: pHash } },
+  }));
+  assert.deepEqual(loadPromotedHashes(dir), { [pMod]: pHash });
+  const guard = (...args) => execFileSync(process.execPath, [fileURLToPath(new URL('./outside-guard.mjs', import.meta.url)), ...args]);
+  guard('cache-inventory', dir, '--promoted', dir);
+  const inv = JSON.parse(readFileSync(join(dir, 'cache-inventory.json'), 'utf8'));
+  assert.deepEqual(inv.scopes[pMod], ['ResearchSupport.Defs.Goldbach']);
+});
 test('the GRH modules are importable without being listed; the compact edition is not', () => {
   const ok = Buffer.from('import Main\nimport Lib.Analytic.DirichletTheta\nimport New.Main\nimport Statements\n' + thm);
   assert.deepEqual(checkImports(ok, []), ['Main', 'Lib.Analytic.DirichletTheta', 'New.Main', 'Statements']);

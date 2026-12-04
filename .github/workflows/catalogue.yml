@@ -14,6 +14,10 @@ on:
       - research/test_route_sources.py
       - research/gaps.json
       - research/problems.json
+      - research/promoted-baseline.json
+      - research/test_defs_dictionary.py
+      - lean/ResearchSupport/Defs.lean
+      - 'lean/ResearchSupport/Defs/**'
       - .github/workflows/catalogue.yml
       - 'tools/migrations/**'
   push:
@@ -31,6 +35,10 @@ on:
       - research/gaps.json
       - research/problems.json
       - research/test_catalogue.py
+      - research/test_defs_dictionary.py
+      - research/promoted-baseline.json
+      - lean/ResearchSupport/Defs.lean
+      - 'lean/ResearchSupport/Defs/**'
       - deploy/landau.py
       - deploy/test_landau.py
       - lean/lean-toolchain
@@ -52,7 +60,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B research/build_catalogue.py
-      - run: python3 -B -m unittest research.test_route_sources research.test_catalogue deploy.test_landau deploy.test_publish_catalogue tools.migrations.test_catalogue_crosswalk -v
+      - run: python3 -B -m unittest research.test_route_sources research.test_catalogue research.test_defs_dictionary deploy.test_landau deploy.test_publish_catalogue tools.migrations.test_catalogue_crosswalk -v
       - name: Install pinned Lean and Mathlib
         working-directory: lean
         run: |
@@ -61,6 +69,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
           lake exe cache get
+          "$HOME/.elan/bin/lake" build ResearchSupport.Defs
       - name: Check both fixed-progression reductions against the catalogue
         working-directory: lean
         run: |
@@ -88,10 +97,13 @@ jobs:
           gaps = json.loads(Path("../research/gaps.json").read_text())["gaps"]
           problems = json.loads(Path("../research/problems.json").read_text())
           gaps.extend(gap for problem in problems.values() for gap in problem['gaps'])
-          # The imports field grants proof permissions. Statements still use Mathlib alone.
+          # Statements may use Mathlib and the controlled ResearchSupport.Defs dictionary.
           endpoint = next(g["statement"] for g in gaps if g["id"] == "L-goldbach-binary-pointwise-positivity")
-          lines = [Path("../research/strong-goldbach.lean").read_text(),
-                   Path("../research/check-statement-scope.lean").read_text(),
+          strong = Path("../research/strong-goldbach.lean").read_text(encoding="utf-8")
+          assert strong.startswith("import Mathlib\n")
+          strong = strong.replace("import Mathlib\n", "import Mathlib\nimport ResearchSupport.Defs\n", 1)
+          lines = [strong,
+                   Path("../research/check-statement-scope.lean").read_text(encoding="utf-8"),
                    f"example : StrongGoldbach ↔ ({endpoint}) := strongGoldbach_iff_primeMass",
                    "set_option autoImplicit false"]
           for gap in gaps:

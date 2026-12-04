@@ -17,12 +17,35 @@ from verdict_manifest import GRH_MODULE, GRH_SRC, MODULE, PROOF_MODULE, module_p
 from verify_proof import KProofWorker, check_cache
 
 
+def load_promoted_hashes(base):
+    promoted_path = base / "research/promoted-baseline.json"
+    if not promoted_path.is_file():
+        return {}
+    data = json.loads(promoted_path.read_bytes())
+    modules = data.get("modules", {}) if data.get("version") == 1 else {}
+    return {
+        mod: info["sha256"]
+        for mod, info in modules.items()
+        if isinstance(info, dict) and isinstance(info.get("sha256"), str)
+    }
+
+
+def load_verified(base):
+    verified = dict(json.loads((base / "verified-imports.json").read_bytes()))
+    for mod, sha in load_promoted_hashes(base).items():
+        verified.setdefault(mod, sha)
+    return verified
+
+
 def targets(base, verified):
-    """Start with the common GRH root, then community modules, known groups and other GRH roots."""
+    """Start with the common GRH root, promoted baseline hubs, then remaining community modules and GRH roots."""
     grh = base / "lean" / GRH_SRC
     if (grh / "Main.lean").is_file():
         yield ("Main",)
-    yield from ((name,) for name in sorted(verified))
+    promoted = sorted(load_promoted_hashes(base))
+    yield from ((name,) for name in promoted)
+    promoted_set = set(promoted)
+    yield from ((name,) for name in sorted(verified) if name not in promoted_set)
     for gap in json.loads((base / "research/gaps.json").read_bytes())["gaps"]:
         names = tuple(gap.get("imports", []))
         if any(PROOF_MODULE.fullmatch(n) or GRH_MODULE.fullmatch(n) for n in names):
@@ -72,7 +95,7 @@ def warm_group(base, verified, names, cache, root):
 def sweep(current, cache, root, modules, jobs=1):
     base = current.resolve(strict=True)
     generation = snapshot_generation(base)
-    verified = json.loads((base / "verified-imports.json").read_bytes())
+    verified = load_verified(base)
     groups = list(dict.fromkeys(((n,) for n in modules) if modules else targets(base, verified)))
     started = finished = failed = 0
     pending = {}
@@ -83,7 +106,7 @@ def sweep(current, cache, root, modules, jobs=1):
                 if snapshot_generation(active) != generation:
                     logging.info("Verifier baseline changed; finishing active groups before restarting")
                     return None
-                verified = json.loads((active / "verified-imports.json").read_bytes())
+                verified = load_verified(active)
                 base = active
             while started < len(groups) and len(pending) < jobs:
                 names = groups[started]

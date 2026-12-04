@@ -18,6 +18,7 @@ STORE = Path("/opt/goldbach-catalogues")
 APP = Path("/opt/goldbach-web")
 CURRENT = STORE / "current"
 FILES = ("gaps.json", "problems.json")
+OPTIONAL_FILES = ("promoted-baseline.json",)
 MISSING = object()
 
 
@@ -191,6 +192,17 @@ def activate(sha, parent, pr, run):
                 result = (json.dumps(merged, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             json.loads(result)
             (stage / name).write_bytes(result)
+        for opt in OPTIONAL_FILES:
+            try:
+                opt_bytes = git("show", f"{sha}:research/{opt}")
+            except subprocess.CalledProcessError:
+                continue
+            if opt_bytes:
+                try:
+                    json.loads(opt_bytes)
+                    (stage / opt).write_bytes(opt_bytes)
+                except ValueError:
+                    pass
         history = json.loads((old / "history.json").read_bytes())
         history.append(dict(sha=sha, pr=pr["number"], title=pr["title"], actor=pr["merged_by"]["login"],
                             run=run["id"], provider=run.get("provider", "github"), at=datetime.now(timezone.utc).isoformat(timespec="seconds")))
@@ -227,6 +239,9 @@ def main():
             stage.mkdir()
             for name in FILES:
                 shutil.copyfile(APP / name, stage / name)
+            for opt in OPTIONAL_FILES:
+                if (APP / opt).is_file():
+                    shutil.copyfile(APP / opt, stage / opt)
             (stage / "history.json").write_text("[]")
             select(finish(stage, sha))
         reload_revision(sha)
@@ -239,7 +254,8 @@ def main():
         (STORE / "pending").unlink()
     for sha in git("rev-list", "--first-parent", "--reverse", base+"..FETCH_HEAD").decode().splitlines():
         parent = sha+"^1"
-        if not git("diff", "--name-only", parent, sha, "--", "research/ROADMAP.md", *["research/"+f for f in FILES]).strip():
+        if not git("diff", "--name-only", parent, sha, "--", "research/ROADMAP.md",
+                   *["research/" + f for f in (*FILES, *OPTIONAL_FILES)]).strip():
             continue
         authorization = approved(sha)
         if authorization is None:

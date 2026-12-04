@@ -17,6 +17,8 @@ It does not compile anything. Use `cd lean && lake build <module>` for that.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import pathlib
 import sys
 
@@ -26,6 +28,27 @@ sys.path.insert(0, str(ROOT / "tools"))
 import goldbach  # noqa: E402
 
 MAX_COMMUNITY_DEPS = 32
+
+
+def load_promoted_hashes() -> dict[str, str]:
+    manifest = ROOT / "research" / "promoted-baseline.json"
+    if not manifest.is_file():
+        return {}
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    modules = data.get("modules", {}) if data.get("version") == 1 else {}
+    return {
+        mod: info["sha256"]
+        for mod, info in modules.items()
+        if isinstance(info, dict) and isinstance(info.get("sha256"), str)
+    }
+
+
+def is_promoted_module(mod: str, promoted_hashes: dict[str, str]) -> bool:
+    expected = promoted_hashes.get(mod)
+    if not expected:
+        return False
+    path = module_path(mod)
+    return path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected
 
 
 def module_path(mod: str) -> pathlib.Path:
@@ -62,6 +85,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     failed = False
+    promoted_hashes = load_promoted_hashes()
     for mod in argv:
         path = module_path(mod)
         if not path.is_file():
@@ -79,11 +103,15 @@ def main(argv: list[str]) -> int:
         for dep in imports_of(path):
             if dep.startswith("Conjectures."):
                 closure(dep, seen)
-        status = "ok" if len(seen) <= MAX_COMMUNITY_DEPS else "too many community deps"
-        print(f"PASS {mod}: {len(data)} bytes, community deps {len(seen)} ({status})")
+        counted = {m for m in seen if not is_promoted_module(m, promoted_hashes)}
+        promoted_cnt = len(seen) - len(counted)
+        status = "ok" if len(counted) <= MAX_COMMUNITY_DEPS else "too many community deps"
+        extra = f", {promoted_cnt} baseline-promoted" if promoted_cnt else ""
+        print(f"PASS {mod}: {len(data)} bytes, quota deps {len(counted)}/{MAX_COMMUNITY_DEPS}{extra} ({status})")
         for dep in sorted(seen):
-            print(f"       {dep}")
-        if len(seen) > MAX_COMMUNITY_DEPS:
+            tag = " [baseline]" if dep not in counted else ""
+            print(f"       {dep}{tag}")
+        if len(counted) > MAX_COMMUNITY_DEPS:
             failed = True
     return 1 if failed else 0
 

@@ -241,6 +241,20 @@ class ReleaseTerminalLeaseAndReasonsTest(unittest.TestCase):
         self.assertIn("L-goldbach-cut-abc: unknown_gap", str(caught.exception))
         self.assertIn("L-goldbach-cut-def: cut_inactive", str(caught.exception))
 
+    def test_local_check_proof_allows_research_support_defs_without_listing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            proof = (
+                "import Mathlib\n"
+                "import ResearchSupport.Defs\n"
+                "import ResearchSupport.Defs.JoshiAbc\n\n"
+                "theorem Conjectures.JoshiAbc.Demo : True := trivial\n"
+            ).encode("utf-8")
+            goldbach.local_check_proof(proof, {"module": "Conjectures.JoshiAbc.Demo", "imports": []}, root)
+            bad = b"import ResearchSupport.GRH\ntheorem Conjectures.JoshiAbc.Demo : True := trivial\n"
+            with self.assertRaises(SystemExit):
+                goldbach.local_check_proof(bad, {"module": "Conjectures.JoshiAbc.Demo", "imports": []}, root)
+
 
 if __name__ == "__main__":
     unittest.main()

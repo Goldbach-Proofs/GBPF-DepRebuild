@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "criteria": {
+    "min_transitive_consumers": 10,
+    "min_closure_size": 14
+  },
+  "summary": {
+    "seed_count": 41,
+    "module_count": 114
+  },
+  "modules": {
+    "Conjectures.Cuts.Cut527d31b21a9922b5bad27671": {
+      "file": "lean/Conjectures/Cuts/Cut527d31b21a9922b5bad27671.lean",
+      "sha256": "34a7df6655d19d3619024e4ddacb5a7d42e768ab0a2c113f76a91962e1fe9ede",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cut6d26ed8b0207236fc4d083c2": {
+      "file": "lean/Conjectures/Cuts/Cut6d26ed8b0207236fc4d083c2.lean",
+      "sha256": "6b0d64f564abbb192fce2111d24f5eb44bc116e17188e6fe9076b878d2d10cb1",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cut76d5a2b569d642e7a8dd6f65": {
+      "file": "lean/Conjectures/Cuts/Cut76d5a2b569d642e7a8dd6f65.lean",
+      "sha256": "aacaf4def30f8d9ff70be908bfa6fff523782b16a4f58122333fcd15470192cf",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cut7efff205cefc119489df1080": {
+      "file": "lean/Conjectures/Cuts/Cut7efff205cefc119489df1080.lean",
+      "sha256": "abf0f4102c92ea57d43bcdfdc6d45191a21d74c4b5feb6a5d7a1676ef6d9370a",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cut8bca111ea6ba6645034088f8": {
+      "file": "lean/Conjectures/Cuts/Cut8bca111ea6ba6645034088f8.lean",
+      "sha256": "710a190c4386e3bb798e13eaba41d2dbdcccf49ff46fdaf66463c1b78764175e",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cuta039a9d54df9c2b52696b8ff": {
+      "file": "lean/Conjectures/Cuts/Cuta039a9d54df9c2b52696b8ff.lean",
+      "sha256": "3eb8b1e010af78534fb86a74e91f2ec07d686f81e33c3bdee53a3f94f8c3103a",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cutabf16701807f501ba882db3d": {
+      "file": "lean/Conjectures/Cuts/Cutabf16701807f501ba882db3d.lean",
+      "sha256": "526de5446c4680c2e6fa22589b2ae6c9c8f19887663cf3e3b24a413ef8d8412c",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cutb388e0cfb30747aecce89493": {
+      "file": "lean/Conjectures/Cuts/Cutb388e0cfb30747aecce89493.lean",
+      "sha256": "2cd86d28c793f07bc88ec1a567b623cbfc2efcfd261e82d5b94c3b1fad62a41b",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Cutf9903e1cd953e96a2af6d8e3": {
+      "file": "lean/Conjectures/Cuts/Cutf9903e1cd953e96a2af6d8e3.lean",
+      "sha256": "3bee29ffdaf645d25b2b30ed64a26709975d6c6d5f3b845a19da15ceef980f3a",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Refute359fb2bfba7687230b3e5a26": {
+      "file": "lean/Conjectures/Cuts/Refute359fb2bfba7687230b3e5a26.lean",
+      "sha256": "b63a33c79ed656f02cc7867dabc9ad4ed029ec277f817b38764221cbacb05741",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.RoughFifthMass"
+      ]
+    },
+    "Conjectures.Cuts.Refute381823bab84c203ff962aeb2": {
+      "file": "lean/Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean",
+      "sha256": "09282e5817363a0c0323471b89f3ccf3ca13174f8d7ba26fcdc6ec530c9c8183",
+      "reason": "closure_dependency",
+      "transitive_consumers": 5,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task01a82732a124f5b3221e0ead": {
+      "file": "lean/Conjectures/Cuts/Task01a82732a124f5b3221e0ead.lean",
+      "sha256": "1575640e14aba0a9bbaeae8308f5c561100294193ad6a6350392ae9153931e3d",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task0c19fb0ae51c94c6eb54f174": {
+      "file": "lean/Conjectures/Cuts/Task0c19fb0ae51c94c6eb54f174.lean",
+      "sha256": "512fa4bc1fe47707040b2d158488f3d110d3146744ccc389e4876068b0e085bf",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 3,
+      "outside_imports": [
+        "Conjectures.Goldbach.RhShortIntervalLarge",
+        "Conjectures.Cuts.Task01a82732a124f5b3221e0ead"
+      ]
+    },
+    "Conjectures.Cuts.Task15427979739773da697a0459": {
+      "file": "lean/Conjectures/Cuts/Task15427979739773da697a0459.lean",
+      "sha256": "e4da1b6b0dc0cc5dbb380dada6228fffcda36e3190c2fd619eaf6cbcb9ac0f15",
+      "reason": "closure_dependency",
+      "transitive_consumers": 7,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task1ab74a857aa064cb6062d8b5": {
+      "file": "lean/Conjectures/Cuts/Task1ab74a857aa064cb6062d8b5.lean",
+      "sha256": "5d102dd65e7c226032f6abe59ca576050966756dcf5410327dc8853467e73a83",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task1dc03b5e3964215bb441d3a4": {
+      "file": "lean/Conjectures/Cuts/Task1dc03b5e3964215bb441d3a4.lean",
+      "sha256": "a183880a62ee7b1c0532d82a1592700334818337568e3bcc90dd51567db32f78",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task20b5659b31c04bbd09e1afb6": {
+      "file": "lean/Conjectures/Cuts/Task20b5659b31c04bbd09e1afb6.lean",
+      "sha256": "dd93b73a3224b2f8feee1ce3ba7a43b4cade2ff0258d453958ea7889bad35728",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task20c84ec9385d1d3d93b0cb34": {
+      "file": "lean/Conjectures/Cuts/Task20c84ec9385d1d3d93b0cb34.lean",
+      "sha256": "613e15a454c90a706c65f4d943caaa5e46aebe33ac61adde0facdedd47bf2669",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 15,
+      "outside_imports": [
+        "Conjectures.Goldbach.UnconditionalMinorFiveSixths",
+        "Conjectures.Cuts.Task683c4164bdae18eeca65d66e",
+        "Conjectures.Goldbach.SharpSingularSeriesRatios",
+        "Conjectures.Goldbach.BinaryShiftOrderTail",
+        "Conjectures.Goldbach.BinaryShiftThirteen",
+        "Conjectures.Cuts.Taskbeec5f5a5c694c24f6b05670",
+        "Conjectures.Goldbach.ContinuousParseval"
+      ]
+    },
+    "Conjectures.Cuts.Task29b8bb2aa376cb5aa234a647": {
+      "file": "lean/Conjectures/Cuts/Task29b8bb2aa376cb5aa234a647.lean",
+      "sha256": "84a5d2901ab538e099ca33bfa55f57fe75c440f8f1a678a2951efd00f8219146",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task40761de5724ae4e06f711dd6": {
+      "file": "lean/Conjectures/Cuts/Task40761de5724ae4e06f711dd6.lean",
+      "sha256": "8b350288f95a5d68d4d468d13be2359c1db609a8ebfb38f3a113f032abe41346",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task499aafec0108780dbe144c35": {
+      "file": "lean/Conjectures/Cuts/Task499aafec0108780dbe144c35.lean",
+      "sha256": "11d8d7b3955eacf671bb228b1de7a63ebdebdaf1f2edd26a0cff876b04b1708f",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task683c4164bdae18eeca65d66e": {
+      "file": "lean/Conjectures/Cuts/Task683c4164bdae18eeca65d66e.lean",
+      "sha256": "d1965cecb11972120622d63a8bd6433129ce87ab98da7c4864c9ed4594b20964",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 8,
+      "outside_imports": [
+        "Conjectures.Cuts.Taskc47543a5f4a9f338db5e8f4e",
+        "Conjectures.Goldbach.BinaryShiftThirteen",
+        "Conjectures.Goldbach.DeepThreeQuartersExceptionalZeroCriterion",
+        "Conjectures.Goldbach.DyadicCellShortPrimeFloor",
+        "Conjectures.Goldbach.PacketMangoldtUniformSpectralError"
+      ]
+    },
+    "Conjectures.Cuts.Task6e09701433da33e11e22a7e1": {
+      "file": "lean/Conjectures/Cuts/Task6e09701433da33e11e22a7e1.lean",
+      "sha256": "baf571e08bc695c04051d3dca7e9c934cf45ed45ac3324d6267f98487c03686c",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task6fd7a6e0b05b27520b40eae8": {
+      "file": "lean/Conjectures/Cuts/Task6fd7a6e0b05b27520b40eae8.lean",
+      "sha256": "8d3236d891826d73c165c94f3bece790cac5ba315d15e6f57f5e4959f1f4f3b4",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 16,
+      "outside_imports": [
+        "Conjectures.Goldbach.UnconditionalMinorFiveSixths",
+        "Conjectures.Cuts.Task683c4164bdae18eeca65d66e",
+        "Conjectures.Goldbach.GrhGoldbachExceptionDensity",
+        "Conjectures.Goldbach.SharpSingularSeriesRatios",
+        "Conjectures.Goldbach.BinaryShiftOrderTail",
+        "Conjectures.Goldbach.BinaryShiftThirteen",
+        "Conjectures.Cuts.Taskbeec5f5a5c694c24f6b05670",
+        "Conjectures.Goldbach.ContinuousParseval"
+      ]
+    },
+    "Conjectures.Cuts.Task763de5f85b2797f6b7a9f994": {
+      "file": "lean/Conjectures/Cuts/Task763de5f85b2797f6b7a9f994.lean",
+      "sha256": "f0676c4125279add53ed6155738c8f46ee1f3e39e80719d289e75f99a9507805",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Task76d281535372b9e11b30bba5": {
+      "file": "lean/Conjectures/Cuts/Task76d281535372b9e11b30bba5.lean",
+      "sha256": "81a58b1f3626ebd02b277e01eddf09a7c042c8721dbfe79f3482b78c215f03e8",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.ExplicitPsiSubTheta"
+      ]
+    },
+    "Conjectures.Cuts.Task7f8e9af21a4b2d0d31b4f289": {
+      "file": "lean/Conjectures/Cuts/Task7f8e9af21a4b2d0d31b4f289.lean",
+      "sha256": "8c553c5167f3d30f890013e5459e245a75c427bd402d7a177c3a3cee7defe05b",
+      "reason": "closure_dependency",
+      "transitive_consumers": 5,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taskbc46ba566725330f7755fcc9": {
+      "file": "lean/Conjectures/Cuts/Taskbc46ba566725330f7755fcc9.lean",
+      "sha256": "efbe8292a31b3c5b89dca91f2101923c702b66338536c46e9003b9683dbcebe0",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d": {
+      "file": "lean/Conjectures/Cuts/Taskbce67d4a088a33fc40a0cd0d.lean",
+      "sha256": "4d9f09549b4a3e9f6c803e65bf312d9679e3e8d7656500d2f1f4027cbb113e98",
+      "reason": "closure_dependency",
+      "transitive_consumers": 5,
+      "closure_size": 10,
+      "outside_imports": [
+        "Conjectures.Cuts.Task15427979739773da697a0459",
+        "Conjectures.Cuts.Task7f8e9af21a4b2d0d31b4f289",
+        "Conjectures.Goldbach.FareyInitialSieveLower",
+        "Conjectures.Goldbach.UnconditionalMinorFiveSixths",
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.FrontierSkirtPolylogModuli",
+        "Conjectures.Goldbach.FrontierNoSiegelZero",
+        "Conjectures.Cuts.Taske724d7d203de1af512de02c5"
+      ]
+    },
+    "Conjectures.Cuts.Taskbeec5f5a5c694c24f6b05670": {
+      "file": "lean/Conjectures/Cuts/Taskbeec5f5a5c694c24f6b05670.lean",
+      "sha256": "1cc42d43b463f89dd75ad8a8a6ab1b62b11fc8ee6660a54f2dbbe2c2d81c99e9",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taskc3a0d32cd777e2de393c1312": {
+      "file": "lean/Conjectures/Cuts/Taskc3a0d32cd777e2de393c1312.lean",
+      "sha256": "a52c8dd70c660ae32cb392a31156d87d33c3ca8c2d9c6d492e73c7bf6f38a0d9",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 3,
+      "outside_imports": [
+        "Conjectures.Goldbach.RhSchoenfeldPsi",
+        "Conjectures.Goldbach.ExplicitPsiSubTheta"
+      ]
+    },
+    "Conjectures.Cuts.Taskc47543a5f4a9f338db5e8f4e": {
+      "file": "lean/Conjectures/Cuts/Taskc47543a5f4a9f338db5e8f4e.lean",
+      "sha256": "98e538e276e9cd6f70297864f3fe43cd71eb3fba5616b13613ec3a1460374ab8",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taskcaa983ad2e4cf85fd9e7f35d": {
+      "file": "lean/Conjectures/Cuts/Taskcaa983ad2e4cf85fd9e7f35d.lean",
+      "sha256": "0c15be1eead3478417ce54fa12ce91bdb2dde47f7e52910b51d09a9160139354",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2"
+      ]
+    },
+    "Conjectures.Cuts.Taskd21826def4c724d563eb1108": {
+      "file": "lean/Conjectures/Cuts/Taskd21826def4c724d563eb1108.lean",
+      "sha256": "0a12ce2c6285d54fc0a675b1406b6962dcdbcaf581dd8ddb7b86bef4c9493e19",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taskd839aaae20bfc2f1e7917bc3": {
+      "file": "lean/Conjectures/Cuts/Taskd839aaae20bfc2f1e7917bc3.lean",
+      "sha256": "4d456e474c42930ac0730835a313b5cc9ac96cb7f49f0aa7c6d3b0dcb1b0b38d",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taskdc0a505371b58c19da53c009": {
+      "file": "lean/Conjectures/Cuts/Taskdc0a505371b58c19da53c009.lean",
+      "sha256": "65bbf69929b2496b34c041aa65e3e643c7b2f3ad816efda6fd7a2c6ccd984f9b",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Cuts.Taske724d7d203de1af512de02c5": {
+      "file": "lean/Conjectures/Cuts/Taske724d7d203de1af512de02c5.lean",
+      "sha256": "a104ea01f3c8752a1891e3bd872629f4d30ddd895771c3f95a1feb965522d541",
+      "reason": "closure_dependency",
+      "transitive_consumers": 8,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.RoughFifthMass"
+      ]
+    },
+    "Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b": {
+      "file": "lean/Conjectures/Cuts/Taskf7c18a375028fb1ff2783f5b.lean",
+      "sha256": "c5286ed3d02daa3ea7e7799e0a250c029d2be4fc9cf36ce8d3c883be1fcae7bf",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.FareyHyperbolaRectangles"
+      ]
+    },
+    "Conjectures.Cuts.Taskff68355aa08eac2ee7404efe": {
+      "file": "lean/Conjectures/Cuts/Taskff68355aa08eac2ee7404efe.lean",
+      "sha256": "6f86cefe9dbb5dbb4de1a422a486577930768e4fb5782d5dcab8498c35187f0d",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.AnalyticLargeSieve": {
+      "file": "lean/Conjectures/Goldbach/AnalyticLargeSieve.lean",
+      "sha256": "41463a4e10c3a5fb97ad422fda2c76d69ab6fa1bf1e2ba219b2f104fc91e7f5a",
+      "reason": "closure_dependency",
+      "transitive_consumers": 9,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.B13BilateralVaughanReduction": {
+      "file": "lean/Conjectures/Goldbach/B13BilateralVaughanReduction.lean",
+      "sha256": "d4e74469dc8b754ef263284db6d8902023de0cd60aecf082ff759c599ee91b2f",
+      "reason": "high_reuse",
+      "transitive_consumers": 35,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.BalancedThreeFactorGap": {
+      "file": "lean/Conjectures/Goldbach/BalancedThreeFactorGap.lean",
+      "sha256": "7ec30739a7f08862ec875f2fd553f5c53d58a057a3aabdce40cbce6dece42930",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 14,
+      "outside_imports": [
+        "Conjectures.Goldbach.RoughFifthMass",
+        "Conjectures.Goldbach.ReciprocalChordSum",
+        "Conjectures.Goldbach.FareyInitialSieveLower",
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+        "Conjectures.Goldbach.PolynomialFourierTransference",
+        "Conjectures.Goldbach.FareyCubeSqrtDensityRatio",
+        "Conjectures.TwinPrimes.CofactorTwoLinearSieve",
+        "Conjectures.Goldbach.DynThinWindowExceptions",
+        "Conjectures.Goldbach.FrontierVaughanType1Elimination",
+        "Conjectures.Goldbach.FiniteLargeSieve",
+        "Conjectures.Goldbach.ShortProgressionsMeanTheta"
+      ]
+    },
+    "Conjectures.Goldbach.BeaumontOneSidedHoleCluster": {
+      "file": "lean/Conjectures/Goldbach/BeaumontOneSidedHoleCluster.lean",
+      "sha256": "3eb7971f855f83946165711c9a60699827e05fe4bcec5a4291a54735fd7c8c9d",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 6,
+      "outside_imports": [
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+        "Conjectures.Goldbach.DynThinWindowExceptions",
+        "Conjectures.Goldbach.LowSkirtFromShortProgressions"
+      ]
+    },
+    "Conjectures.Goldbach.BinaryShiftExceptionUnion": {
+      "file": "lean/Conjectures/Goldbach/BinaryShiftExceptionUnion.lean",
+      "sha256": "fee5f256592f976b11138b4dbc4c5724a7f79dcd536e2c949f02d340f84e287e",
+      "reason": "closure_dependency",
+      "transitive_consumers": 8,
+      "closure_size": 12,
+      "outside_imports": [
+        "Conjectures.Goldbach.FixedModulusZeroClassSquare",
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.BinaryShiftShortMixedEnergy",
+        "Conjectures.Goldbach.DynThinWindowExceptions",
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+        "Conjectures.Goldbach.FareyHyperbolaRectangles",
+        "Conjectures.Goldbach.MajorFixed144",
+        "Conjectures.Goldbach.ThreeQuartersExceptionalDirichletWindows"
+      ]
+    },
+    "Conjectures.Goldbach.BinaryShiftOrderTail": {
+      "file": "lean/Conjectures/Goldbach/BinaryShiftOrderTail.lean",
+      "sha256": "fabdd0aaa0bdabe5006c55348476367d68b4b9d7440ed0204d1a1d89ae51f79f",
+      "reason": "high_reuse",
+      "transitive_consumers": 18,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.BinaryShiftShortMixedEnergy": {
+      "file": "lean/Conjectures/Goldbach/BinaryShiftShortMixedEnergy.lean",
+      "sha256": "a7463069cfc565210d2e16d4fd59f06e3dab14ea83d3c1595e2482ac75952aff",
+      "reason": "high_reuse",
+      "transitive_consumers": 16,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.BinaryShiftThirteen": {
+      "file": "lean/Conjectures/Goldbach/BinaryShiftThirteen.lean",
+      "sha256": "11241e7f92f47bd79c6765e8802412c84f77e85de542dc3ffdfd8ce9af46deed",
+      "reason": "closure_dependency",
+      "transitive_consumers": 4,
+      "closure_size": 5,
+      "outside_imports": [
+        "Conjectures.Goldbach.DeepThreeQuartersExceptionalZeroCriterion",
+        "Conjectures.Goldbach.DyadicCellShortPrimeFloor",
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+        "Conjectures.Goldbach.RoughFifthMass"
+      ]
+    },
+    "Conjectures.Goldbach.ChenCoprimeShiftProducts": {
+      "file": "lean/Conjectures/Goldbach/ChenCoprimeShiftProducts.lean",
+      "sha256": "c845ae925a5e8739976b45b21799068a1380a84b29d536058fe4191c640ba351",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 17,
+      "outside_imports": [
+        "Conjectures.TwinPrimes.PowerCount",
+        "Conjectures.Goldbach.FareyInitialSieveLower",
+        "Conjectures.Goldbach.FrontierNoSiegelZero",
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Goldbach.MultiplicativeLargeSieve",
+        "Conjectures.Goldbach.UnconditionalMinorFiveSixths",
+        "Conjectures.Cuts.Taske724d7d203de1af512de02c5",
+        "Conjectures.Goldbach.FiniteMajorPhaseReducedParseval",
+        "Conjectures.Goldbach.QuarticSquareSlice",
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula",
+        "Conjectures.Goldbach.GmDirichletZeroCount",
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.BinaryShiftShortMixedEnergy"
+      ]
+    },
+    "Conjectures.Goldbach.ChenCubicResidueSummands": {
+      "file": "lean/Conjectures/Goldbach/ChenCubicResidueSummands.lean",
+      "sha256": "c2ec2b5958649385aef654dbfb8d42a3d8e1cc1998849dc240b9c5a1de9051be",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 17,
+      "outside_imports": [
+        "Conjectures.TwinPrimes.PowerCount",
+        "Conjectures.Goldbach.FareyInitialSieveLower",
+        "Conjectures.Goldbach.FrontierNoSiegelZero",
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Goldbach.MultiplicativeLargeSieve",
+        "Conjectures.Goldbach.UnconditionalMinorFiveSixths",
+        "Conjectures.Cuts.Refute359fb2bfba7687230b3e5a26",
+        "Conjectures.Goldbach.FiniteMajorPhaseReducedParseval",
+        "Conjectures.Goldbach.QuarticSquareSlice",
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula",
+        "Conjectures.Goldbach.GmDirichletZeroCount",
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.BinaryShiftShortMixedEnergy"
+      ]
+    },
+    "Conjectures.Goldbach.ChenOppositeShifts": {
+      "file": "lean/Conjectures/Goldbach/ChenOppositeShifts.lean",
+      "sha256": "ebe4f90992444ac3b3cc05bdf2da968499699eeca20f85baed3f2f186e0cd381",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 17,
+      "outside_imports": [
+        "Conjectures.TwinPrimes.PowerCount",
+        "Conjectures.Goldbach.FareyInitialSieveLower",
+        "Conjectures.Goldbach.FrontierNoSiegelZero",
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Goldbach.MultiplicativeLargeSieve",
+        "Conjectures.Goldbach.UnconditionalMinorFiveSixths",
+        "Conjectures.Cuts.Taske724d7d203de1af512de02c5",
+        "Conjectures.Goldbach.FiniteMajorPhaseReducedParseval",
+        "Conjectures.Goldbach.QuarticSquareSlice",
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula",
+        "Conjectures.Goldbach.GmDirichletZeroCount",
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.BinaryShiftShortMixedEnergy"
+      ]
+    },
+    "Conjectures.Goldbach.ChenSquareTargets": {
+      "file": "lean/Conjectures/Goldbach/ChenSquareTargets.lean",
+      "sha256": "4a57965073b5d34559d9025129b56400f68038e349194363b15617b637c17b41",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 15,
+      "outside_imports": [
+        "Conjectures.Cuts.Cut7efff205cefc119489df1080",
+        "Conjectures.Cuts.Task763de5f85b2797f6b7a9f994",
+        "Conjectures.Cuts.Task499aafec0108780dbe144c35",
+        "Conjectures.Cuts.Task29b8bb2aa376cb5aa234a647",
+        "Conjectures.Cuts.Taskbce67d4a088a33fc40a0cd0d"
+      ]
+    },
+    "Conjectures.Goldbach.CircleCoefficient": {
+      "file": "lean/Conjectures/Goldbach/CircleCoefficient.lean",
+      "sha256": "81c85ced859ae51c13071300febc53d7462ee90f184eb91400e9f8280478b5af",
+      "reason": "high_reuse",
+      "transitive_consumers": 11,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.ContinuousParseval": {
+      "file": "lean/Conjectures/Goldbach/ContinuousParseval.lean",
+      "sha256": "cfba77733f1656cd91e703bcb0e203892664b47d19f8454cc42d13ef8cad0473",
+      "reason": "high_reuse",
+      "transitive_consumers": 26,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.CosetEulerLower": {
+      "file": "lean/Conjectures/Goldbach/CosetEulerLower.lean",
+      "sha256": "b9d151ab3943e890b5a8405e3a424a7fbf7da361e68393c36d28f7626443b1d4",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.CosetNormalizedEuler": {
+      "file": "lean/Conjectures/Goldbach/CosetNormalizedEuler.lean",
+      "sha256": "209e1ec8e633922254452d6cbec641611a28b08781f4aa2b9f86d8e63bfe3082",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.DeepThreeQuartersExceptionalZeroCriterion": {
+      "file": "lean/Conjectures/Goldbach/DeepThreeQuartersExceptionalZeroCriterion.lean",
+      "sha256": "54eae2b2eea402a10a7dda2b68ab08d4ae3c62b6255b810cba3246bf17e60848",
+      "reason": "high_reuse",
+      "transitive_consumers": 22,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.DigitalInteriorSparseLayers": {
+      "file": "lean/Conjectures/Goldbach/DigitalInteriorSparseLayers.lean",
+      "sha256": "8949ae64ba1da0d9d55fd154bdb766db8e00520b47ac81823327f3a59a1a12bb",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 14,
+      "outside_imports": [
+        "Conjectures.Goldbach.DigitalSparseWeightSlices"
+      ]
+    },
+    "Conjectures.Goldbach.DigitalMirrorExceptions": {
+      "file": "lean/Conjectures/Goldbach/DigitalMirrorExceptions.lean",
+      "sha256": "8109fe77bd92fc77e7a1575d575c85adec123c6e508e161f200aab2e6a50b68a",
+      "reason": "deep_closure",
+      "transitive_consumers": 1,
+      "closure_size": 14,
+      "outside_imports": [
+        "Conjectures.Cuts.Task15427979739773da697a0459",
+        "Conjectures.Goldbach.BinaryShiftExceptionUnion",
+        "Conjectures.Goldbach.ContinuousParseval"
+      ]
+    },
+    "Conjectures.Goldbach.DigitalSparseWeightSlices": {
+      "file": "lean/Conjectures/Goldbach/DigitalSparseWeightSlices.lean",
+      "sha256": "dbbc32f8b78eae421f0e3290f9bac207c737a251bd7a8cadbf90e57331e692bb",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 13,
+      "outside_imports": [
+        "Conjectures.Goldbach.BinaryShiftExceptionUnion"
+      ]
+    },
+    "Conjectures.Goldbach.DyadicCellShortPrimeFloor": {
+      "file": "lean/Conjectures/Goldbach/DyadicCellShortPrimeFloor.lean",
+      "sha256": "b1d5cfee4fb5f70fa6d86cf15b1a5d92fb5cfcb4a4f89e025916f42504918c16",
+      "reason": "closure_dependency",
+      "transitive_consumers": 9,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.DyadicExceptionLittleOSqrt": {
+      "file": "lean/Conjectures/Goldbach/DyadicExceptionLittleOSqrt.lean",
+      "sha256": "9a27cd02bc1c8d7e08806e1ca689bed7a36e8970f9aaa4b7a088fe2b48fcf903",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 17,
+      "outside_imports": [
+        "Conjectures.Goldbach.GrhGoldbachExceptionDensity",
+        "Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b",
+        "Conjectures.Goldbach.DigitalMirrorExceptions"
+      ]
+    },
+    "Conjectures.Goldbach.DynThinWindowExceptions": {
+      "file": "lean/Conjectures/Goldbach/DynThinWindowExceptions.lean",
+      "sha256": "baa323160087fbba2b827f57090f6e7e4041a6161c5248d0bde7001c241136fb",
+      "reason": "high_reuse",
+      "transitive_consumers": 14,
+      "closure_size": 4,
+      "outside_imports": [
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+        "Conjectures.Goldbach.ContinuousParseval",
+        "Conjectures.Goldbach.FrontierSkirtPolylogModuli"
+      ]
+    },
+    "Conjectures.Goldbach.EstermannAlmostAllPolylog": {
+      "file": "lean/Conjectures/Goldbach/EstermannAlmostAllPolylog.lean",
+      "sha256": "75f5a5116112cba5344220d099f497e66618df419ead6ba0b26f6369e2fe9a22",
+      "reason": "high_reuse",
+      "transitive_consumers": 29,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.ExplicitPsiSubTheta": {
+      "file": "lean/Conjectures/Goldbach/ExplicitPsiSubTheta.lean",
+      "sha256": "267da0c2af6ea1d25ce67c7a239d083464207a379e735a621a51b3269cafa3a5",
+      "reason": "high_reuse",
+      "transitive_consumers": 10,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FareyCubeSqrtDensityRatio": {
+      "file": "lean/Conjectures/Goldbach/FareyCubeSqrtDensityRatio.lean",
+      "sha256": "fe26a3a39cb3f69382c1261ac6bd08c7e674f78d3f02bced2017b29bb061d321",
+      "reason": "closure_dependency",
+      "transitive_consumers": 3,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FareyHyperbolaRectangles": {
+      "file": "lean/Conjectures/Goldbach/FareyHyperbolaRectangles.lean",
+      "sha256": "556801fae1aa9aae44b1bad1933d207803067073b345870508bb9485a834ca47",
+      "reason": "high_reuse",
+      "transitive_consumers": 13,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FareyInitialSieveLower": {
+      "file": "lean/Conjectures/Goldbach/FareyInitialSieveLower.lean",
+      "sha256": "8af96cd6a20ad0e623ef692d8c7e9e6cf7e554ea70d808d748a5bcd03049002b",
+      "reason": "high_reuse",
+      "transitive_consumers": 14,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FareyInitialSieveUpper": {
+      "file": "lean/Conjectures/Goldbach/FareyInitialSieveUpper.lean",
+      "sha256": "baab34318d01262574a303809bd143a6e3fcaff1edcd557683a5c395d70111e9",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.FareyInitialSieveLower"
+      ]
+    },
+    "Conjectures.Goldbach.FareyShortWindowRoughVariance": {
+      "file": "lean/Conjectures/Goldbach/FareyShortWindowRoughVariance.lean",
+      "sha256": "270a48a1d6e838fb4440e0505369ca238c44c482a4a7a2f35551c68b8f490033",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 14,
+      "outside_imports": [
+        "Conjectures.Cuts.Taskcaa983ad2e4cf85fd9e7f35d",
+        "Conjectures.Goldbach.FareyInitialSieveUpper",
+        "Conjectures.Goldbach.CosetNormalizedEuler",
+        "Conjectures.Goldbach.CosetEulerLower",
+        "Conjectures.Goldbach.BeaumontOneSidedHoleCluster",
+        "Conjectures.Goldbach.ShortProgressionsMeanTheta"
+      ]
+    },
+    "Conjectures.Goldbach.FiniteLargeSieve": {
+      "file": "lean/Conjectures/Goldbach/FiniteLargeSieve.lean",
+      "sha256": "18b02b3cf6e10f74f23e70fd4b5548c6b4fab6bddf02117936c2d2d31d2f1a20",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FiniteMajorPhaseReducedParseval": {
+      "file": "lean/Conjectures/Goldbach/FiniteMajorPhaseReducedParseval.lean",
+      "sha256": "307d168791d098318263f4dfb4d9c14dfb0574e5b3af0a063ba59184eee1cc9d",
+      "reason": "closure_dependency",
+      "transitive_consumers": 3,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FixedModulusZeroClassSquare": {
+      "file": "lean/Conjectures/Goldbach/FixedModulusZeroClassSquare.lean",
+      "sha256": "551cc2c1210b25fab919277ffd6a462943517ffe3e88e0a10dfd91b1e99def3e",
+      "reason": "closure_dependency",
+      "transitive_consumers": 9,
+      "closure_size": 11,
+      "outside_imports": [
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.BinaryShiftShortMixedEnergy",
+        "Conjectures.Goldbach.DynThinWindowExceptions",
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+        "Conjectures.Goldbach.FareyHyperbolaRectangles",
+        "Conjectures.Goldbach.MajorFixed144",
+        "Conjectures.Goldbach.ThreeQuartersExceptionalDirichletWindows",
+        "Conjectures.Goldbach.FrontierNoSiegelZero"
+      ]
+    },
+    "Conjectures.Goldbach.FrontierGrhMediumZones": {
+      "file": "lean/Conjectures/Goldbach/FrontierGrhMediumZones.lean",
+      "sha256": "c1672f00730f7fe194dda0e9a11dcc0e23cea60488902daa4ed3f9b0047ca852",
+      "reason": "high_reuse",
+      "transitive_consumers": 16,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FrontierNoSiegelZero": {
+      "file": "lean/Conjectures/Goldbach/FrontierNoSiegelZero.lean",
+      "sha256": "bdc406db680a0d18c50c8f7ab5b9778c821acbc5ea8ac3047b33d8ea51efb4c1",
+      "reason": "high_reuse",
+      "transitive_consumers": 18,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FrontierSkirtPolylogModuli": {
+      "file": "lean/Conjectures/Goldbach/FrontierSkirtPolylogModuli.lean",
+      "sha256": "43369398c259780cab6621dfe154acd307013375d54deed90a34b8ddde096467",
+      "reason": "high_reuse",
+      "transitive_consumers": 24,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.FrontierVaughanType1Elimination": {
+      "file": "lean/Conjectures/Goldbach/FrontierVaughanType1Elimination.lean",
+      "sha256": "ed971e63c40539a8f8b5355e68ad93ab9d77cccdaa19cba87681d2c560b8567d",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.GmDirichletZeroCount": {
+      "file": "lean/Conjectures/Goldbach/GmDirichletZeroCount.lean",
+      "sha256": "9756151bed109329ae94e58a39b9805c7be72a0203a935ceb2bf3c499be7b92c",
+      "reason": "high_reuse",
+      "transitive_consumers": 18,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.GmSmoothedExplicitFormula": {
+      "file": "lean/Conjectures/Goldbach/GmSmoothedExplicitFormula.lean",
+      "sha256": "e800cfc6d63d6d765f84077e213087c9f0bccc6f6b5fc7f04a89595b4e14afa5",
+      "reason": "high_reuse",
+      "transitive_consumers": 22,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.GmSmoothingKernelMellin"
+      ]
+    },
+    "Conjectures.Goldbach.GmSmoothingKernelMellin": {
+      "file": "lean/Conjectures/Goldbach/GmSmoothingKernelMellin.lean",
+      "sha256": "9af9f58903b8e9d6f098da953fcfa41f1f0547a0eabce6045ccdad740d786833",
+      "reason": "high_reuse",
+      "transitive_consumers": 23,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.GoldbachTuplesDensityOne": {
+      "file": "lean/Conjectures/Goldbach/GoldbachTuplesDensityOne.lean",
+      "sha256": "f2401a1f71f642fcf372ff011834f7e7cad43a054ba2b38700888234ae4f1b54",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 14,
+      "outside_imports": [
+        "Conjectures.Goldbach.GoldbachTwinsDensityOne"
+      ]
+    },
+    "Conjectures.Goldbach.GoldbachTwinsDensityOne": {
+      "file": "lean/Conjectures/Goldbach/GoldbachTwinsDensityOne.lean",
+      "sha256": "c5273a0d3bc265deae8372e58fde94097d956598318a171a20f1d7df1279dd8b",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 13,
+      "outside_imports": [
+        "Conjectures.Goldbach.BinaryShiftExceptionUnion"
+      ]
+    },
+    "Conjectures.Goldbach.GrhGoldbachExceptionDensity": {
+      "file": "lean/Conjectures/Goldbach/GrhGoldbachExceptionDensity.lean",
+      "sha256": "cdd98688f629374c4635eb35f2ff636c49e0569a23d755d9e511e1027d73a1f4",
+      "reason": "high_reuse",
+      "transitive_consumers": 16,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.LinnikShortIntervalBridgeWide": {
+      "file": "lean/Conjectures/Goldbach/LinnikShortIntervalBridgeWide.lean",
+      "sha256": "be0aaa68ac03acad2a2d7f8d2cf27d03a2afcab526f6a86e4fd729d69a683073",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.LinnikSixUnconditional": {
+      "file": "lean/Conjectures/Goldbach/LinnikSixUnconditional.lean",
+      "sha256": "a26d80b959fbf721aafdf0f0a27105dda824c8df5dc845c72251c5a7f9870fe6",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 16,
+      "outside_imports": [
+        "Conjectures.Cuts.Task20c84ec9385d1d3d93b0cb34"
+      ]
+    },
+    "Conjectures.Goldbach.LinnikTenAllEvenGrh": {
+      "file": "lean/Conjectures/Goldbach/LinnikTenAllEvenGrh.lean",
+      "sha256": "8959767a34d563361e325d10e52e367db6d26e8e67964b57d3f5e6feb2df43a3",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 15,
+      "outside_imports": [
+        "Conjectures.Goldbach.LinnikTenAllRangeReduction",
+        "Conjectures.Goldbach.LinnikTenBinaryBridge",
+        "Conjectures.Goldbach.LinnikTenHighRangeReduction",
+        "Conjectures.Goldbach.LinnikShortIntervalBridgeWide",
+        "Conjectures.Goldbach.ShortIntervalFourFifthsGrh",
+        "Conjectures.Goldbach.LinnikTenSlabRangeGrh",
+        "Conjectures.Goldbach.LinnikTenTailRangeGrh"
+      ]
+    },
+    "Conjectures.Goldbach.LinnikTenAllRangeReduction": {
+      "file": "lean/Conjectures/Goldbach/LinnikTenAllRangeReduction.lean",
+      "sha256": "1799b98fd5dd25fc57f5c503262cb41d30c0f02713cb92331f5ad84951255f05",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.LinnikTenBinaryBridge": {
+      "file": "lean/Conjectures/Goldbach/LinnikTenBinaryBridge.lean",
+      "sha256": "e7fdfbf3e9758e1d2e72eb4adbc2aee212663845727b8ab811754d8554e237d0",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.LinnikTenHighRangeReduction": {
+      "file": "lean/Conjectures/Goldbach/LinnikTenHighRangeReduction.lean",
+      "sha256": "dd9b359d843e5e78b3d2cc3b8c735602177a45001325c52e4f565b31c04896d4",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.LinnikTenSlabRangeGrh": {
+      "file": "lean/Conjectures/Goldbach/LinnikTenSlabRangeGrh.lean",
+      "sha256": "2dfa09eba7bc21df0415454a3b0d18c65c0bbc0dca0f5cd5189804505f0c6947",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 4,
+      "outside_imports": [
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula",
+        "Conjectures.Goldbach.GmDirichletZeroCount"
+      ]
+    },
+    "Conjectures.Goldbach.LinnikTenTailRangeGrh": {
+      "file": "lean/Conjectures/Goldbach/LinnikTenTailRangeGrh.lean",
+      "sha256": "e2482195572e7b2bde6eb2dba62cac0b20480045597713f8105d2e1a4f4fa176",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 4,
+      "outside_imports": [
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula",
+        "Conjectures.Goldbach.GmDirichletZeroCount",
+        "Conjectures.Goldbach.GmSmoothingKernelMellin"
+      ]
+    },
+    "Conjectures.Goldbach.LinnikTripleCenteredEnergy": {
+      "file": "lean/Conjectures/Goldbach/LinnikTripleCenteredEnergy.lean",
+      "sha256": "e3615e8db474e1538f58febacfda84454306bff96b150cbefeff835affd8127e",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 17,
+      "outside_imports": [
+        "Conjectures.Cuts.Task6fd7a6e0b05b27520b40eae8"
+      ]
+    },
+    "Conjectures.Goldbach.LinnikTwelveWeightedLowerGrh": {
+      "file": "lean/Conjectures/Goldbach/LinnikTwelveWeightedLowerGrh.lean",
+      "sha256": "ab38560baad11dc1bcfcfbf2a5ff6770f03021a69f8528cf853a14f4594bb0f3",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 15,
+      "outside_imports": [
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula",
+        "Conjectures.Goldbach.GmDirichletZeroCount",
+        "Conjectures.Cuts.Cuta039a9d54df9c2b52696b8ff",
+        "Conjectures.Cuts.Cut76d5a2b569d642e7a8dd6f65",
+        "Conjectures.Cuts.Cut6d26ed8b0207236fc4d083c2",
+        "Conjectures.Cuts.Task6e09701433da33e11e22a7e1",
+        "Conjectures.Cuts.Taskd839aaae20bfc2f1e7917bc3",
+        "Conjectures.Cuts.Task76d281535372b9e11b30bba5",
+        "Conjectures.Cuts.Taskbc46ba566725330f7755fcc9",
+        "Conjectures.Cuts.Taskd21826def4c724d563eb1108",
+        "Conjectures.Cuts.Task1dc03b5e3964215bb441d3a4",
+        "Conjectures.Cuts.Taskff68355aa08eac2ee7404efe"
+      ]
+    },
+    "Conjectures.Goldbach.LogSquareWindowDensity": {
+      "file": "lean/Conjectures/Goldbach/LogSquareWindowDensity.lean",
+      "sha256": "02cf9273c76c49eb3e7d083596f606c245d195dfa18518c30de26b71286b649f",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 16,
+      "outside_imports": [
+        "Conjectures.Cuts.Cutf9903e1cd953e96a2af6d8e3",
+        "Conjectures.Cuts.Task0c19fb0ae51c94c6eb54f174",
+        "Conjectures.Cuts.Taskc3a0d32cd777e2de393c1312",
+        "Conjectures.Cuts.Task40761de5724ae4e06f711dd6",
+        "Conjectures.Cuts.Cut527d31b21a9922b5bad27671",
+        "Conjectures.Cuts.Task1ab74a857aa064cb6062d8b5",
+        "Conjectures.Cuts.Cutabf16701807f501ba882db3d",
+        "Conjectures.Cuts.Task20b5659b31c04bbd09e1afb6",
+        "Conjectures.Cuts.Cutb388e0cfb30747aecce89493",
+        "Conjectures.Cuts.Cut8bca111ea6ba6645034088f8",
+        "Conjectures.Cuts.Taskdc0a505371b58c19da53c009"
+      ]
+    },
+    "Conjectures.Goldbach.LowSkirtFromShortProgressions": {
+      "file": "lean/Conjectures/Goldbach/LowSkirtFromShortProgressions.lean",
+      "sha256": "3cfdf0dc42be3040d2334eec73827d95ab3f667a85087c7bf74adddf4a6e178e",
+      "reason": "closure_dependency",
+      "transitive_consumers": 3,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.MajorFixed144": {
+      "file": "lean/Conjectures/Goldbach/MajorFixed144.lean",
+      "sha256": "2567f75bbc44e02563a8e1f8e33dbc58e4105cac4104209e3d4f71efc5690245",
+      "reason": "high_reuse",
+      "transitive_consumers": 14,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.MertensSmallRangeCert": {
+      "file": "lean/Conjectures/Goldbach/MertensSmallRangeCert.lean",
+      "sha256": "f97daebadfb2f100f61fc39616fd359be904727fce43ef4413dc275994add491",
+      "reason": "closure_dependency",
+      "transitive_consumers": 5,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.MultiplicativeLargeSieve": {
+      "file": "lean/Conjectures/Goldbach/MultiplicativeLargeSieve.lean",
+      "sha256": "6ec7821f8408ded69734869baabd2eedd982d0e60b631fe640485ffcadb91e78",
+      "reason": "closure_dependency",
+      "transitive_consumers": 5,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.AnalyticLargeSieve"
+      ]
+    },
+    "Conjectures.Goldbach.PacketMangoldtUniformSpectralError": {
+      "file": "lean/Conjectures/Goldbach/PacketMangoldtUniformSpectralError.lean",
+      "sha256": "f114543059b0ecbec08e6516d4081d6beb5f805cde7a4b5cf2d36b218499dafd",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.PolynomialFourierTransference": {
+      "file": "lean/Conjectures/Goldbach/PolynomialFourierTransference.lean",
+      "sha256": "6322a64e396728c5e46f8c4f8b606d607854e1e9dc4b9c2881903587e4c4f277",
+      "reason": "closure_dependency",
+      "transitive_consumers": 8,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.QuarticSquareSlice": {
+      "file": "lean/Conjectures/Goldbach/QuarticSquareSlice.lean",
+      "sha256": "772dce406077b0820010ea5af5c7f89699cf47d58ebeeb9a66230b3864bebcf4",
+      "reason": "closure_dependency",
+      "transitive_consumers": 3,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.ReciprocalChordSum": {
+      "file": "lean/Conjectures/Goldbach/ReciprocalChordSum.lean",
+      "sha256": "260da6da59746093e53d04c465e27739c77279efa63b751f9fc979c47a693dcd",
+      "reason": "closure_dependency",
+      "transitive_consumers": 1,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.RhSchoenfeldPiAssembly": {
+      "file": "lean/Conjectures/Goldbach/RhSchoenfeldPiAssembly.lean",
+      "sha256": "791a784b94cfb5ae351629331a115a5f213ef2825093c1a370af36fc0e5c5a4b",
+      "reason": "closure_dependency",
+      "transitive_consumers": 4,
+      "closure_size": 3,
+      "outside_imports": [
+        "Conjectures.Goldbach.RhSchoenfeldPsi",
+        "Conjectures.Goldbach.MertensSmallRangeCert"
+      ]
+    },
+    "Conjectures.Goldbach.RhSchoenfeldPsi": {
+      "file": "lean/Conjectures/Goldbach/RhSchoenfeldPsi.lean",
+      "sha256": "38c15e15136891a5b176ff2c76542d646740b7487c552f0c2000cdd0693641db",
+      "reason": "high_reuse",
+      "transitive_consumers": 12,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.RhShortIntervalLarge": {
+      "file": "lean/Conjectures/Goldbach/RhShortIntervalLarge.lean",
+      "sha256": "e056bdb3a330071588cdd4429bf6594c544eba0880c6d79ed0d676b79aa6ed24",
+      "reason": "high_reuse",
+      "transitive_consumers": 12,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.RoughFifthMass": {
+      "file": "lean/Conjectures/Goldbach/RoughFifthMass.lean",
+      "sha256": "b8f46d9b17ca4aba9ee16ec9d22d124d4763a57b59aacbde50837083eab92f24",
+      "reason": "high_reuse",
+      "transitive_consumers": 23,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.SharpSingularSeriesRatios": {
+      "file": "lean/Conjectures/Goldbach/SharpSingularSeriesRatios.lean",
+      "sha256": "7436bf2da6ea34416a2d24fec1cf5e47f1391e47f59eece148bb1a757949af04",
+      "reason": "high_reuse",
+      "transitive_consumers": 16,
+      "closure_size": 4,
+      "outside_imports": [
+        "Conjectures.Goldbach.B13BilateralVaughanReduction",
+        "Conjectures.Goldbach.DeepThreeQuartersExceptionalZeroCriterion",
+        "Conjectures.Goldbach.BinaryShiftOrderTail"
+      ]
+    },
+    "Conjectures.Goldbach.ShortIntervalFourFifthsGrh": {
+      "file": "lean/Conjectures/Goldbach/ShortIntervalFourFifthsGrh.lean",
+      "sha256": "c87429906dfd9dfa97f0727c365c91ea8296e7c59c16a54e74dd72c6ae7b2225",
+      "reason": "closure_dependency",
+      "transitive_consumers": 2,
+      "closure_size": 5,
+      "outside_imports": [
+        "Conjectures.Goldbach.RhSchoenfeldPiAssembly",
+        "Conjectures.Goldbach.RhSchoenfeldPsi",
+        "Conjectures.Goldbach.ZetaZeroCountExplicit"
+      ]
+    },
+    "Conjectures.Goldbach.ShortProgressionsMeanTheta": {
+      "file": "lean/Conjectures/Goldbach/ShortProgressionsMeanTheta.lean",
+      "sha256": "206252c4ace0bb7793a9466b9a9c40fee81e694dbff63910555370770706e8df",
+      "reason": "closure_dependency",
+      "transitive_consumers": 5,
+      "closure_size": 2,
+      "outside_imports": [
+        "Conjectures.Goldbach.FrontierSkirtPolylogModuli"
+      ]
+    },
+    "Conjectures.Goldbach.ThreeQuartersExceptionalDirichletWindows": {
+      "file": "lean/Conjectures/Goldbach/ThreeQuartersExceptionalDirichletWindows.lean",
+      "sha256": "62fd39f29df66b19ea3a98261ba8cd116652d68f13dc8488699abd2008fb55bb",
+      "reason": "high_reuse",
+      "transitive_consumers": 10,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.UnconditionalMinorFiveSixths": {
+      "file": "lean/Conjectures/Goldbach/UnconditionalMinorFiveSixths.lean",
+      "sha256": "0c05a61a8d5e6e8a0eb762f07c7a49c19af05d6a369b385e8cc93fe28b4da59d",
+      "reason": "high_reuse",
+      "transitive_consumers": 14,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.Goldbach.WindowPowerException": {
+      "file": "lean/Conjectures/Goldbach/WindowPowerException.lean",
+      "sha256": "59f2b8c221329cd2d37cde0abc2550d9fe25ead9fc54e3790852d27779520690",
+      "reason": "deep_closure",
+      "transitive_consumers": 0,
+      "closure_size": 17,
+      "outside_imports": [
+        "Conjectures.Goldbach.BinaryShiftExceptionUnion",
+        "Conjectures.Goldbach.GrhGoldbachExceptionDensity",
+        "Conjectures.Goldbach.RhShortIntervalLarge",
+        "Conjectures.Goldbach.GmSmoothedExplicitFormula"
+      ]
+    },
+    "Conjectures.Goldbach.ZetaZeroCountExplicit": {
+      "file": "lean/Conjectures/Goldbach/ZetaZeroCountExplicit.lean",
+      "sha256": "92cd59f0b55d90d23acb43fad23b56bc5d42a941a76b54dfe5ab0a892de4a81f",
+      "reason": "closure_dependency",
+      "transitive_consumers": 3,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.TwinPrimes.CofactorTwoLinearSieve": {
+      "file": "lean/Conjectures/TwinPrimes/CofactorTwoLinearSieve.lean",
+      "sha256": "241b0fb6de85daca2ce3add024d75806e738c981ee24d96dfb3ca8d8644f0a91",
+      "reason": "closure_dependency",
+      "transitive_consumers": 6,
+      "closure_size": 1,
+      "outside_imports": []
+    },
+    "Conjectures.TwinPrimes.PowerCount": {
+      "file": "lean/Conjectures/TwinPrimes/PowerCount.lean",
+      "sha256": "4631e973617671416f0cf265ff3b45f05cd23ab55b200ab74907f76d9984a5bc",
+      "reason": "closure_dependency",
+      "transitive_consumers": 3,
+      "closure_size": 1,
+      "outside_imports": []
+    }
+  }
+}

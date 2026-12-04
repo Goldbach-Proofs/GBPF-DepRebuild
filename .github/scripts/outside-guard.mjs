@@ -10,8 +10,10 @@
 //   node outside-guard.mjs closure <base dir> <imports.json> <judged file path> <out dir>
 //
 // Exit 0: the guard holds. Exit 1: REFUSED, with one line saying why. Exit 3: bad usage.
+import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const FILE_RE = /^lean\/Conjectures\/[A-Z][A-Za-z0-9]*\/[A-Z][A-Za-z0-9]*\.lean$/;
 export const GAP_RE = /^L-[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -22,6 +24,7 @@ export const GAP_RE = /^L-[a-z0-9]+(-[a-z0-9]+)*$/;
 // Challenge.lean (the sorry-bearing comparator file) is not a module of the package.
 export const GRH_SRC = 'Migrated/lsernau/grh-lean/grh_show_term/src';
 export const GRH_MODULE_RE = /^(?:(?:Lib|New)(\.[A-Za-z][A-Za-z0-9_]*)+|Main|Statements)$/;
+export const DEFS_MODULE_RE = /^ResearchSupport\.Defs(?:\.[A-Za-z][A-Za-z0-9_]*)*$/;
 export const MODULE_RE = /^(?:(?:ResearchSupport|Conjectures)(\.[A-Za-z][A-Za-z0-9_]*)+|(?:Lib|New)(\.[A-Za-z][A-Za-z0-9_]*)+|Main|Statements)$/;
 export const MAX_BYTES = 2 * 1024 * 1024;
 const SHA_RE = /^[0-9a-f]{40}$/;
@@ -95,7 +98,7 @@ export function checkImports(bytes, allowed) {
     const m = /^import ([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*)[ \t]*$/.exec(l);
     if (!m) break;
     const name = m[1];
-    if (!(name === 'Mathlib' || name.startsWith('Mathlib.') || ok.has(name) || GRH_MODULE_RE.test(name) || (ok.has('ResearchSupport.GRH') && name.startsWith('ResearchSupport.GRHSource.')))) refuse(`line ${i + 1}: import ${name} is not allowed (only Mathlib, the GRH modules and the modules the gap lists)`);
+    if (!(name === 'Mathlib' || name.startsWith('Mathlib.') || DEFS_MODULE_RE.test(name) || ok.has(name) || GRH_MODULE_RE.test(name) || (ok.has('ResearchSupport.GRH') && name.startsWith('ResearchSupport.GRHSource.')))) refuse(`line ${i + 1}: import ${name} is not allowed (only Mathlib, ResearchSupport.Defs, the GRH modules and the modules the gap lists)`);
     seen.push(name);
   }
   for (; i < lines.length; i += 1) {
@@ -235,12 +238,27 @@ export function headerImports(text, name) {
   return out;
 }
 
+export function loadPromotedHashes(baseDir) {
+  const p = join(baseDir, 'research', 'promoted-baseline.json');
+  let st; try { st = lstatSync(p); } catch { return {}; }
+  if (!st.isFile() || st.size > MAX_BYTES) return {};
+  const data = json(p);
+  const mods = data?.version === 1 && data?.modules && typeof data.modules === 'object' ? data.modules : {};
+  const out = {};
+  for (const [m, info] of Object.entries(mods)) {
+    if (OUTSIDE_MODULE_RE.test(m) && typeof info?.sha256 === 'string' && /^[0-9a-f]{64}$/.test(info.sha256)) {
+      out[m] = info.sha256;
+    }
+  }
+  return out;
+}
+
 export function importClosure(listed, read, judged, buildOrder = [], limit = MAX_OUTSIDE, pinnedByModule = {},
-                              { leafImports, leafDependencies, edges = new Map() } = {}) {
-  const outside = new Set(), counted = new Set(), base = new Set(), assembled = new Set();
+                              { leafImports, leafDependencies, edges = new Map(), promotedHashes = {} } = {}) {
+  const outside = new Set(), counted = new Set(), base = new Set(), assembled = new Set(), promoted = new Set();
   const hardCeiling = Math.max(limit, MAX_OUTSIDE * 16);
   const visit = (m, from, underAssembly = false) => {
-    if (!underAssembly && isOutside(m) && !counted.has(m) && outside.has(m)) {
+    if (!underAssembly && isOutside(m) && !promoted.has(m) && !counted.has(m) && outside.has(m)) {
       counted.add(m);
       if (counted.size > limit) refuse(`more than ${limit} outside modules are listed or reached (${[...counted].slice(0, 3).join(', ')}, ...); list fewer`);
       if (!assembled.has(m)) {
@@ -252,6 +270,7 @@ export function importClosure(listed, read, judged, buildOrder = [], limit = MAX
     if (!BASE_ROOT_RE.test(m)) refuse(`${from ? `${from} imports` : 'the gap lists'} ${m}, which is not under an allowed project root`);
     if (m === judged) refuse(`${from ? `${from} imports` : 'the gap lists'} ${m}, the file being judged`);
     let wrapper = false;
+    let isPromoted = false;
     if (!edges.has(m)) {
       const bytes = read(m);
       if (bytes === null) refuse(`${from ? `${from} imports` : 'the gap lists'} ${m}, which is not a plain file of the base tree`);
@@ -259,19 +278,26 @@ export function importClosure(listed, read, judged, buildOrder = [], limit = MAX
       if (isOutside(m)) {
         try { imports = checkImports(bytes, (x) => PROJECT_RE.test(x)); } catch (e) { if (e instanceof Refused) refuse(`the listed outside module ${m}: ${e.message}`); throw e; }
         wrapper = isAssembledWrapper(bytes, m);
+        if (Object.prototype.hasOwnProperty.call(promotedHashes, m)) {
+          const actual = createHash('sha256').update(bytes).digest('hex');
+          if (actual !== promotedHashes[m]) refuse(`the promoted baseline module ${m} does not match its pinned sha256`);
+          isPromoted = true;
+        }
       } else {
         imports = headerImports(new TextDecoder().decode(bytes), m);
       }
       edges.set(m, imports.filter((x) => PROJECT_RE.test(x)));
       if (wrapper) assembled.add(m);
+      if (isPromoted) promoted.add(m);
     } else {
       wrapper = assembled.has(m);
+      isPromoted = promoted.has(m);
     }
     if (isOutside(m)) {
       if (!OUTSIDE_MODULE_RE.test(m)) refuse(`${m} is not the name of an outside proof file`);
       outside.add(m);
       if (outside.size > hardCeiling) refuse(`more than ${hardCeiling} outside modules are listed or reached (${[...outside].slice(0, 3).join(', ')}, ...); list fewer`);
-      if (!underAssembly) {
+      if (!underAssembly && !isPromoted) {
         counted.add(m);
         if (counted.size > limit) refuse(`more than ${limit} outside modules are listed or reached (${[...counted].slice(0, 3).join(', ')}, ...); list fewer`);
       }
@@ -331,15 +357,25 @@ const main = () => {
     put(out, 'imports.txt', g.imports.map((m) => `${m}\n`).join(''));
   } else if (cmd === 'imports' && (a.length === 2 || a.length === 3)) {
     const listed = json(a[1]);
-    const seen = checkImports(readFileSync(a[0]), listed);
+    if (!Array.isArray(listed)) refuse('the listed imports are malformed');
+    const repoBase = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+    const promotedHashes = loadPromotedHashes(repoBase);
+    const verifiedPromoted = Object.keys(promotedHashes).filter((m) => {
+      const bytes = readModule(repoBase, m);
+      return bytes !== null && createHash('sha256').update(bytes).digest('hex') === promotedHashes[m];
+    });
+    const allowedSet = new Set([...listed, ...verifiedPromoted]);
+    const seen = checkImports(readFileSync(a[0]), allowedSet);
     if (a[2]) writeFileSync(a[2], JSON.stringify([...new Set([...listed, ...seen.filter((m) => MODULE_RE.test(m))])]));
     process.stdout.write(`imports allowed: ${seen.join(' ') || '(none)'}\n`);
   } else if (cmd === 'cache-inventory' && a.length === 3) {
     const [baseDir, rootsPath, out] = a;
+    const promotedHashes = loadPromotedHashes(baseDir);
+    const rootList = rootsPath === '--promoted' ? Object.keys(promotedHashes) : json(rootsPath);
     const scopes = {}, skipped = [], edges = new Map();
-    for (const root of json(rootsPath)) {
+    for (const root of rootList) {
       try {
-        const result = importClosure([root], (m) => readModule(baseDir, m), '', [], MAX_OUTSIDE, {}, { edges });
+        const result = importClosure([root], (m) => readModule(baseDir, m), '', [], MAX_OUTSIDE, {}, { edges, promotedHashes });
         scopes[root] = result.base;
       } catch (e) {
         if (!(e instanceof Refused)) throw e;
@@ -354,12 +390,17 @@ const main = () => {
     if (!Array.isArray(listed) || !listed.every((m) => typeof m === 'string' && MODULE_RE.test(m))) refuse('the listed imports are malformed');
     // A module's file in the base tree: a plain file (not a link), at most 2 MiB, else null.
     const read = (m) => readModule(baseDir, m);
+    const promotedHashes = loadPromotedHashes(baseDir);
+    const verifiedPromoted = Object.keys(promotedHashes).filter((m) => {
+      const bytes = read(m);
+      return bytes !== null && createHash('sha256').update(bytes).digest('hex') === promotedHashes[m];
+    });
     const buildOrder = [], pinnedByModule = {}, leafDependencies = [];
     const leaf = join(out, 'proof.lean');
-    const leafImports = cmd === 'closure' && existsSync(leaf) ? checkImports(readFileSync(leaf), listed) : undefined;
+    const leafImports = cmd === 'closure' && existsSync(leaf) ? checkImports(readFileSync(leaf), new Set([...listed, ...verifiedPromoted])) : undefined;
     const r = importClosure(listed, read, moduleOf(judgedFile), buildOrder,
-      cmd === 'assembly-closure' ? (MAX_OUTSIDE + 1) * listed.length : MAX_OUTSIDE, pinnedByModule,
-      { leafImports, leafDependencies });
+      cmd === 'assembly-closure' ? (MAX_OUTSIDE + 1) * Math.max(1, listed.length) : MAX_OUTSIDE, pinnedByModule,
+      { leafImports, leafDependencies, promotedHashes });
     if (leafImports) put(out, 'submission-outside-imports.json', JSON.stringify(leafDependencies));
     put(out, 'outside-pinned-imports.json', JSON.stringify(pinnedByModule));
     put(out, 'outside-build-order.txt', buildOrder.map((m) => `${m}\n`).join(''));

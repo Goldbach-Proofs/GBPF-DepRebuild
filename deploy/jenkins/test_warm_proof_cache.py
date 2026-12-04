@@ -105,3 +105,27 @@ class WarmSweepTests(unittest.TestCase):
              self.assertLogs(level="WARNING"):
             self.assertEqual(sweep(self.base, self.cache, self.root, ["Lib.A", "Lib.B"], 1), 1)
         self.assertEqual(calls.call_count, 1)
+
+    def test_targets_prioritizes_promoted_baseline_ahead_of_other_verified_modules(self):
+        from warm_proof_cache import load_verified, targets
+
+        (self.base / "research").mkdir()
+        (self.base / "research/gaps.json").write_text('{"gaps":[]}')
+        (self.base / "verified-imports.json").write_text(json.dumps({
+            "Conjectures.Goldbach.Alpha": "a" * 64,
+            "Conjectures.Goldbach.Zeta": "b" * 64,
+        }))
+        (self.base / "research/promoted-baseline.json").write_text(json.dumps({
+            "version": 1,
+            "modules": {
+                "Conjectures.Goldbach.Zeta": {"sha256": "b" * 64},
+                "Conjectures.Goldbach.PromotedOnly": {"sha256": "c" * 64},
+            },
+        }))
+        verified = load_verified(self.base)
+        ordered = list(targets(self.base, verified))
+        self.assertEqual(ordered, [
+            ("Conjectures.Goldbach.PromotedOnly",),
+            ("Conjectures.Goldbach.Zeta",),
+            ("Conjectures.Goldbach.Alpha",),
+        ])

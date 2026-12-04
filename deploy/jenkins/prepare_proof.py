@@ -36,10 +36,17 @@ def check_grh_imports(modules):
 
 
 def allow_verified_imports(base, work):
+    verified = {}
     index = base / "verified-imports.json"
-    if not index.exists():
+    if index.exists():
+        verified.update(json.loads(index.read_bytes()))
+    promoted = base / "research" / "promoted-baseline.json"
+    if promoted.exists():
+        for mod, info in json.loads(promoted.read_bytes()).get("modules", {}).items():
+            if isinstance(info, dict) and isinstance(info.get("sha256"), str):
+                verified.setdefault(mod, info["sha256"])
+    if not verified:
         return
-    verified = json.loads(index.read_bytes())
     permissions = work / "imports.json"
     allowed = set(json.loads(permissions.read_bytes()))
     # Select only requested modules. The guard still parses and validates the full file.

@@ -27,6 +27,24 @@ class VerifiedImportTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differs"):
                 allow_verified_imports(base, base)
 
+    def test_allow_verified_imports_includes_promoted_baseline_manifest(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            mod = "Conjectures.Goldbach.PromotedHub"
+            src = base / "lean/Conjectures/Goldbach/PromotedHub.lean"
+            src.parent.mkdir(parents=True)
+            src.write_bytes(b"-- promoted hub\n")
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()
+            (base / "research").mkdir()
+            (base / "research/promoted-baseline.json").write_text(json.dumps({
+                "version": 1,
+                "modules": {mod: {"file": "lean/Conjectures/Goldbach/PromotedHub.lean", "sha256": digest}},
+            }))
+            (base / "imports.json").write_text("[]")
+            (base / "proof.lean").write_text(f"import {mod}\n")
+            allow_verified_imports(base, base)
+            self.assertEqual(json.loads((base / "imports.json").read_text()), [mod])
+
     def test_seed_preserves_dynamic_cuts_and_assembled_proofs(self):
         import sqlite3
         from merge_proofs import git_blob

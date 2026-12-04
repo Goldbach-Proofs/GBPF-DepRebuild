@@ -26,6 +26,7 @@ python3 -B -m unittest \
   deploy.test_publish_catalogue \
   deploy.test_publish_site \
   research.test_catalogue \
+  research.test_defs_dictionary \
   tools.test_goldbach_worktree
 
 PYTHONPATH=deploy/jenkins:. python3 -B -m unittest discover -s deploy/jenkins -p 'test_*.py'

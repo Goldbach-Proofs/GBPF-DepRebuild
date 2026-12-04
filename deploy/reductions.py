@@ -666,12 +666,13 @@ def assembly_plans(conn, gaps, after=0, *, external_resolver=None):
                 continue
             head_proof = child_proof(bridge)
         if head_proof:
+            combined_premises = [*head_proof.get("premises", ()), *premises]
             plan = {
                 "parent": parent,
                 "run": run,
                 "kind": kind,
                 "statement": parent_gap["statement"],
-                "proof": {**head_proof, "premises": premises},
+                "proof": {**head_proof, "premises": combined_premises},
             }
             if "module" in parent_gap and "file" in parent_gap:
                 plan["target_module"] = parent_gap["module"]

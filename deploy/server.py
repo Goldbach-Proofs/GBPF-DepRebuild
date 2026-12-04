@@ -1013,7 +1013,13 @@ def _snapshot_meta(data):
         gid = gap["id"]
         by_id[gid] = gap
         for parent in gap.get("depends_on", ()):
-            dependents.setdefault(parent, []).append(gid)
+            if gid not in dependents.setdefault(parent, []):
+                dependents[parent].append(gid)
+        for cut in gap.get("cuts", ()):
+            if cut.get("status") in {"live", "completed"}:
+                for child in cut.get("children", ()):
+                    if gid not in dependents.setdefault(child, []):
+                        dependents[child].append(gid)
         if gap["resolved"]:
             resolved_ids.add(gid)
         elif not gap.get("claims_closed") and not gap.get("refutation"):
